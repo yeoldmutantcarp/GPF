@@ -13,13 +13,19 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sites.json"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 API = "https://api.github.com"
+CC_INDEX_LIST = "https://index.commoncrawl.org/collinfo.json"
+CC_STATE_FILE = ROOT / "data" / "commoncrawl-state.json"
+CC_HEADERS = {"Accept": "application/json", "User-Agent": "GPF-CommonCrawl-Indexer/1.0 (public website discovery)"}
+CC_MAX_PAGES_PER_RUN = 24
+CC_PAGE_SIZE = 5
+CC_REQUEST_DELAY = 1.25
 MAX_SEARCH_PAGES = 10
 PER_PAGE = 100
 MAX_WORKERS = 18
@@ -131,6 +137,160 @@ def pages_record(repo):
         return None
 
 
+def commoncrawl_fetch(url, timeout=70):
+    """Fetch public Common Crawl data without ever sending the GitHub token."""
+    for attempt in range(5):
+        request = Request(url, headers=CC_HEADERS)
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return response.read().decode("utf-8")
+        except HTTPError as exc:
+            if exc.code in (429, 503, 502):
+                retry_after = exc.headers.get("Retry-After")
+                wait_seconds = int(retry_after) + 2 if retry_after else min(90, 8 * (attempt + 1))
+                print("Common Crawl is rate-limiting; waiting", wait_seconds, "seconds.", flush=True)
+                time.sleep(wait_seconds)
+                continue
+            raise
+        except (URLError, TimeoutError):
+            if attempt == 4:
+                raise
+            time.sleep(min(30, 2 ** attempt))
+    raise RuntimeError("Common Crawl request failed after retries")
+
+
+def load_commoncrawl_state():
+    if not CC_STATE_FILE.exists():
+        return {}
+    try:
+        return json.loads(CC_STATE_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def save_commoncrawl_state(state):
+    CC_STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+    CC_STATE_FILE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
+
+
+def discover_commoncrawl():
+    """Incrementally discover GitHub Pages hostnames from Common Crawl.
+
+    Each run reads a limited number of index pages, records distinct *.github.io
+    hosts, and saves a cursor so later daily runs continue where this one stopped.
+    A crawl sighting is historical evidence, not a claim that the site is online now.
+    """
+    state = load_commoncrawl_state()
+    discovered = {}
+
+    try:
+        collections = json.loads(commoncrawl_fetch(CC_INDEX_LIST, timeout=35))
+        latest = collections[0]
+        crawl_id = latest["id"]
+        index_url = latest["cdx-api"]
+        if state.get("crawl_id") != crawl_id:
+            state = {
+                "crawl_id": crawl_id,
+                "next_page": 0,
+                "total_pages": None,
+                "completed": False,
+            }
+
+        if state.get("completed"):
+            print("Common Crawl index already completely scanned:", crawl_id, flush=True)
+            return [], state
+
+        if state.get("total_pages") is None:
+            params = [
+                ("url", "*.github.io/*"),
+                ("output", "json"),
+                ("showNumPages", "true"),
+                ("pageSize", str(CC_PAGE_SIZE)),
+                ("filter", "=status:200"),
+                ("filter", "=mime:text/html"),
+            ]
+            metadata_url = index_url + "?" + urlencode(params)
+            metadata = json.loads(commoncrawl_fetch(metadata_url, timeout=90))
+            state["total_pages"] = int(metadata.get("pages", 0))
+            state["page_size"] = int(metadata.get("pageSize", CC_PAGE_SIZE))
+            print("Common Crawl", crawl_id, "has", state["total_pages"], "index pages for GitHub.io.", flush=True)
+
+        total_pages = int(state.get("total_pages") or 0)
+        start_page = int(state.get("next_page") or 0)
+        if total_pages <= 0:
+            state["completed"] = True
+            state["last_scanned_at"] = datetime.now(timezone.utc).isoformat()
+            save_commoncrawl_state(state)
+            return [], state
+
+        end_page = min(total_pages, start_page + CC_MAX_PAGES_PER_RUN)
+        for page in range(start_page, end_page):
+            params = [
+                ("url", "*.github.io/*"),
+                ("output", "json"),
+                ("pageSize", str(state.get("page_size", CC_PAGE_SIZE))),
+                ("page", str(page)),
+                ("filter", "=status:200"),
+                ("filter", "=mime:text/html"),
+            ]
+            page_url = index_url + "?" + urlencode(params)
+            body = commoncrawl_fetch(page_url, timeout=90)
+            for line in body.splitlines():
+                try:
+                    row = json.loads(line)
+                except ValueError:
+                    continue
+                captured_url = row.get("url", "")
+                host = (urlsplit(captured_url).hostname or "").lower().rstrip(".")
+                if not host.endswith(".github.io") or host == "github.io":
+                    continue
+                timestamp = row.get("timestamp", "")
+                observed_at = None
+                if len(timestamp) >= 8:
+                    try:
+                        observed_at = datetime.strptime(timestamp[:14], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc).isoformat()
+                    except ValueError:
+                        pass
+                previous = discovered.get(host)
+                if previous and (previous.get("observed_at") or "") >= (observed_at or ""):
+                    continue
+                root_url = "https://" + host + "/"
+                discovered[host] = {
+                    "name": host,
+                    "full_name": "commoncrawl:" + host,
+                    "description": "Found in Common Crawl. Last captured " + (observed_at or "date unknown") + "; current availability has not been checked.",
+                    "language": None,
+                    "stars": 0,
+                    "forks": 0,
+                    "topics": ["github-pages", "common-crawl"],
+                    "html_url": None,
+                    "homepage": root_url,
+                    "pages_url": root_url,
+                    "updated_at": observed_at,
+                    "created_at": None,
+                    "default_branch": None,
+                    "online": False,
+                    "source": "common_crawl",
+                    "observed_at": observed_at,
+                }
+            state["next_page"] = page + 1
+            # Common Crawl asks clients to keep requests slow and sequential.
+            time.sleep(CC_REQUEST_DELAY)
+
+        state["completed"] = int(state.get("next_page", 0)) >= total_pages
+        state["last_scanned_at"] = datetime.now(timezone.utc).isoformat()
+        save_commoncrawl_state(state)
+        print("Common Crawl pages scanned:", start_page, "to", end_page - 1,
+              "of", total_pages, "| new hosts:", len(discovered), flush=True)
+    except Exception as exc:
+        print("Common Crawl discovery was unavailable this run:", repr(exc), flush=True)
+        # Keep the cursor intact so the next scheduled run can resume.
+        if state:
+            save_commoncrawl_state(state)
+
+    return list(discovered.values()), state
+
+
 def load_previous_sites():
     if not OUT.exists():
         return {}
@@ -217,6 +377,12 @@ def main():
         combined.pop(key, None)
     combined.update(verified_now)
 
+    # Add the free Common Crawl hostname discovery stream. These records are
+    # deliberately marked online=False because archive sightings are not live checks.
+    commoncrawl_sites, commoncrawl_state = discover_commoncrawl()
+    for site in commoncrawl_sites:
+        combined[site["full_name"].lower()] = site
+
     sites = list(combined.values())
     sites.sort(key=lambda site: (
         int(site.get("stars") or 0),
@@ -234,6 +400,11 @@ def main():
         "historical_year_scanned": scan_year,
         "next_historical_year": 2008 if scan_year >= current_year else scan_year + 1,
         "queries_at_1000_result_limit": truncated,
+        "commoncrawl_index": commoncrawl_state.get("crawl_id"),
+        "commoncrawl_pages_scanned": commoncrawl_state.get("next_page", 0),
+        "commoncrawl_total_pages": commoncrawl_state.get("total_pages"),
+        "commoncrawl_scan_complete": commoncrawl_state.get("completed", False),
+        "commoncrawl_last_scanned_at": commoncrawl_state.get("last_scanned_at"),
         "coverage_note": (
             "Broad discovery across five GitHub search queries. GitHub Search "
             "caps each query at 1,000 results; this catalogue is extensive but "
