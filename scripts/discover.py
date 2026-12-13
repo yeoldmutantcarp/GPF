@@ -391,8 +391,10 @@ def main():
 
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "Paginated GitHub repository search + GitHub Pages API",
-        "verified_count": len(sites),
+        "source": "Paginated GitHub repository search + GitHub Pages API + Common Crawl",
+        "catalogue_count": len(sites),
+        "verified_count": sum(1 for site in sites if site.get("online") is True),
+        "commoncrawl_site_count": sum(1 for site in sites if site.get("source") == "common_crawl"),
         "candidate_count": len(candidates),
         "freshly_verified_count": len(verified_now),
         "previously_indexed_count": len(previous),
@@ -406,9 +408,11 @@ def main():
         "commoncrawl_scan_complete": commoncrawl_state.get("completed", False),
         "commoncrawl_last_scanned_at": commoncrawl_state.get("last_scanned_at"),
         "coverage_note": (
-            "Broad discovery across five GitHub search queries. GitHub Search "
-            "caps each query at 1,000 results; this catalogue is extensive but "
-            "cannot be guaranteed to contain every GitHub Pages site."
+            "Broad discovery combines GitHub repository search with incremental "
+            "Common Crawl sightings for github.io hosts. GitHub Search caps each "
+            "query at 1,000 results, and Common Crawl only covers domains its "
+            "crawler has observed. This is a growing catalogue, not a complete "
+            "or fully live-verified inventory of every GitHub Pages website."
         ),
         "sites": sites,
     }
