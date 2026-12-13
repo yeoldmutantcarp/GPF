@@ -32,7 +32,23 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
+      - name: Wait for GitHub API rate-limit reset if needed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rate_info="$(gh api rate_limit --jq '[.resources.core.remaining, .resources.core.reset] | @tsv')"
+          read -r remaining reset <<< "$rate_info"
+          now="$(date +%s)"
+          echo "GitHub core API requests remaining: $remaining"
+          if [[ "$remaining" -lt 25 && "$reset" -gt "$now" ]]; then
+            wait_seconds="$((reset - now + 5))"
+            echo "Waiting for the published GitHub API reset time ($wait_seconds seconds)."
+            sleep "$wait_seconds"
+          fi
       - name: Check out repository
         uses: actions/checkout@v4
 
