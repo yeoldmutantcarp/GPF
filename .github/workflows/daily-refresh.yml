@@ -16,7 +16,7 @@ permissions:
 
 concurrency:
   group: gpf-directory-refresh
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   refresh:
@@ -41,7 +41,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sites.json
+          git add data/sites.json data/commoncrawl-state.json
           git commit -m "chore: refresh verified GitHub Pages directory"
           git pull --rebase origin main
           git push
