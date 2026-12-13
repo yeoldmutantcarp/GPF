@@ -1,8 +1,17 @@
 name: Deploy GPF to GitHub Pages
 
 on:
+  # Publish frontend code changes directly. The daily indexer deploys once
+  # after it has completed, avoiding concurrent API traffic from both jobs.
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "assets/**"
+  workflow_run:
+    workflows:
+      - "GPF Daily Directory Refresh"
+    types: [completed]
   workflow_dispatch:
 
 permissions:
