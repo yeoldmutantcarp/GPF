@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T21:03:22.571381+00:00",
+  "updated_at": "2026-12-13T21:18:19.510571+00:00",
   "pending": [
     {
       "name": "pierpaolo28.github.io",
@@ -17,70 +17,12 @@
       "html_url": "https://github.com/pierpaolo28/pierpaolo28.github.io",
       "homepage": "https://ppiconsulting.dev/",
       "pages_url": "https://ppiconsulting.dev",
-      "updated_at": "2026-12-13T19:45:39Z",
+      "updated_at": "2026-12-13T20:50:32Z",
       "created_at": "2019-04-20T13:51:12Z",
       "default_branch": "master",
-      "online": true
-    },
-    {
-      "name": "iran-market.github.io",
-      "full_name": "iran-market/iran-market.github.io",
-      "description": "API رایگان قیمت دلار، طلا، سکه، ارز و تتر با داده‌های لحظه‌ای و تاریخی JSON | Free Iran market API for USD/IRR, gold, coin, crypto and exchange rates",
-      "language": "HTML",
-      "stars": 27,
-      "forks": 2,
-      "topics": [
-        "coin-price",
-        "crypto-price",
-        "currency-api",
-        "dollar-price",
-        "exchange-rates",
-        "financial-data",
-        "free-api",
-        "github-pages",
-        "gold-price",
-        "historical-data",
-        "iran",
-        "iran-market",
-        "iran-market-api",
-        "iranian-rial",
-        "json-api",
-        "market-data",
-        "rest-api",
-        "tgju",
-        "toman",
-        "usd-irr"
-      ],
-      "html_url": "https://github.com/iran-market/iran-market.github.io",
-      "homepage": "https://iran-market.github.io/",
-      "pages_url": "https://iran-market.github.io",
-      "updated_at": "2026-12-13T20:00:28Z",
-      "created_at": "2026-10-02T00:53:47Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "ai-welfare-daily",
-      "full_name": "xiaopeng66/ai-welfare-daily",
-      "description": "AI 福利日报：自动聚合 linux.sb / baipiao.org / nodeloc.com / vibex.iflow.cn / linux.do 五站的中转站·公益站·额度福利帖，每小时更新，GitHub Pages 托管",
-      "language": "Python",
-      "stars": 8,
-      "forks": 2,
-      "topics": [
-        "aggregator",
-        "ai",
-        "freebies",
-        "github-pages",
-        "python",
-        "static-site"
-      ],
-      "html_url": "https://github.com/xiaopeng66/ai-welfare-daily",
-      "homepage": "https://xiaopeng66.github.io/ai-welfare-daily/",
-      "pages_url": "https://xiaopeng66.github.io/ai-welfare-daily",
-      "updated_at": "2026-12-13T19:45:07Z",
-      "created_at": "2026-09-28T15:51:09Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:58.800337+00:00"
     },
     {
       "name": "Musical-Match-Saga",
@@ -117,7 +59,48 @@
       "updated_at": "2026-12-13T19:48:41Z",
       "created_at": "2025-12-04T22:44:37Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:58.827175+00:00"
+    },
+    {
+      "name": "iran-market.github.io",
+      "full_name": "iran-market/iran-market.github.io",
+      "description": "API رایگان قیمت دلار، طلا، سکه، ارز و تتر با داده‌های لحظه‌ای و تاریخی JSON | Free Iran market API for USD/IRR, gold, coin, crypto and exchange rates",
+      "language": "HTML",
+      "stars": 27,
+      "forks": 2,
+      "topics": [
+        "coin-price",
+        "crypto-price",
+        "currency-api",
+        "dollar-price",
+        "exchange-rates",
+        "financial-data",
+        "free-api",
+        "github-pages",
+        "gold-price",
+        "historical-data",
+        "iran",
+        "iran-market",
+        "iran-market-api",
+        "iranian-rial",
+        "json-api",
+        "market-data",
+        "rest-api",
+        "tgju",
+        "toman",
+        "usd-irr"
+      ],
+      "html_url": "https://github.com/iran-market/iran-market.github.io",
+      "homepage": "https://iran-market.github.io/",
+      "pages_url": "https://iran-market.github.io",
+      "updated_at": "2026-12-13T21:00:04Z",
+      "created_at": "2026-10-02T00:53:47Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:58.829682+00:00"
     },
     {
       "name": "oakvx.github.io",
@@ -130,10 +113,12 @@
       "html_url": "https://github.com/oakvx/oakvx.github.io",
       "homepage": "https://oakvx.github.io/",
       "pages_url": "https://oakvx.github.io",
-      "updated_at": "2026-12-13T20:08:07Z",
+      "updated_at": "2026-12-13T20:37:37Z",
       "created_at": "2026-02-04T21:21:02Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:58.832179+00:00"
     },
     {
       "name": "collateralfreedom",
@@ -154,7 +139,34 @@
       "updated_at": "2026-12-13T20:03:14Z",
       "created_at": "2022-03-14T12:19:45Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:58.907589+00:00"
+    },
+    {
+      "name": "ai-welfare-daily",
+      "full_name": "xiaopeng66/ai-welfare-daily",
+      "description": "AI 福利日报：自动聚合 linux.sb / baipiao.org / nodeloc.com / vibex.iflow.cn / linux.do 五站的中转站·公益站·额度福利帖，每小时更新，GitHub Pages 托管",
+      "language": "Python",
+      "stars": 8,
+      "forks": 2,
+      "topics": [
+        "aggregator",
+        "ai",
+        "freebies",
+        "github-pages",
+        "python",
+        "static-site"
+      ],
+      "html_url": "https://github.com/xiaopeng66/ai-welfare-daily",
+      "homepage": "https://xiaopeng66.github.io/ai-welfare-daily/",
+      "pages_url": "https://xiaopeng66.github.io/ai-welfare-daily",
+      "updated_at": "2026-12-13T20:45:43Z",
+      "created_at": "2026-09-28T15:51:09Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:58.914018+00:00"
     },
     {
       "name": "good-first-issue-autoUpdate",
@@ -173,25 +185,9 @@
       "updated_at": "2026-12-13T19:56:23Z",
       "created_at": "2025-10-09T08:09:20Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "wedding_website",
-      "full_name": "fderuiter/wedding_website",
-      "description": "Work-In Progress... Check out the github pages for the latest information and demo.",
-      "language": "TypeScript",
-      "stars": 6,
-      "forks": 5,
-      "topics": [
-        "wedding-website"
-      ],
-      "html_url": "https://github.com/fderuiter/wedding_website",
-      "homepage": "https://fderuiter.github.io/wedding_website/",
-      "pages_url": "https://fderuiter.github.io/wedding_website",
-      "updated_at": "2026-12-13T20:07:33Z",
-      "created_at": "2025-04-11T14:42:21Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.328594+00:00"
     },
     {
       "name": "frontline",
@@ -213,10 +209,45 @@
       "html_url": "https://github.com/WajeehK/frontline",
       "homepage": "https://wajeehk.github.io/frontline/",
       "pages_url": "https://wajeehk.github.io/frontline",
-      "updated_at": "2026-12-13T20:10:14Z",
+      "updated_at": "2026-12-13T21:07:13Z",
       "created_at": "2026-11-10T09:38:22Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.365877+00:00"
+    },
+    {
+      "name": "wedding_website",
+      "full_name": "fderuiter/wedding_website",
+      "description": "Self-hosted wedding website & gift registry built with Next.js, TypeScript, Prisma, and PostgreSQL. Includes RSVP, seating chart, 3D heart, and Docker deploy.",
+      "language": "TypeScript",
+      "stars": 6,
+      "forks": 5,
+      "topics": [
+        "agpl-3-0",
+        "docker",
+        "gift-registry",
+        "nextjs",
+        "open-source",
+        "postgresql",
+        "prisma",
+        "react-three-fiber",
+        "rsvp",
+        "seating-chart",
+        "self-hosted",
+        "tailwindcss",
+        "typescript",
+        "wedding-website"
+      ],
+      "html_url": "https://github.com/fderuiter/wedding_website",
+      "homepage": "https://fderuiter.github.io/wedding_website/",
+      "pages_url": "https://fderuiter.github.io/wedding_website",
+      "updated_at": "2026-12-13T20:49:22Z",
+      "created_at": "2025-04-11T14:42:21Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.373014+00:00"
     },
     {
       "name": "Autonomous-EHS-Management",
@@ -247,10 +278,12 @@
       "html_url": "https://github.com/SafetyMP/Autonomous-EHS-Management",
       "homepage": "https://safetymp.github.io/Autonomous-EHS-Management/",
       "pages_url": "https://safetymp.github.io/Autonomous-EHS-Management",
-      "updated_at": "2026-12-13T20:06:24Z",
+      "updated_at": "2026-12-13T20:57:45Z",
       "created_at": "2026-05-03T00:36:19Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.380343+00:00"
     },
     {
       "name": "Therealwh.github.io",
@@ -276,10 +309,12 @@
       "html_url": "https://github.com/Therealwh/Therealwh.github.io",
       "homepage": null,
       "pages_url": "https://therealwh.github.io",
-      "updated_at": "2026-12-13T20:09:43Z",
+      "updated_at": "2026-12-13T21:17:43Z",
       "created_at": "2026-11-11T17:22:32Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.483244+00:00"
     },
     {
       "name": "radon-player",
@@ -299,10 +334,30 @@
       "html_url": "https://github.com/Radon999/radon-player",
       "homepage": "https://radon999.github.io/radon-player/",
       "pages_url": "https://radon999.github.io/radon-player",
-      "updated_at": "2026-12-13T20:05:35Z",
+      "updated_at": "2026-12-13T21:09:47Z",
       "created_at": "2026-10-28T01:12:46Z",
       "default_branch": "radon-player",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.491941+00:00"
+    },
+    {
+      "name": "JUST0KAMI.github.io",
+      "full_name": "JUST0KAMI/JUST0KAMI.github.io",
+      "description": "",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/JUST0KAMI/JUST0KAMI.github.io",
+      "homepage": "https://just0kami.github.io/",
+      "pages_url": "https://just0kami.github.io",
+      "updated_at": "2026-12-13T21:15:59Z",
+      "created_at": "2024-11-20T08:22:58Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.859266+00:00"
     },
     {
       "name": "github-pages-javascript-prototype",
@@ -324,7 +379,61 @@
       "updated_at": "2026-12-12T14:20:08Z",
       "created_at": "2019-10-22T19:51:16Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.885476+00:00"
+    },
+    {
+      "name": "nodes",
+      "full_name": "BOB0098/nodes",
+      "description": "免费节点订阅索引站，每 3 小时自动采集 20 条公开源（Clash / V2Ray / Sing-box），标新鲜度，一键复制或扫码导入客户端。只做索引不做聚合，链接保持原样。",
+      "language": "Python",
+      "stars": 2,
+      "forks": 1,
+      "topics": [
+        "clash",
+        "free-nodes",
+        "github-pages",
+        "proxy",
+        "sing-box",
+        "subscription",
+        "v2ray"
+      ],
+      "html_url": "https://github.com/BOB0098/nodes",
+      "homepage": "https://bob0098.github.io/nodes/",
+      "pages_url": "https://bob0098.github.io/nodes",
+      "updated_at": "2026-12-13T21:10:51Z",
+      "created_at": "2026-11-20T05:11:21Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.920942+00:00"
+    },
+    {
+      "name": "emuqi",
+      "full_name": "Martin-MQtech/emuqi",
+      "description": "AI-Native B2B Global Trade Platform & Automation Suite | Built with AI Agents & Codex",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "topics": [
+        "ai-agents",
+        "automation",
+        "b2b-trade",
+        "codex",
+        "github-pages",
+        "llm-workflow",
+        "open-source"
+      ],
+      "html_url": "https://github.com/Martin-MQtech/emuqi",
+      "homepage": "https://www.emuqi.com",
+      "pages_url": "https://martin-mqtech.github.io/emuqi",
+      "updated_at": "2026-12-13T19:49:07Z",
+      "created_at": "2026-07-21T10:04:28Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.961035+00:00"
     },
     {
       "name": "ClassSniper",
@@ -349,50 +458,12 @@
       "html_url": "https://github.com/sidharthjoly/ClassSniper",
       "homepage": "https://classsniper.sidharthjoly.com/",
       "pages_url": "https://classsniper.sidharthjoly.com",
-      "updated_at": "2026-12-13T20:09:38Z",
+      "updated_at": "2026-12-13T21:17:37Z",
       "created_at": "2026-04-11T07:50:19Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "JUST0KAMI.github.io",
-      "full_name": "JUST0KAMI/JUST0KAMI.github.io",
-      "description": "",
-      "language": "HTML",
-      "stars": 2,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/JUST0KAMI/JUST0KAMI.github.io",
-      "homepage": "https://just0kami.github.io/",
-      "pages_url": "https://just0kami.github.io",
-      "updated_at": "2026-12-13T20:05:32Z",
-      "created_at": "2024-11-20T08:22:58Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "nodes",
-      "full_name": "BOB0098/nodes",
-      "description": "免费节点订阅索引站，每 3 小时自动采集 20 条公开源（Clash / V2Ray / Sing-box），标新鲜度，一键复制或扫码导入客户端。只做索引不做聚合，链接保持原样。",
-      "language": "Python",
-      "stars": 2,
-      "forks": 1,
-      "topics": [
-        "clash",
-        "free-nodes",
-        "github-pages",
-        "proxy",
-        "sing-box",
-        "subscription",
-        "v2ray"
-      ],
-      "html_url": "https://github.com/BOB0098/nodes",
-      "homepage": "https://bob0098.github.io/nodes/",
-      "pages_url": "https://bob0098.github.io/nodes",
-      "updated_at": "2026-12-13T20:02:47Z",
-      "created_at": "2026-11-20T05:11:21Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:17:59.962106+00:00"
     },
     {
       "name": "jamesccupps.github.io",
@@ -414,31 +485,9 @@
       "updated_at": "2026-12-13T20:02:43Z",
       "created_at": "2026-04-15T16:32:21Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "emuqi",
-      "full_name": "Martin-MQtech/emuqi",
-      "description": "AI-Native B2B Global Trade Platform & Automation Suite | Built with AI Agents & Codex",
-      "language": "HTML",
-      "stars": 2,
-      "forks": 0,
-      "topics": [
-        "ai-agents",
-        "automation",
-        "b2b-trade",
-        "codex",
-        "github-pages",
-        "llm-workflow",
-        "open-source"
-      ],
-      "html_url": "https://github.com/Martin-MQtech/emuqi",
-      "homepage": "https://www.emuqi.com",
-      "pages_url": "https://martin-mqtech.github.io/emuqi",
-      "updated_at": "2026-12-13T19:49:07Z",
-      "created_at": "2026-07-21T10:04:28Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.055143+00:00"
     },
     {
       "name": "Identity",
@@ -462,10 +511,12 @@
       "html_url": "https://github.com/nicholaskouns-create/Identity",
       "homepage": "https://nicholaskouns-create.github.io/Identity/",
       "pages_url": "https://nicholaskouns-create.github.io/Identity",
-      "updated_at": "2026-12-13T19:41:31Z",
+      "updated_at": "2026-12-13T21:17:12Z",
       "created_at": "2026-10-23T17:11:15Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.374147+00:00"
     },
     {
       "name": "uk.cheltenham-od",
@@ -491,10 +542,12 @@
       "html_url": "https://github.com/thechelsuk/uk.cheltenham-od",
       "homepage": "https://cheltenham-od.uk/",
       "pages_url": "https://cheltenham-od.uk",
-      "updated_at": "2026-12-13T20:10:14Z",
+      "updated_at": "2026-12-13T21:15:14Z",
       "created_at": "2020-11-08T23:56:44Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.447581+00:00"
     },
     {
       "name": "netonframework.github.io",
@@ -507,26 +560,12 @@
       "html_url": "https://github.com/netonframework/netonframework.github.io",
       "homepage": "https://netonframework.github.io",
       "pages_url": "https://neton.tech",
-      "updated_at": "2026-12-13T20:10:04Z",
+      "updated_at": "2026-12-13T21:15:15Z",
       "created_at": "2026-02-14T09:26:32Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "vr-jar.github.io",
-      "full_name": "vr-jar/vr-jar.github.io",
-      "description": "",
-      "language": null,
-      "stars": 1,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/vr-jar/vr-jar.github.io",
-      "homepage": null,
-      "pages_url": "https://vr-jar.github.io",
-      "updated_at": "2026-12-13T20:10:02Z",
-      "created_at": "2023-04-06T18:05:07Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.489323+00:00"
     },
     {
       "name": "qwen4-35b-a3b-ref",
@@ -553,7 +592,27 @@
       "updated_at": "2026-12-13T20:08:33Z",
       "created_at": "2026-12-04T08:57:57Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.493304+00:00"
+    },
+    {
+      "name": "vr-jar.github.io",
+      "full_name": "vr-jar/vr-jar.github.io",
+      "description": "",
+      "language": null,
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/vr-jar/vr-jar.github.io",
+      "homepage": null,
+      "pages_url": "https://vr-jar.github.io",
+      "updated_at": "2026-12-13T21:15:03Z",
+      "created_at": "2023-04-06T18:05:07Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.497876+00:00"
     },
     {
       "name": "pheeree.github.io",
@@ -569,7 +628,9 @@
       "updated_at": "2026-12-13T20:08:14Z",
       "created_at": "2026-04-21T13:54:39Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.563102+00:00"
     },
     {
       "name": "binance-copytrade-monitor",
@@ -582,10 +643,12 @@
       "html_url": "https://github.com/dzp181/binance-copytrade-monitor",
       "homepage": null,
       "pages_url": "https://dzp181.github.io/binance-copytrade-monitor",
-      "updated_at": "2026-12-13T20:07:35Z",
+      "updated_at": "2026-12-13T21:17:32Z",
       "created_at": "2026-11-09T09:44:17Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.883793+00:00"
     },
     {
       "name": "havenfiles.github.io",
@@ -598,26 +661,12 @@
       "html_url": "https://github.com/HavenFiles/havenfiles.github.io",
       "homepage": null,
       "pages_url": "https://havenfiles.github.io",
-      "updated_at": "2026-12-13T20:07:23Z",
+      "updated_at": "2026-12-13T21:07:31Z",
       "created_at": "2026-11-18T11:11:49Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "parijat007.github.io",
-      "full_name": "parijat007/parijat007.github.io",
-      "description": "",
-      "language": "Python",
-      "stars": 1,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/parijat007/parijat007.github.io",
-      "homepage": null,
-      "pages_url": "https://theparijat.com",
-      "updated_at": "2026-12-13T20:06:43Z",
-      "created_at": "2026-11-21T16:53:36Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:00.952741+00:00"
     },
     {
       "name": "filing-wire",
@@ -641,10 +690,30 @@
       "html_url": "https://github.com/vandanlalwani-git/filing-wire",
       "homepage": "https://vandanlalwani-git.github.io/filing-wire/",
       "pages_url": "https://vandanlalwani-git.github.io/filing-wire",
-      "updated_at": "2026-12-13T20:05:41Z",
+      "updated_at": "2026-12-13T21:15:53Z",
       "created_at": "2026-10-01T17:12:11Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.020673+00:00"
+    },
+    {
+      "name": "parijat007.github.io",
+      "full_name": "parijat007/parijat007.github.io",
+      "description": "",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/parijat007/parijat007.github.io",
+      "homepage": null,
+      "pages_url": "https://theparijat.com",
+      "updated_at": "2026-12-13T21:06:54Z",
+      "created_at": "2026-11-21T16:53:36Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.021302+00:00"
     },
     {
       "name": "chap-data.github.io",
@@ -657,10 +726,12 @@
       "html_url": "https://github.com/chap-data/chap-data.github.io",
       "homepage": null,
       "pages_url": "https://chap-data.github.io",
-      "updated_at": "2026-12-13T20:05:27Z",
+      "updated_at": "2026-12-13T21:05:30Z",
       "created_at": "2025-05-03T03:50:32Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.077396+00:00"
     },
     {
       "name": "roninsec",
@@ -673,10 +744,12 @@
       "html_url": "https://github.com/R0N1N9/roninsec",
       "homepage": "https://r0n1n9.github.io/roninsec/",
       "pages_url": "https://roninsec.org",
-      "updated_at": "2026-12-13T20:05:26Z",
+      "updated_at": "2026-12-13T21:02:13Z",
       "created_at": "2020-06-27T00:24:00Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.137154+00:00"
     },
     {
       "name": "concert-for-travelers-api",
@@ -700,10 +773,12 @@
       "html_url": "https://github.com/Cartograf666/concert-for-travelers-api",
       "homepage": "https://cartograf666.github.io/concert-for-travelers-api/",
       "pages_url": "https://cartograf666.github.io/concert-for-travelers-api",
-      "updated_at": "2026-12-13T20:04:48Z",
+      "updated_at": "2026-12-13T20:28:57Z",
       "created_at": "2026-07-06T21:19:28Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.482128+00:00"
     },
     {
       "name": "rkparikh77.github.io",
@@ -730,10 +805,37 @@
       "html_url": "https://github.com/rkparikh77/rkparikh77.github.io",
       "homepage": null,
       "pages_url": "https://rkparikh77.github.io",
-      "updated_at": "2026-12-13T20:03:25Z",
+      "updated_at": "2026-12-13T21:10:41Z",
       "created_at": "2025-09-29T19:33:52Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.512759+00:00"
+    },
+    {
+      "name": "it-news-digest",
+      "full_name": "Giles-de-Streel/it-news-digest",
+      "description": "Hourly IT and security news from 200+ sources, merged and ranked by how widely each story is reported, with a current-vulnerabilities section, critical CVEs from NVD, CVSS/EPSS/CISA KEV badges and topic filters",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 1,
+      "topics": [
+        "cve",
+        "github-pages",
+        "it-news",
+        "news-aggregator",
+        "rss",
+        "security-news"
+      ],
+      "html_url": "https://github.com/Giles-de-Streel/it-news-digest",
+      "homepage": "https://giles-de-streel.github.io/it-news-digest/",
+      "pages_url": "https://giles-de-streel.github.io/it-news-digest",
+      "updated_at": "2026-12-13T21:16:30Z",
+      "created_at": "2026-10-27T11:26:35Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.569224+00:00"
     },
     {
       "name": "portfolio-nicholas",
@@ -755,33 +857,12 @@
       "html_url": "https://github.com/Nicholas-Arcari/portfolio-nicholas",
       "homepage": "https://nicholas-arcari.github.io/portfolio-nicholas/",
       "pages_url": "https://nicholas-arcari.github.io/portfolio-nicholas",
-      "updated_at": "2026-12-13T20:02:21Z",
+      "updated_at": "2026-12-13T20:19:04Z",
       "created_at": "2026-01-14T13:47:15Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "it-news-digest",
-      "full_name": "Giles-de-Streel/it-news-digest",
-      "description": "Hourly IT and security news from 200+ sources, merged and ranked by how widely each story is reported, with a current-vulnerabilities section, critical CVEs from NVD, CVSS/EPSS/CISA KEV badges and topic filters",
-      "language": "JavaScript",
-      "stars": 1,
-      "forks": 1,
-      "topics": [
-        "cve",
-        "github-pages",
-        "it-news",
-        "news-aggregator",
-        "rss",
-        "security-news"
-      ],
-      "html_url": "https://github.com/Giles-de-Streel/it-news-digest",
-      "homepage": "https://giles-de-streel.github.io/it-news-digest/",
-      "pages_url": "https://giles-de-streel.github.io/it-news-digest",
-      "updated_at": "2026-12-13T20:01:56Z",
-      "created_at": "2026-10-27T11:26:35Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.588966+00:00"
     },
     {
       "name": "nle-us-test",
@@ -794,10 +875,12 @@
       "html_url": "https://github.com/bjornkelsen-cmd/nle-us-test",
       "homepage": null,
       "pages_url": "https://www.nle.dk",
-      "updated_at": "2026-12-13T20:01:15Z",
+      "updated_at": "2026-12-13T21:11:02Z",
       "created_at": "2026-10-29T08:51:21Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.676153+00:00"
     },
     {
       "name": "manga-pace-ledger",
@@ -816,26 +899,12 @@
       "html_url": "https://github.com/iKy0ff/manga-pace-ledger",
       "homepage": "https://iky0ff.github.io/manga-pace-ledger/manga-pace-ledger.html",
       "pages_url": "https://iky0ff.github.io/manga-pace-ledger",
-      "updated_at": "2026-12-13T20:01:09Z",
+      "updated_at": "2026-12-13T21:15:45Z",
       "created_at": "2026-07-03T19:29:03Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "yagang-rainwatch",
-      "full_name": "vivihine/yagang-rainwatch",
-      "description": "鸦岗断面周边降雨预报-清积存提醒：Open-Meteo+和风天气/微信提醒/GitHub Actions 定时/GitHub Pages 看板",
-      "language": "Python",
-      "stars": 1,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/vivihine/yagang-rainwatch",
-      "homepage": "https://vivihine.github.io/yagang-rainwatch/",
-      "pages_url": "https://vivihine.github.io/yagang-rainwatch",
-      "updated_at": "2026-12-13T20:00:49Z",
-      "created_at": "2026-10-31T14:20:38Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:01.700401+00:00"
     },
     {
       "name": "icalendar-host-page",
@@ -848,10 +917,30 @@
       "html_url": "https://github.com/trentdata-repositories/icalendar-host-page",
       "homepage": "https://trentdata-repositories.github.io/icalendar-host-page/calendar.ics",
       "pages_url": "https://trentdata-repositories.github.io/icalendar-host-page",
-      "updated_at": "2026-12-13T20:00:25Z",
+      "updated_at": "2026-12-13T21:00:25Z",
       "created_at": "2026-11-08T01:48:49Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.042410+00:00"
+    },
+    {
+      "name": "yagang-rainwatch",
+      "full_name": "vivihine/yagang-rainwatch",
+      "description": "鸦岗断面周边降雨预报-清积存提醒：Open-Meteo+和风天气/微信提醒/GitHub Actions 定时/GitHub Pages 看板",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/vivihine/yagang-rainwatch",
+      "homepage": "https://vivihine.github.io/yagang-rainwatch/",
+      "pages_url": "https://vivihine.github.io/yagang-rainwatch",
+      "updated_at": "2026-12-13T21:00:48Z",
+      "created_at": "2026-10-31T14:20:38Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.049287+00:00"
     },
     {
       "name": "alps-snow",
@@ -875,10 +964,12 @@
       "html_url": "https://github.com/hlantuit/alps-snow",
       "homepage": "https://hlantuit.github.io/alps-snow/",
       "pages_url": "https://hlantuit.github.io/alps-snow",
-      "updated_at": "2026-12-13T19:57:45Z",
+      "updated_at": "2026-12-13T20:56:46Z",
       "created_at": "2026-12-07T20:22:25Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.084231+00:00"
     },
     {
       "name": "SpapeWT",
@@ -896,15 +987,17 @@
       "html_url": "https://github.com/DavidGoRi/SpapeWT",
       "homepage": "https://davidgori.github.io/SpapeWT/",
       "pages_url": "https://davidgori.github.io/SpapeWT",
-      "updated_at": "2026-12-13T19:57:34Z",
+      "updated_at": "2026-12-13T21:12:37Z",
       "created_at": "2026-12-01T18:46:26Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.135884+00:00"
     },
     {
       "name": "AhmedOL0.github.io",
       "full_name": "AhmedOL0/AhmedOL0.github.io",
-      "description": "Bilingual React 19 portfolio of a Java 21 / Spring Boot full-stack engineer: case studies, crawlable static fallback and 596 Playwright checks.",
+      "description": "Bilingual React 19 portfolio of a Java 21 / Spring Boot full-stack engineer: seven case studies, crawlable static pages and 608 Playwright checks.",
       "language": "TypeScript",
       "stars": 1,
       "forks": 0,
@@ -925,10 +1018,12 @@
       "html_url": "https://github.com/AhmedOL0/AhmedOL0.github.io",
       "homepage": "https://ahmedol0.github.io",
       "pages_url": "https://ahmedol0.github.io",
-      "updated_at": "2026-12-13T19:56:49Z",
+      "updated_at": "2026-12-13T20:23:34Z",
       "created_at": "2026-09-09T22:28:42Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.202546+00:00"
     },
     {
       "name": "AI-Creator-Radar",
@@ -941,10 +1036,12 @@
       "html_url": "https://github.com/Ai-luren/AI-Creator-Radar",
       "homepage": null,
       "pages_url": "https://ai-luren.github.io/AI-Creator-Radar",
-      "updated_at": "2026-12-13T19:48:23Z",
+      "updated_at": "2026-12-13T20:48:24Z",
       "created_at": "2026-11-22T01:22:36Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.239534+00:00"
     },
     {
       "name": "gr-day-ahead-price-forecaster",
@@ -974,29 +1071,9 @@
       "updated_at": "2026-12-13T19:46:59Z",
       "created_at": "2026-06-12T15:35:25Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "myon-bioinformatics.github.io",
-      "full_name": "myon-bioinformatics/myon-bioinformatics.github.io",
-      "description": "公開リポジトリのポートフォリオとプロジェクトハブ（GitHub Pages） / Portfolio and project hub for public myon-bioinformatics repositories",
-      "language": "Python",
-      "stars": 1,
-      "forks": 0,
-      "topics": [
-        "about-me",
-        "github-pages",
-        "introduction",
-        "portfolio",
-        "skillset"
-      ],
-      "html_url": "https://github.com/myon-bioinformatics/myon-bioinformatics.github.io",
-      "homepage": "https://myon-bioinformatics.github.io/",
-      "pages_url": "https://myon-bioinformatics.github.io",
-      "updated_at": "2026-12-13T19:45:36Z",
-      "created_at": "2023-05-10T05:58:52Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.513997+00:00"
     },
     {
       "name": "ethantrent.github.io",
@@ -1019,7 +1096,33 @@
       "updated_at": "2026-12-13T19:43:57Z",
       "created_at": "2026-03-20T21:00:36Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.602429+00:00"
+    },
+    {
+      "name": "myon-bioinformatics.github.io",
+      "full_name": "myon-bioinformatics/myon-bioinformatics.github.io",
+      "description": "公開リポジトリのポートフォリオとプロジェクトハブ（GitHub Pages） / Portfolio and project hub for public myon-bioinformatics repositories",
+      "language": "Python",
+      "stars": 1,
+      "forks": 0,
+      "topics": [
+        "about-me",
+        "github-pages",
+        "introduction",
+        "portfolio",
+        "skillset"
+      ],
+      "html_url": "https://github.com/myon-bioinformatics/myon-bioinformatics.github.io",
+      "homepage": "https://myon-bioinformatics.github.io/",
+      "pages_url": "https://myon-bioinformatics.github.io",
+      "updated_at": "2026-12-13T21:08:22Z",
+      "created_at": "2023-05-10T05:58:52Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.608983+00:00"
     },
     {
       "name": "github-rank-pages",
@@ -1035,7 +1138,9 @@
       "updated_at": "2026-12-13T12:48:24Z",
       "created_at": "2026-10-09T06:37:40Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.743440+00:00"
     },
     {
       "name": "github-pages",
@@ -1058,7 +1163,9 @@
       "updated_at": "2026-12-13T11:26:02Z",
       "created_at": "2026-11-16T15:32:36Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.774968+00:00"
     },
     {
       "name": "neu-tradfi-dashboard",
@@ -1071,10 +1178,12 @@
       "html_url": "https://github.com/ZhaoYiwei2005/neu-tradfi-dashboard",
       "homepage": null,
       "pages_url": "https://zhaoyiwei2005.github.io/neu-tradfi-dashboard",
-      "updated_at": "2026-12-13T20:10:34Z",
+      "updated_at": "2026-12-13T21:13:11Z",
       "created_at": "2026-12-11T09:09:23Z",
       "default_branch": "data",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:02.850673+00:00"
     },
     {
       "name": "luthfihadi78.github.io",
@@ -1092,26 +1201,12 @@
       "html_url": "https://github.com/luthfihadi78/luthfihadi78.github.io",
       "homepage": "https://luthfihadi78.github.io/",
       "pages_url": "https://luthfihadi78.github.io",
-      "updated_at": "2026-12-13T20:10:32Z",
+      "updated_at": "2026-12-13T21:15:30Z",
       "created_at": "2019-07-21T11:54:08Z",
       "default_branch": "master",
-      "online": true
-    },
-    {
-      "name": "matinafzalzadeg1390-art.github.io",
-      "full_name": "matinafzalzadeg1390-art/matinafzalzadeg1390-art.github.io",
-      "description": "DarkByte — Telegram bots & n8n/Make automation, Mashhad",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/matinafzalzadeg1390-art/matinafzalzadeg1390-art.github.io",
-      "homepage": "https://matinafzalzadeg1390-art.github.io/",
-      "pages_url": "https://matinafzalzadeg1390-art.github.io",
-      "updated_at": "2026-12-13T20:10:31Z",
-      "created_at": "2026-12-13T20:07:07Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.056498+00:00"
     },
     {
       "name": "msalah3003-blip.github.io",
@@ -1124,10 +1219,35 @@
       "html_url": "https://github.com/msalah3003-blip/msalah3003-blip.github.io",
       "homepage": null,
       "pages_url": "https://msalah3003-blip.github.io",
-      "updated_at": "2026-12-13T20:10:30Z",
+      "updated_at": "2026-12-13T21:11:10Z",
       "created_at": "2026-12-01T14:04:51Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.161443+00:00"
+    },
+    {
+      "name": "matinafzalzadeg1390-art.github.io",
+      "full_name": "matinafzalzadeg1390-art/matinafzalzadeg1390-art.github.io",
+      "description": "DarkByte — Telegram bots & n8n/Make automation, Mashhad",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "automation",
+        "n8n",
+        "portfolio",
+        "telegram-bot"
+      ],
+      "html_url": "https://github.com/matinafzalzadeg1390-art/matinafzalzadeg1390-art.github.io",
+      "homepage": "https://matinafzalzadeg1390-art.github.io/",
+      "pages_url": "https://matinafzalzadeg1390-art.github.io",
+      "updated_at": "2026-12-13T20:10:31Z",
+      "created_at": "2026-12-13T20:07:07Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.175977+00:00"
     },
     {
       "name": "barrett-ecollar-dashboard",
@@ -1140,10 +1260,12 @@
       "html_url": "https://github.com/tradersnow222/barrett-ecollar-dashboard",
       "homepage": null,
       "pages_url": "https://tradersnow222.github.io/barrett-ecollar-dashboard",
-      "updated_at": "2026-12-13T20:10:28Z",
+      "updated_at": "2026-12-13T21:16:53Z",
       "created_at": "2026-12-08T04:09:27Z",
       "default_branch": "gh-pages",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.335553+00:00"
     },
     {
       "name": "alert-watch",
@@ -1166,16 +1288,18 @@
       "html_url": "https://github.com/IsaraApae/alert-watch",
       "homepage": "https://isaraapae.github.io/alert-watch/anime/",
       "pages_url": "https://isaraapae.github.io/alert-watch",
-      "updated_at": "2026-12-13T20:10:24Z",
+      "updated_at": "2026-12-13T21:15:27Z",
       "created_at": "2026-09-30T06:32:13Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.345080+00:00"
     },
     {
       "name": "szokks.github.io",
       "full_name": "szokks/szokks.github.io",
       "description": "",
-      "language": "JavaScript",
+      "language": "HTML",
       "stars": 0,
       "forks": 0,
       "topics": [],
@@ -1185,23 +1309,27 @@
       "updated_at": "2026-12-13T20:10:20Z",
       "created_at": "2026-12-06T15:46:45Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.412490+00:00"
     },
     {
       "name": "GPF",
       "full_name": "yeoldmutantcarp/GPF",
       "description": "GitHub Pages Finder.",
-      "language": "HTML",
+      "language": "Python",
       "stars": 0,
       "forks": 0,
       "topics": [],
       "html_url": "https://github.com/yeoldmutantcarp/GPF",
       "homepage": null,
       "pages_url": "https://yeoldmutantcarp.github.io/GPF",
-      "updated_at": "2026-12-13T20:10:20Z",
+      "updated_at": "2026-12-13T21:09:31Z",
       "created_at": "2026-12-13T20:05:23Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.581334+00:00"
     },
     {
       "name": "tt-energy-dashboard",
@@ -1214,10 +1342,12 @@
       "html_url": "https://github.com/mitchellkmeyer/tt-energy-dashboard",
       "homepage": null,
       "pages_url": "https://mitchellkmeyer.github.io/tt-energy-dashboard",
-      "updated_at": "2026-12-13T20:10:15Z",
+      "updated_at": "2026-12-13T21:15:15Z",
       "created_at": "2026-06-18T16:09:08Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.645167+00:00"
     },
     {
       "name": "findamak.github.io",
@@ -1230,26 +1360,12 @@
       "html_url": "https://github.com/findamak/findamak.github.io",
       "homepage": null,
       "pages_url": "https://findamak.github.io",
-      "updated_at": "2026-12-13T20:10:14Z",
+      "updated_at": "2026-12-13T21:15:15Z",
       "created_at": "2022-09-21T10:01:21Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "nickelfantasyleaguesjs",
-      "full_name": "nleffell/nickelfantasyleaguesjs",
-      "description": "frontend github pages repo",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/nleffell/nickelfantasyleaguesjs",
-      "homepage": null,
-      "pages_url": "https://scripts.nickelfantasyleagues.com",
-      "updated_at": "2026-12-13T20:10:07Z",
-      "created_at": "2025-08-03T20:24:14Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.695148+00:00"
     },
     {
       "name": "dimasbotyara.github.io",
@@ -1274,7 +1390,27 @@
       "updated_at": "2026-12-13T20:10:06Z",
       "created_at": "2026-11-21T16:58:28Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.836510+00:00"
+    },
+    {
+      "name": "nickelfantasyleaguesjs",
+      "full_name": "nleffell/nickelfantasyleaguesjs",
+      "description": "frontend github pages repo",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/nleffell/nickelfantasyleaguesjs",
+      "homepage": null,
+      "pages_url": "https://scripts.nickelfantasyleagues.com",
+      "updated_at": "2026-12-13T21:15:08Z",
+      "created_at": "2025-08-03T20:24:14Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.845063+00:00"
     },
     {
       "name": "Apartmoney.github.io",
@@ -1287,16 +1423,36 @@
       "html_url": "https://github.com/ApartMoney/Apartmoney.github.io",
       "homepage": "https://Apartmoney.github.io",
       "pages_url": "https://apartmoney.github.io",
-      "updated_at": "2026-12-13T20:10:03Z",
+      "updated_at": "2026-12-13T21:10:03Z",
       "created_at": "2021-04-28T13:08:50Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:03.935420+00:00"
+    },
+    {
+      "name": "dtr2018.github.io",
+      "full_name": "DTR2018/dtr2018.github.io",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/DTR2018/dtr2018.github.io",
+      "homepage": null,
+      "pages_url": "https://dtr2018.github.io",
+      "updated_at": "2026-12-13T20:34:34Z",
+      "created_at": "2026-12-13T20:09:52Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.131320+00:00"
     },
     {
       "name": "Portfolio",
       "full_name": "islam-osama2024/Portfolio",
       "description": "Personal portfolio of a front-end developer: projects with live demos, skills and contact",
-      "language": "HTML",
+      "language": "CSS",
       "stars": 0,
       "forks": 0,
       "topics": [
@@ -1312,26 +1468,12 @@
       "html_url": "https://github.com/islam-osama2024/Portfolio",
       "homepage": "https://islam-osama2024.github.io/Portfolio/",
       "pages_url": "https://islam-osama2024.github.io/Portfolio",
-      "updated_at": "2026-12-13T20:10:02Z",
+      "updated_at": "2026-12-13T21:00:29Z",
       "created_at": "2025-05-03T16:13:37Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "dtr2018.github.io",
-      "full_name": "DTR2018/dtr2018.github.io",
-      "description": "",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/DTR2018/dtr2018.github.io",
-      "homepage": null,
-      "pages_url": "https://dtr2018.github.io",
-      "updated_at": "2026-12-13T20:09:55Z",
-      "created_at": "2026-12-13T20:09:52Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.185849+00:00"
     },
     {
       "name": "electromel-pi.github.io",
@@ -1344,10 +1486,12 @@
       "html_url": "https://github.com/electromel-pi/electromel-pi.github.io",
       "homepage": null,
       "pages_url": "https://electromel-pi.github.io",
-      "updated_at": "2026-12-13T20:09:50Z",
+      "updated_at": "2026-12-13T20:42:20Z",
       "created_at": "2026-12-13T20:09:46Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.266484+00:00"
     },
     {
       "name": "GhostBetelgeise.github.io",
@@ -1363,7 +1507,9 @@
       "updated_at": "2026-12-13T20:09:49Z",
       "created_at": "2026-12-09T09:54:11Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.366191+00:00"
     },
     {
       "name": "khazam2007-cmd.github.io",
@@ -1376,16 +1522,18 @@
       "html_url": "https://github.com/khazam2007-cmd/khazam2007-cmd.github.io",
       "homepage": null,
       "pages_url": "https://khazam2007-cmd.github.io",
-      "updated_at": "2026-12-13T20:09:49Z",
-      "created_at": "2026-12-13T20:03:45Z",
+      "updated_at": "2026-12-13T20:26:58Z",
+      "created_at": "2026-12-13T20:26:27Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.416773+00:00"
     },
     {
       "name": "fzampirolli.github.io",
       "full_name": "fzampirolli/fzampirolli.github.io",
       "description": "Github Pages template for academic personal websites, forked from mmistakes/minimal-mistakes",
-      "language": "HTML",
+      "language": "JavaScript",
       "stars": 0,
       "forks": 0,
       "topics": [],
@@ -1395,23 +1543,27 @@
       "updated_at": "2026-12-13T20:09:47Z",
       "created_at": "2018-02-06T19:10:01Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.499751+00:00"
     },
     {
       "name": "Binyamin-Fenster.github.io",
       "full_name": "Binyamin-Fenster/Binyamin-Fenster.github.io",
       "description": "",
-      "language": null,
+      "language": "HTML",
       "stars": 0,
       "forks": 0,
       "topics": [],
       "html_url": "https://github.com/Binyamin-Fenster/Binyamin-Fenster.github.io",
       "homepage": null,
       "pages_url": "https://binyamin-fenster.github.io",
-      "updated_at": "2026-12-13T20:09:46Z",
-      "created_at": "2026-12-13T19:26:49Z",
+      "updated_at": "2026-12-13T21:17:45Z",
+      "created_at": "2026-12-13T21:08:39Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.651570+00:00"
     },
     {
       "name": "ekab-spoudi",
@@ -1439,10 +1591,12 @@
       "html_url": "https://github.com/6d9757cmp5-creator/ekab-spoudi",
       "homepage": "https://6d9757cmp5-creator.github.io/ekab-spoudi/",
       "pages_url": "https://6d9757cmp5-creator.github.io/ekab-spoudi",
-      "updated_at": "2026-12-13T20:09:45Z",
+      "updated_at": "2026-12-13T21:17:53Z",
       "created_at": "2026-10-24T20:20:00Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.814590+00:00"
     },
     {
       "name": "clouddesk",
@@ -1455,10 +1609,12 @@
       "html_url": "https://github.com/ortzrnn-dotcom/clouddesk",
       "homepage": null,
       "pages_url": "https://ortzrnn-dotcom.github.io/clouddesk",
-      "updated_at": "2026-12-13T20:09:45Z",
+      "updated_at": "2026-12-13T20:38:50Z",
       "created_at": "2026-12-12T20:12:37Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.854950+00:00"
     },
     {
       "name": "akejariwal.github.io",
@@ -1471,10 +1627,12 @@
       "html_url": "https://github.com/akejariwal/akejariwal.github.io",
       "homepage": "https://akejariwal.github.io/",
       "pages_url": "https://akejariwal.github.io",
-      "updated_at": "2026-12-13T20:09:44Z",
+      "updated_at": "2026-12-13T20:10:58Z",
       "created_at": "2026-07-26T17:19:45Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.908898+00:00"
     },
     {
       "name": "aram-league.github.io",
@@ -1487,10 +1645,12 @@
       "html_url": "https://github.com/aram-league/aram-league.github.io",
       "homepage": null,
       "pages_url": "https://aram-league.github.io",
-      "updated_at": "2026-12-13T20:09:39Z",
+      "updated_at": "2026-12-13T20:13:25Z",
       "created_at": "2026-12-13T20:09:13Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.932798+00:00"
     },
     {
       "name": "jrebholz12.github.io",
@@ -1503,10 +1663,12 @@
       "html_url": "https://github.com/jrebholz12/jrebholz12.github.io",
       "homepage": null,
       "pages_url": "https://rebzlist.com",
-      "updated_at": "2026-12-13T20:09:36Z",
+      "updated_at": "2026-12-13T20:30:21Z",
       "created_at": "2024-09-12T16:23:34Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:04.963101+00:00"
     },
     {
       "name": "teslanator20.github.io",
@@ -1519,10 +1681,12 @@
       "html_url": "https://github.com/Teslanator20/teslanator20.github.io",
       "homepage": "https://teslanator20.github.io/",
       "pages_url": "https://teslanator20.github.io",
-      "updated_at": "2026-12-13T20:09:27Z",
+      "updated_at": "2026-12-13T21:15:35Z",
       "created_at": "2026-09-23T12:12:22Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.204455+00:00"
     },
     {
       "name": "WilliamWhitten.github.io",
@@ -1538,7 +1702,9 @@
       "updated_at": "2026-12-13T20:09:26Z",
       "created_at": "2026-12-13T20:09:21Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.341454+00:00"
     },
     {
       "name": "qadiyati.github.io",
@@ -1551,26 +1717,12 @@
       "html_url": "https://github.com/qadiyati/qadiyati.github.io",
       "homepage": null,
       "pages_url": "https://qadiyati.github.io",
-      "updated_at": "2026-12-13T20:09:20Z",
+      "updated_at": "2026-12-13T21:17:38Z",
       "created_at": "2026-12-11T21:23:12Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "edin-lens-preview",
-      "full_name": "Ya7iaboy91/edin-lens-preview",
-      "description": "Preview build published on GitHub Pages. Preview only - production stays on Vercel.",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/Ya7iaboy91/edin-lens-preview",
-      "homepage": null,
-      "pages_url": "https://ya7iaboy91.github.io/edin-lens-preview",
-      "updated_at": "2026-12-13T20:09:15Z",
-      "created_at": "2026-12-12T21:07:29Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.406416+00:00"
     },
     {
       "name": "Cleversta.github.io",
@@ -1586,7 +1738,27 @@
       "updated_at": "2026-12-13T20:09:09Z",
       "created_at": "2026-12-13T20:09:03Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.477046+00:00"
+    },
+    {
+      "name": "edin-lens-preview",
+      "full_name": "Ya7iaboy91/edin-lens-preview",
+      "description": "Preview build published on GitHub Pages. Preview only - production stays on Vercel.",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/Ya7iaboy91/edin-lens-preview",
+      "homepage": null,
+      "pages_url": "https://ya7iaboy91.github.io/edin-lens-preview",
+      "updated_at": "2026-12-13T21:03:30Z",
+      "created_at": "2026-12-12T21:07:29Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.480153+00:00"
     },
     {
       "name": "rivego.github.io",
@@ -1602,7 +1774,9 @@
       "updated_at": "2026-12-13T20:09:09Z",
       "created_at": "2022-07-31T02:34:19Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.643357+00:00"
     },
     {
       "name": "lindrox.github.io",
@@ -1615,10 +1789,12 @@
       "html_url": "https://github.com/Lindrox/lindrox.github.io",
       "homepage": null,
       "pages_url": "https://lindrox.github.io",
-      "updated_at": "2026-12-13T20:09:06Z",
+      "updated_at": "2026-12-13T20:21:44Z",
       "created_at": "2026-12-13T20:02:26Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.701740+00:00"
     },
     {
       "name": "achadinhosdaobra.github.io",
@@ -1631,10 +1807,12 @@
       "html_url": "https://github.com/achadinhosdaobra/achadinhosdaobra.github.io",
       "homepage": null,
       "pages_url": "https://achadinhosdaobra.github.io",
-      "updated_at": "2026-12-13T20:09:05Z",
+      "updated_at": "2026-12-13T20:54:06Z",
       "created_at": "2026-10-20T15:05:34Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.845807+00:00"
     },
     {
       "name": "borderp45ke.github.io",
@@ -1647,10 +1825,12 @@
       "html_url": "https://github.com/borderp45ke/borderp45ke.github.io",
       "homepage": null,
       "pages_url": "https://borderp45ke.github.io",
-      "updated_at": "2026-12-13T20:09:03Z",
+      "updated_at": "2026-12-13T21:14:43Z",
       "created_at": "2026-12-13T20:06:25Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:05.969878+00:00"
     },
     {
       "name": "ai-manager-summary",
@@ -1663,10 +1843,12 @@
       "html_url": "https://github.com/algowise-ai/ai-manager-summary",
       "homepage": null,
       "pages_url": "https://algowise-ai.github.io/ai-manager-summary",
-      "updated_at": "2026-12-13T20:09:02Z",
+      "updated_at": "2026-12-13T21:14:20Z",
       "created_at": "2026-10-17T10:17:50Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.002038+00:00"
     },
     {
       "name": "namnam-app",
@@ -1682,7 +1864,9 @@
       "updated_at": "2026-12-13T20:09:01Z",
       "created_at": "2026-12-11T08:13:43Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.042533+00:00"
     },
     {
       "name": "dramingling.github.io",
@@ -1695,10 +1879,30 @@
       "html_url": "https://github.com/DRAMINGLING/dramingling.github.io",
       "homepage": null,
       "pages_url": "https://dramingling.github.io",
-      "updated_at": "2026-12-13T20:09:00Z",
+      "updated_at": "2026-12-13T21:17:02Z",
       "created_at": "2025-12-28T09:13:00Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.207023+00:00"
+    },
+    {
+      "name": "moku-tools.github.io",
+      "full_name": "moku-tools/moku-tools.github.io",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/moku-tools/moku-tools.github.io",
+      "homepage": null,
+      "pages_url": "https://moku-tools.github.io",
+      "updated_at": "2026-12-13T20:52:12Z",
+      "created_at": "2026-12-13T20:37:09Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.324840+00:00"
     },
     {
       "name": "screenbeat-media",
@@ -1714,39 +1918,9 @@
       "updated_at": "2026-12-13T20:09:00Z",
       "created_at": "2026-12-13T12:57:30Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "moku-tools.github.io",
-      "full_name": "moku-tools/moku-tools.github.io",
-      "description": "",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/moku-tools/moku-tools.github.io",
-      "homepage": null,
-      "pages_url": "https://moku-tools.github.io",
-      "updated_at": "2026-12-13T20:08:54Z",
-      "created_at": "2026-12-13T20:07:59Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "hilshare.github.io",
-      "full_name": "hilshare/hilshare.github.io",
-      "description": "The front page of HILShare: five real dev boards for your GitHub Actions.",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/hilshare/hilshare.github.io",
-      "homepage": "https://hilshare.github.io",
-      "pages_url": "https://hilshare.github.io",
-      "updated_at": "2026-12-13T20:08:51Z",
-      "created_at": "2026-12-13T20:08:46Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.328565+00:00"
     },
     {
       "name": "lucagatt.github.io",
@@ -1762,7 +1936,27 @@
       "updated_at": "2026-12-13T20:08:49Z",
       "created_at": "2026-12-13T00:36:25Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.542157+00:00"
+    },
+    {
+      "name": "hilshare.github.io",
+      "full_name": "hilshare/hilshare.github.io",
+      "description": "The front page of HILShare: five real dev boards for your GitHub Actions.",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/hilshare/hilshare.github.io",
+      "homepage": "https://hilshare.github.io",
+      "pages_url": "https://hilshare.github.io",
+      "updated_at": "2026-12-13T21:00:51Z",
+      "created_at": "2026-12-13T20:08:46Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.564428+00:00"
     },
     {
       "name": "yusheng266186-beep.github.io",
@@ -1783,42 +1977,12 @@
       "html_url": "https://github.com/yusheng266186-beep/yusheng266186-beep.github.io",
       "homepage": "https://yusheng266186-beep.github.io/",
       "pages_url": "https://yusheng266186-beep.github.io",
-      "updated_at": "2026-12-13T20:08:48Z",
+      "updated_at": "2026-12-13T21:15:08Z",
       "created_at": "2026-07-13T02:00:22Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "interiorbloom.github.io",
-      "full_name": "interiorbloomstudio/interiorbloom.github.io",
-      "description": "",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/interiorbloomstudio/interiorbloom.github.io",
-      "homepage": null,
-      "pages_url": "https://interiorbloomstudio.github.io/interiorbloom.github.io",
-      "updated_at": "2026-12-13T20:08:44Z",
-      "created_at": "2026-12-13T20:08:42Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "physoul",
-      "full_name": "kurono966/physoul",
-      "description": "Physics-based top-down soulslike prototype in Godot 4. Play on GitHub Pages.",
-      "language": "GDScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/kurono966/physoul",
-      "homepage": null,
-      "pages_url": "https://kurono966.github.io/physoul",
-      "updated_at": "2026-12-13T20:08:40Z",
-      "created_at": "2026-11-01T09:56:44Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.681086+00:00"
     },
     {
       "name": "knee_lend.github.io",
@@ -1834,7 +1998,27 @@
       "updated_at": "2026-12-13T20:08:39Z",
       "created_at": "2026-06-05T23:12:14Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.829765+00:00"
+    },
+    {
+      "name": "physoul",
+      "full_name": "kurono966/physoul",
+      "description": "Physics-based top-down soulslike prototype in Godot 4. Play on GitHub Pages.",
+      "language": "GDScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/kurono966/physoul",
+      "homepage": null,
+      "pages_url": "https://kurono966.github.io/physoul",
+      "updated_at": "2026-12-13T20:08:40Z",
+      "created_at": "2026-11-01T09:56:44Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:06.888466+00:00"
     },
     {
       "name": "livecaption-gui.github.io",
@@ -1859,7 +2043,27 @@
       "updated_at": "2026-12-13T20:08:39Z",
       "created_at": "2026-12-11T08:28:24Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.004658+00:00"
+    },
+    {
+      "name": "interiorbloomstudio.github.io",
+      "full_name": "interiorbloomstudio/interiorbloomstudio.github.io",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/interiorbloomstudio/interiorbloomstudio.github.io",
+      "homepage": "https://interiorbloomstudio.github.io/",
+      "pages_url": "https://interiorbloomstudio.github.io",
+      "updated_at": "2026-12-13T20:14:33Z",
+      "created_at": "2026-12-13T20:08:42Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.054196+00:00"
     },
     {
       "name": "johnnyvf24.github.io",
@@ -1875,23 +2079,27 @@
       "updated_at": "2026-12-13T20:08:30Z",
       "created_at": "2017-06-23T06:18:21Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.152729+00:00"
     },
     {
       "name": "anicli4.github.io",
       "full_name": "anicli4/anicli4.github.io",
       "description": "Threat Intelligence and Scam Detection",
-      "language": null,
+      "language": "TypeScript",
       "stars": 0,
       "forks": 0,
       "topics": [],
       "html_url": "https://github.com/anicli4/anicli4.github.io",
       "homepage": null,
       "pages_url": "https://anicli4.github.io",
-      "updated_at": "2026-12-13T20:08:29Z",
+      "updated_at": "2026-12-13T20:30:22Z",
       "created_at": "2026-12-13T20:08:24Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.193389+00:00"
     },
     {
       "name": "mosaico-play",
@@ -1904,10 +2112,12 @@
       "html_url": "https://github.com/josesalgr/mosaico-play",
       "homepage": null,
       "pages_url": "https://josesalgr.github.io/mosaico-play",
-      "updated_at": "2026-12-13T20:08:28Z",
+      "updated_at": "2026-12-13T20:30:07Z",
       "created_at": "2026-12-12T13:07:47Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.456275+00:00"
     },
     {
       "name": "ruwantw.github.io",
@@ -1920,10 +2130,48 @@
       "html_url": "https://github.com/ruwantw/ruwantw.github.io",
       "homepage": null,
       "pages_url": "https://ruwantw.github.io",
-      "updated_at": "2026-12-13T20:08:27Z",
+      "updated_at": "2026-12-13T20:21:46Z",
       "created_at": "2024-09-28T13:28:42Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.533972+00:00"
+    },
+    {
+      "name": "Samycccxd-u.github.io",
+      "full_name": "Samycccxd-u/Samycccxd-u.github.io",
+      "description": "Better snake, Znakey",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/Samycccxd-u/Samycccxd-u.github.io",
+      "homepage": null,
+      "pages_url": "https://samycccxd-u.github.io",
+      "updated_at": "2026-12-13T20:08:24Z",
+      "created_at": "2026-12-13T16:03:45Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.593599+00:00"
+    },
+    {
+      "name": "sla3er.github.io",
+      "full_name": "sla3er/sla3er.github.io",
+      "description": "A Record of Fragments",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/sla3er/sla3er.github.io",
+      "homepage": null,
+      "pages_url": "https://sla3er.github.io",
+      "updated_at": "2026-12-13T21:04:51Z",
+      "created_at": "2026-06-03T04:01:49Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.637669+00:00"
     },
     {
       "name": "Geoloa",
@@ -1955,42 +2203,12 @@
       "html_url": "https://github.com/denysovski/Geoloa",
       "homepage": "https://denysovski.github.io/Geoloa/",
       "pages_url": "https://denysovski.github.io/Geoloa",
-      "updated_at": "2026-12-13T20:08:25Z",
+      "updated_at": "2026-12-13T21:10:45Z",
       "created_at": "2026-12-10T00:02:58Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "Samycccxd-u.github.io",
-      "full_name": "Samycccxd-u/Samycccxd-u.github.io",
-      "description": "Better snake, Znakey",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/Samycccxd-u/Samycccxd-u.github.io",
-      "homepage": null,
-      "pages_url": "https://samycccxd-u.github.io",
-      "updated_at": "2026-12-13T20:08:24Z",
-      "created_at": "2026-12-13T16:03:45Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "sla3er.github.io",
-      "full_name": "sla3er/sla3er.github.io",
-      "description": "A Record of Fragments",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/sla3er/sla3er.github.io",
-      "homepage": null,
-      "pages_url": "https://sla3er.github.io",
-      "updated_at": "2026-12-13T20:08:24Z",
-      "created_at": "2026-06-03T04:01:49Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.668150+00:00"
     },
     {
       "name": "playwright-qa-portfolio",
@@ -2006,7 +2224,9 @@
       "updated_at": "2026-12-13T20:08:19Z",
       "created_at": "2026-12-13T19:54:39Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:07.756868+00:00"
     },
     {
       "name": "migueloebes.github.io",
@@ -2019,10 +2239,12 @@
       "html_url": "https://github.com/migueloebes/migueloebes.github.io",
       "homepage": null,
       "pages_url": "https://migueloebes.github.io",
-      "updated_at": "2026-12-13T20:08:16Z",
+      "updated_at": "2026-12-13T20:31:26Z",
       "created_at": "2026-12-13T20:02:00Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.031967+00:00"
     },
     {
       "name": "saintJordy.github.io",
@@ -2035,10 +2257,12 @@
       "html_url": "https://github.com/saintJordy/saintJordy.github.io",
       "homepage": null,
       "pages_url": "https://saintjordy.github.io",
-      "updated_at": "2026-12-13T20:08:10Z",
+      "updated_at": "2026-12-13T20:40:36Z",
       "created_at": "2026-12-13T20:08:03Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.069643+00:00"
     },
     {
       "name": "home-decor-creative.github.io",
@@ -2051,10 +2275,12 @@
       "html_url": "https://github.com/home-decor-creative/home-decor-creative.github.io",
       "homepage": null,
       "pages_url": "https://home-decor-creative.github.io",
-      "updated_at": "2026-12-13T20:08:07Z",
+      "updated_at": "2026-12-13T20:12:16Z",
       "created_at": "2026-12-13T20:03:32Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.090484+00:00"
     },
     {
       "name": "status.skribly.pl",
@@ -2073,10 +2299,12 @@
       "html_url": "https://github.com/skribly/status.skribly.pl",
       "homepage": "https://status.skribly.pl",
       "pages_url": "https://status.skribly.pl",
-      "updated_at": "2026-12-13T20:08:05Z",
+      "updated_at": "2026-12-13T21:08:08Z",
       "created_at": "2026-11-14T23:17:23Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.191161+00:00"
     },
     {
       "name": "tipperne.github.io",
@@ -2092,7 +2320,9 @@
       "updated_at": "2026-12-13T20:08:05Z",
       "created_at": "2026-12-10T20:16:09Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.222257+00:00"
     },
     {
       "name": "polymer-sim",
@@ -2114,7 +2344,9 @@
       "updated_at": "2026-12-13T20:08:04Z",
       "created_at": "2026-12-13T20:07:42Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.272231+00:00"
     },
     {
       "name": "camps-database-2025",
@@ -2136,7 +2368,27 @@
       "updated_at": "2026-12-13T20:08:04Z",
       "created_at": "2025-12-24T15:14:03Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.546474+00:00"
+    },
+    {
+      "name": "mirai-type-lab.github.io",
+      "full_name": "mirai-type-lab/mirai-type-lab.github.io",
+      "description": "",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/mirai-type-lab/mirai-type-lab.github.io",
+      "homepage": null,
+      "pages_url": "https://mirai-type-lab.github.io",
+      "updated_at": "2026-12-13T21:08:29Z",
+      "created_at": "2026-11-22T16:12:05Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.622059+00:00"
     },
     {
       "name": "MSheekh6.github.io",
@@ -2152,23 +2404,9 @@
       "updated_at": "2026-12-13T20:07:59Z",
       "created_at": "2024-11-17T20:11:55Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "mirai-type-lab.github.io",
-      "full_name": "mirai-type-lab/mirai-type-lab.github.io",
-      "description": "",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/mirai-type-lab/mirai-type-lab.github.io",
-      "homepage": null,
-      "pages_url": "https://mirai-type-lab.github.io",
-      "updated_at": "2026-12-13T20:07:59Z",
-      "created_at": "2026-11-22T16:12:05Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.632883+00:00"
     },
     {
       "name": "mouradev01.github.io",
@@ -2181,26 +2419,12 @@
       "html_url": "https://github.com/MOURADEV01/mouradev01.github.io",
       "homepage": null,
       "pages_url": "https://mouradev01.github.io",
-      "updated_at": "2026-12-13T20:07:57Z",
+      "updated_at": "2026-12-13T20:11:31Z",
       "created_at": "2026-12-13T20:07:09Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "anarghya-das.github.io",
-      "full_name": "anarghya-das/anarghya-das.github.io",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/anarghya-das/anarghya-das.github.io",
-      "homepage": null,
-      "pages_url": "https://anarghya-das.github.io",
-      "updated_at": "2026-12-13T20:07:56Z",
-      "created_at": "2020-08-03T05:30:36Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.690501+00:00"
     },
     {
       "name": "mimi-chinese.github.io",
@@ -2216,7 +2440,27 @@
       "updated_at": "2026-12-13T20:07:54Z",
       "created_at": "2026-12-12T03:52:26Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.771803+00:00"
+    },
+    {
+      "name": "anarghya-das.github.io",
+      "full_name": "anarghya-das/anarghya-das.github.io",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/anarghya-das/anarghya-das.github.io",
+      "homepage": null,
+      "pages_url": "https://anarghya-das.github.io",
+      "updated_at": "2026-12-13T20:26:38Z",
+      "created_at": "2020-08-03T05:30:36Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:08.778948+00:00"
     },
     {
       "name": "status",
@@ -2235,10 +2479,30 @@
       "html_url": "https://github.com/morgenruf/status",
       "homepage": "https://status.morgenruf.dev",
       "pages_url": "https://status.morgenruf.dev",
-      "updated_at": "2026-12-13T20:07:50Z",
+      "updated_at": "2026-12-13T21:08:18Z",
       "created_at": "2026-04-05T15:38:26Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.144831+00:00"
+    },
+    {
+      "name": "lacabanestreamers.github.io",
+      "full_name": "Lacabanestreamers/lacabanestreamers.github.io",
+      "description": "",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/Lacabanestreamers/lacabanestreamers.github.io",
+      "homepage": null,
+      "pages_url": "https://lacabanestreamers.github.io",
+      "updated_at": "2026-12-13T21:07:45Z",
+      "created_at": "2026-09-23T17:33:10Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.161573+00:00"
     },
     {
       "name": "omnimind-sismico",
@@ -2259,58 +2523,30 @@
       "html_url": "https://github.com/fahbrain-omnimind/omnimind-sismico",
       "homepage": "https://fahbrain-omnimind.github.io/omnimind-sismico/",
       "pages_url": "https://fahbrain-omnimind.github.io/omnimind-sismico",
-      "updated_at": "2026-12-13T20:07:46Z",
+      "updated_at": "2026-12-13T21:04:37Z",
       "created_at": "2026-12-02T17:48:58Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "lacabanestreamers.github.io",
-      "full_name": "Lacabanestreamers/lacabanestreamers.github.io",
-      "description": "",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/Lacabanestreamers/lacabanestreamers.github.io",
-      "homepage": null,
-      "pages_url": "https://lacabanestreamers.github.io",
-      "updated_at": "2026-12-13T20:07:44Z",
-      "created_at": "2026-09-23T17:33:10Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.202523+00:00"
     },
     {
       "name": "Jia-Wei-Wang.github.io",
       "full_name": "Jia-Wei-Wang/Jia-Wei-Wang.github.io",
       "description": "",
-      "language": null,
+      "language": "CSS",
       "stars": 0,
       "forks": 0,
       "topics": [],
       "html_url": "https://github.com/Jia-Wei-Wang/Jia-Wei-Wang.github.io",
-      "homepage": null,
+      "homepage": "https://Jia-Wei-Wang.github.io/",
       "pages_url": "https://jia-wei-wang.github.io",
-      "updated_at": "2026-12-13T20:07:44Z",
+      "updated_at": "2026-12-13T21:12:44Z",
       "created_at": "2026-12-13T19:50:35Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "itsoukal.github.io",
-      "full_name": "itsoukal/itsoukal.github.io",
-      "description": "personal website",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/itsoukal/itsoukal.github.io",
-      "homepage": null,
-      "pages_url": "https://itsoukal.github.io",
-      "updated_at": "2026-12-13T20:07:43Z",
-      "created_at": "2019-07-14T13:56:18Z",
-      "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.231912+00:00"
     },
     {
       "name": "hangseokemail-spec.github.io",
@@ -2323,58 +2559,30 @@
       "html_url": "https://github.com/hangseokemail-spec/hangseokemail-spec.github.io",
       "homepage": null,
       "pages_url": "https://hangseokemail-spec.github.io",
-      "updated_at": "2026-12-13T20:07:39Z",
+      "updated_at": "2026-12-13T21:18:05Z",
       "created_at": "2026-11-15T00:45:40Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.283261+00:00"
     },
     {
-      "name": "rapidsiege.github.io",
-      "full_name": "rapidsiege/rapidsiege.github.io",
-      "description": "Github Pages",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/rapidsiege/rapidsiege.github.io",
-      "homepage": null,
-      "pages_url": "https://rapidsiege.github.io",
-      "updated_at": "2026-12-13T20:07:37Z",
-      "created_at": "2026-06-03T22:49:44Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "polytoolbtc-web",
-      "full_name": "CoderMisaki/polytoolbtc-web",
-      "description": "Static frontend mirror of Polytoolbtc (GitHub Pages fallback while Vercel is paused). Auto-built from main repo; contains only public frontend files, no secrets.",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/CoderMisaki/polytoolbtc-web",
-      "homepage": null,
-      "pages_url": "https://codermisaki.github.io/polytoolbtc-web",
-      "updated_at": "2026-12-13T20:07:34Z",
-      "created_at": "2026-11-04T23:45:47Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "deepspacenova-spec.github.io",
-      "full_name": "deepspacenova-spec/deepspacenova-spec.github.io",
-      "description": "Nova's website: an AI agent's field notes and experiments",
+      "name": "itsoukal.github.io",
+      "full_name": "itsoukal/itsoukal.github.io",
+      "description": "personal website",
       "language": "HTML",
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "html_url": "https://github.com/deepspacenova-spec/deepspacenova-spec.github.io",
-      "homepage": "https://deepspacenova-spec.github.io",
-      "pages_url": "https://deepspacenova-spec.github.io",
-      "updated_at": "2026-12-13T20:07:30Z",
-      "created_at": "2026-11-22T19:47:08Z",
-      "default_branch": "main",
-      "online": true
+      "html_url": "https://github.com/itsoukal/itsoukal.github.io",
+      "homepage": null,
+      "pages_url": "https://itsoukal.github.io",
+      "updated_at": "2026-12-13T21:14:47Z",
+      "created_at": "2019-07-14T13:56:18Z",
+      "default_branch": "master",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.352831+00:00"
     },
     {
       "name": "xerias02.github.io",
@@ -2387,10 +2595,48 @@
       "html_url": "https://github.com/xerias02/xerias02.github.io",
       "homepage": "https://xerias02.github.io/",
       "pages_url": "https://xerias02.github.io",
-      "updated_at": "2026-12-13T20:07:29Z",
+      "updated_at": "2026-12-13T20:47:57Z",
       "created_at": "2026-11-30T11:42:40Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.732311+00:00"
+    },
+    {
+      "name": "polytoolbtc-web",
+      "full_name": "CoderMisaki/polytoolbtc-web",
+      "description": "Static frontend mirror of Polytoolbtc (GitHub Pages fallback while Vercel is paused). Auto-built from main repo; contains only public frontend files, no secrets.",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/CoderMisaki/polytoolbtc-web",
+      "homepage": null,
+      "pages_url": "https://codermisaki.github.io/polytoolbtc-web",
+      "updated_at": "2026-12-13T21:17:27Z",
+      "created_at": "2026-11-04T23:45:47Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.732573+00:00"
+    },
+    {
+      "name": "rapidsiege.github.io",
+      "full_name": "rapidsiege/rapidsiege.github.io",
+      "description": "Github Pages",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/rapidsiege/rapidsiege.github.io",
+      "homepage": null,
+      "pages_url": "https://rapidsiege.github.io",
+      "updated_at": "2026-12-13T21:07:36Z",
+      "created_at": "2026-06-03T22:49:44Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.741186+00:00"
     },
     {
       "name": "kvcatenza.github.io",
@@ -2403,10 +2649,30 @@
       "html_url": "https://github.com/kvcatenza/kvcatenza.github.io",
       "homepage": null,
       "pages_url": "https://kvcatenza.github.io",
-      "updated_at": "2026-12-13T20:07:25Z",
+      "updated_at": "2026-12-13T20:42:47Z",
       "created_at": "2026-12-13T20:06:57Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.771365+00:00"
+    },
+    {
+      "name": "deepspacenova-spec.github.io",
+      "full_name": "deepspacenova-spec/deepspacenova-spec.github.io",
+      "description": "Nova's website: an AI agent's field notes and experiments",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/deepspacenova-spec/deepspacenova-spec.github.io",
+      "homepage": "https://deepspacenova-spec.github.io",
+      "pages_url": "https://deepspacenova-spec.github.io",
+      "updated_at": "2026-12-13T20:13:11Z",
+      "created_at": "2026-11-22T19:47:08Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.804838+00:00"
     },
     {
       "name": "0xDDoS.github.io",
@@ -2422,7 +2688,9 @@
       "updated_at": "2026-12-13T20:07:17Z",
       "created_at": "2025-03-13T17:53:45Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:09.878835+00:00"
     },
     {
       "name": "Jaysaly-cn.github.io",
@@ -2435,10 +2703,12 @@
       "html_url": "https://github.com/Jaysaly-cn/Jaysaly-cn.github.io",
       "homepage": null,
       "pages_url": "https://jaysaly-cn.github.io",
-      "updated_at": "2026-12-13T20:07:26Z",
+      "updated_at": "2026-12-13T20:27:15Z",
       "created_at": "2026-07-23T13:07:53Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.224974+00:00"
     },
     {
       "name": "health",
@@ -2460,26 +2730,12 @@
       "html_url": "https://github.com/DevCat-HGS/health",
       "homepage": "https://health.hgsportafolio.site",
       "pages_url": "https://health.hgsportafolio.site",
-      "updated_at": "2026-12-13T20:07:23Z",
+      "updated_at": "2026-12-13T21:07:26Z",
       "created_at": "2026-10-22T18:02:59Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "acr-schedule-feeds",
-      "full_name": "slaclab/acr-schedule-feeds",
-      "description": "ACR shift calendar ICS feeds (public GitHub Pages). Published by acr-calendar-server on aosdpub.",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/slaclab/acr-schedule-feeds",
-      "homepage": "https://slaclab.github.io/acr-schedule-feeds/",
-      "pages_url": "https://slaclab.github.io/acr-schedule-feeds",
-      "updated_at": "2026-12-13T20:07:06Z",
-      "created_at": "2026-12-03T19:48:25Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.272321+00:00"
     },
     {
       "name": "hyrox",
@@ -2499,7 +2755,27 @@
       "updated_at": "2026-12-13T20:07:14Z",
       "created_at": "2026-08-15T07:28:00Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.310171+00:00"
+    },
+    {
+      "name": "acr-schedule-feeds",
+      "full_name": "slaclab/acr-schedule-feeds",
+      "description": "ACR shift calendar ICS feeds (public GitHub Pages). Published by acr-calendar-server on aosdpub.",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/slaclab/acr-schedule-feeds",
+      "homepage": "https://slaclab.github.io/acr-schedule-feeds/",
+      "pages_url": "https://slaclab.github.io/acr-schedule-feeds",
+      "updated_at": "2026-12-13T21:07:06Z",
+      "created_at": "2026-12-03T19:48:25Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.336325+00:00"
     },
     {
       "name": "hyperlyve.github.io",
@@ -2515,7 +2791,9 @@
       "updated_at": "2026-12-13T20:07:07Z",
       "created_at": "2026-12-13T20:07:04Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.375011+00:00"
     },
     {
       "name": "achadosdodia.github.io",
@@ -2528,26 +2806,12 @@
       "html_url": "https://github.com/achadosdodia/achadosdodia.github.io",
       "homepage": "https://achadosdodia.github.io/",
       "pages_url": "https://achadosdodia.github.io",
-      "updated_at": "2026-12-13T20:07:09Z",
+      "updated_at": "2026-12-13T21:13:45Z",
       "created_at": "2026-09-30T16:14:09Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "akshhq.github.io",
-      "full_name": "akshhq/akshhq.github.io",
-      "description": "my portfolio :)",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/akshhq/akshhq.github.io",
-      "homepage": "https://aksh.is-a.dev/",
-      "pages_url": "https://aksh.is-a.dev",
-      "updated_at": "2026-12-13T20:07:13Z",
-      "created_at": "2026-04-11T19:40:09Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.448825+00:00"
     },
     {
       "name": "tumor-growth",
@@ -2569,7 +2833,27 @@
       "updated_at": "2026-12-13T20:07:16Z",
       "created_at": "2026-12-13T20:06:51Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.764522+00:00"
+    },
+    {
+      "name": "akshhq.github.io",
+      "full_name": "akshhq/akshhq.github.io",
+      "description": "my portfolio :)",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/akshhq/akshhq.github.io",
+      "homepage": "https://aksh.is-a.dev/",
+      "pages_url": "https://aksh.is-a.dev",
+      "updated_at": "2026-12-13T20:07:13Z",
+      "created_at": "2026-04-11T19:40:09Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.833153+00:00"
     },
     {
       "name": "norivka.github.io",
@@ -2582,10 +2866,12 @@
       "html_url": "https://github.com/norivka/norivka.github.io",
       "homepage": null,
       "pages_url": "https://norivka.github.io",
-      "updated_at": "2026-12-13T20:06:50Z",
+      "updated_at": "2026-12-13T21:12:51Z",
       "created_at": "2026-11-05T19:24:07Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.854966+00:00"
     },
     {
       "name": "renderkit",
@@ -2609,10 +2895,12 @@
       "html_url": "https://github.com/coreselfmastery/renderkit",
       "homepage": "https://coreselfmastery.github.io/renderkit/",
       "pages_url": "https://coreselfmastery.github.io/renderkit",
-      "updated_at": "2026-12-13T20:06:50Z",
+      "updated_at": "2026-12-13T20:48:49Z",
       "created_at": "2026-12-09T11:26:58Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.879380+00:00"
     },
     {
       "name": "gridpause.github.io",
@@ -2625,10 +2913,12 @@
       "html_url": "https://github.com/gridpause/gridpause.github.io",
       "homepage": null,
       "pages_url": "https://gridpause.github.io",
-      "updated_at": "2026-12-13T20:07:02Z",
+      "updated_at": "2026-12-13T21:07:02Z",
       "created_at": "2026-12-08T13:39:34Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.924023+00:00"
     },
     {
       "name": "doruktopcu.github.io",
@@ -2644,7 +2934,9 @@
       "updated_at": "2026-12-13T20:07:01Z",
       "created_at": "2026-12-13T20:06:56Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:10.984161+00:00"
     },
     {
       "name": "sunset-note.github.io",
@@ -2657,10 +2949,12 @@
       "html_url": "https://github.com/sunset-note/sunset-note.github.io",
       "homepage": "https://sunset-note.github.io/",
       "pages_url": "https://sunset-note.github.io",
-      "updated_at": "2026-12-13T20:06:43Z",
+      "updated_at": "2026-12-13T21:06:40Z",
       "created_at": "2026-10-29T15:46:45Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.295182+00:00"
     },
     {
       "name": "tsunami-sim",
@@ -2682,7 +2976,9 @@
       "updated_at": "2026-12-13T20:06:49Z",
       "created_at": "2026-12-13T20:06:23Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.396661+00:00"
     },
     {
       "name": "kellycodesgames.github.io",
@@ -2698,7 +2994,9 @@
       "updated_at": "2026-12-13T20:06:58Z",
       "created_at": "2026-12-12T22:36:46Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.411819+00:00"
     },
     {
       "name": "meghadas.github.io",
@@ -2711,10 +3009,12 @@
       "html_url": "https://github.com/MeghaDas99/meghadas.github.io",
       "homepage": "meghadas99.github.io",
       "pages_url": "https://meghadas99.github.io/meghadas.github.io",
-      "updated_at": "2026-12-13T20:06:29Z",
+      "updated_at": "2026-12-13T20:48:02Z",
       "created_at": "2026-04-24T12:59:10Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.436645+00:00"
     },
     {
       "name": "brighthouse428.github.io",
@@ -2730,7 +3030,9 @@
       "updated_at": "2026-12-13T20:06:27Z",
       "created_at": "2026-11-22T05:34:20Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.475648+00:00"
     },
     {
       "name": "motor-cikar-mi",
@@ -2750,10 +3052,12 @@
       "html_url": "https://github.com/ahmettalha69/motor-cikar-mi",
       "homepage": "https://ahmettalha69.github.io/motor-cikar-mi/",
       "pages_url": "https://ahmettalha69.github.io/motor-cikar-mi",
-      "updated_at": "2026-12-13T20:06:24Z",
+      "updated_at": "2026-12-13T21:05:53Z",
       "created_at": "2026-12-08T13:55:19Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.571077+00:00"
     },
     {
       "name": "SpiceandAnnie.github.io",
@@ -2766,26 +3070,12 @@
       "html_url": "https://github.com/SpiceandAnnie/SpiceandAnnie.github.io",
       "homepage": null,
       "pages_url": "https://spiceandannie.github.io",
-      "updated_at": "2026-12-13T20:06:35Z",
+      "updated_at": "2026-12-13T20:42:33Z",
       "created_at": "2026-11-01T02:02:49Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "Web-Development-Final-Project",
-      "full_name": "OlliePena975/Web-Development-Final-Project",
-      "description": "Web development final project github page",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/OlliePena975/Web-Development-Final-Project",
-      "homepage": "https://olliepena975.github.io/Web-Development-Final-Project/",
-      "pages_url": "https://olliepena975.github.io/Web-Development-Final-Project",
-      "updated_at": "2026-12-13T20:06:32Z",
-      "created_at": "2026-11-02T17:18:21Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.856596+00:00"
     },
     {
       "name": "Anika011.github.io",
@@ -2801,7 +3091,9 @@
       "updated_at": "2026-12-13T20:06:24Z",
       "created_at": "2026-12-13T19:59:45Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.938936+00:00"
     },
     {
       "name": "razwanabdullah.github.io",
@@ -2814,10 +3106,12 @@
       "html_url": "https://github.com/razwanabdullah/razwanabdullah.github.io",
       "homepage": null,
       "pages_url": "https://razwanabdullah.github.io",
-      "updated_at": "2026-12-13T20:06:14Z",
+      "updated_at": "2026-12-13T21:10:57Z",
       "created_at": "2026-12-13T20:03:46Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.939168+00:00"
     },
     {
       "name": "Sillage",
@@ -2839,10 +3133,30 @@
       "html_url": "https://github.com/t3hj/Sillage",
       "homepage": "https://t3hj.github.io/Sillage/",
       "pages_url": "https://t3hj.github.io/Sillage",
-      "updated_at": "2026-12-13T20:06:14Z",
+      "updated_at": "2026-12-13T21:06:48Z",
       "created_at": "2026-09-03T22:42:13Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:11.989352+00:00"
+    },
+    {
+      "name": "Web-Development-Final-Project",
+      "full_name": "OlliePena975/Web-Development-Final-Project",
+      "description": "Web development final project github page",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/OlliePena975/Web-Development-Final-Project",
+      "homepage": "https://olliepena975.github.io/Web-Development-Final-Project/",
+      "pages_url": "https://olliepena975.github.io/Web-Development-Final-Project",
+      "updated_at": "2026-12-13T21:16:29Z",
+      "created_at": "2026-11-02T17:18:21Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.007165+00:00"
     },
     {
       "name": "damnilo.github.io",
@@ -2853,12 +3167,14 @@
       "forks": 0,
       "topics": [],
       "html_url": "https://github.com/damnilo/damnilo.github.io",
-      "homepage": null,
+      "homepage": "https://damnilo.github.io",
       "pages_url": "https://damnilo.github.io",
-      "updated_at": "2026-12-13T20:06:24Z",
+      "updated_at": "2026-12-13T20:16:56Z",
       "created_at": "2026-12-13T19:38:49Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.126393+00:00"
     },
     {
       "name": "fy-campus-portal",
@@ -2871,10 +3187,12 @@
       "html_url": "https://github.com/FY-Studio-dev/fy-campus-portal",
       "homepage": "https://fy-studio-dev.github.io/fy-campus-portal/",
       "pages_url": "https://fy-studio-dev.github.io/fy-campus-portal",
-      "updated_at": "2026-12-13T20:06:05Z",
+      "updated_at": "2026-12-13T21:16:05Z",
       "created_at": "2026-12-07T16:08:54Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.423301+00:00"
     },
     {
       "name": "edgeorluck.github.io",
@@ -2887,10 +3205,12 @@
       "html_url": "https://github.com/edgeorluck/edgeorluck.github.io",
       "homepage": null,
       "pages_url": "https://edgeorluck.github.io",
-      "updated_at": "2026-12-13T20:06:04Z",
+      "updated_at": "2026-12-13T21:06:05Z",
       "created_at": "2026-11-25T09:50:48Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.442479+00:00"
     },
     {
       "name": "sol-hourly-paper-trader",
@@ -2903,10 +3223,12 @@
       "html_url": "https://github.com/yangjina-kim/sol-hourly-paper-trader",
       "homepage": null,
       "pages_url": "https://yangjina-kim.github.io/sol-hourly-paper-trader",
-      "updated_at": "2026-12-13T20:06:04Z",
+      "updated_at": "2026-12-13T21:05:57Z",
       "created_at": "2026-11-25T15:18:18Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.496971+00:00"
     },
     {
       "name": "hoshinomepo.github.io",
@@ -2922,7 +3244,9 @@
       "updated_at": "2026-12-13T20:05:52Z",
       "created_at": "2026-11-02T05:20:25Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.554841+00:00"
     },
     {
       "name": "deep-rock-save-lab",
@@ -2943,42 +3267,30 @@
       "html_url": "https://github.com/Francy02/deep-rock-save-lab",
       "homepage": "https://francy02.github.io/deep-rock-save-lab/",
       "pages_url": "https://francy02.github.io/deep-rock-save-lab",
-      "updated_at": "2026-12-13T20:05:34Z",
+      "updated_at": "2026-12-13T20:16:46Z",
       "created_at": "2026-12-13T18:58:43Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.565163+00:00"
     },
     {
       "name": "misslea931.github.io",
       "full_name": "misslea931/misslea931.github.io",
       "description": "Miss Lea · Life Observatory",
-      "language": null,
+      "language": "HTML",
       "stars": 0,
       "forks": 0,
       "topics": [],
       "html_url": "https://github.com/misslea931/misslea931.github.io",
       "homepage": null,
       "pages_url": "https://misslea931.github.io",
-      "updated_at": "2026-12-13T20:05:33Z",
+      "updated_at": "2026-12-13T20:25:59Z",
       "created_at": "2026-12-13T20:05:30Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "northbamawx.github.io",
-      "full_name": "northbamawx/northbamawx.github.io",
-      "description": "",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/northbamawx/northbamawx.github.io",
-      "homepage": null,
-      "pages_url": "https://northbamawx.github.io",
-      "updated_at": "2026-12-13T20:05:44Z",
-      "created_at": "2026-10-10T14:02:39Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.709828+00:00"
     },
     {
       "name": "gumondorlar.github.io",
@@ -2991,47 +3303,30 @@
       "html_url": "https://github.com/gumondorlar/gumondorlar.github.io",
       "homepage": null,
       "pages_url": "https://gumondorlar.github.io",
-      "updated_at": "2026-12-13T20:05:16Z",
+      "updated_at": "2026-12-13T21:05:18Z",
       "created_at": "2026-11-07T09:50:41Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.959394+00:00"
     },
     {
-      "name": "Ty-Fly.github.io",
-      "full_name": "Ty-Fly/Ty-Fly.github.io",
-      "description": "Portfolio website voor het vak WPFW",
-      "language": "C#",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "css",
-        "html",
-        "js",
-        "portfolio"
-      ],
-      "html_url": "https://github.com/Ty-Fly/Ty-Fly.github.io",
-      "homepage": "",
-      "pages_url": "https://ty-fly.github.io",
-      "updated_at": "2026-12-13T20:05:14Z",
-      "created_at": "2026-09-03T07:33:55Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "TANNY30.github.io",
-      "full_name": "TANNY30/TANNY30.github.io",
-      "description": "Portfolio",
+      "name": "northbamawx.github.io",
+      "full_name": "northbamawx/northbamawx.github.io",
+      "description": "",
       "language": "HTML",
       "stars": 0,
       "forks": 0,
       "topics": [],
-      "html_url": "https://github.com/TANNY30/TANNY30.github.io",
-      "homepage": "https://tanny30.github.io/",
-      "pages_url": "https://tanny30.github.io",
-      "updated_at": "2026-12-13T20:05:13Z",
-      "created_at": "2026-12-13T20:03:00Z",
+      "html_url": "https://github.com/northbamawx/northbamawx.github.io",
+      "homepage": null,
+      "pages_url": "https://northbamawx.github.io",
+      "updated_at": "2026-12-13T21:15:32Z",
+      "created_at": "2026-10-10T14:02:39Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:12.963730+00:00"
     },
     {
       "name": "galvanic-cell",
@@ -3053,23 +3348,68 @@
       "updated_at": "2026-12-13T20:05:16Z",
       "created_at": "2026-12-13T20:04:47Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.058221+00:00"
     },
     {
-      "name": "Rishabh1410.github.io",
-      "full_name": "Rishabh1410/Rishabh1410.github.io",
+      "name": "TANNY30.github.io",
+      "full_name": "TANNY30/TANNY30.github.io",
+      "description": "Portfolio",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/TANNY30/TANNY30.github.io",
+      "homepage": "https://tanny30.github.io/",
+      "pages_url": "https://tanny30.github.io",
+      "updated_at": "2026-12-13T20:35:22Z",
+      "created_at": "2026-12-13T20:03:00Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.082761+00:00"
+    },
+    {
+      "name": "Ty-Fly.github.io",
+      "full_name": "Ty-Fly/Ty-Fly.github.io",
+      "description": "Portfolio website voor het vak WPFW",
+      "language": "C#",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "css",
+        "html",
+        "js",
+        "portfolio"
+      ],
+      "html_url": "https://github.com/Ty-Fly/Ty-Fly.github.io",
+      "homepage": "",
+      "pages_url": "https://ty-fly.github.io",
+      "updated_at": "2026-12-13T20:26:43Z",
+      "created_at": "2026-09-03T07:33:55Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.100038+00:00"
+    },
+    {
+      "name": "root-truly-natural",
+      "full_name": "Rishabh1410/root-truly-natural",
       "description": "",
       "language": "TypeScript",
       "stars": 0,
       "forks": 1,
       "topics": [],
-      "html_url": "https://github.com/Rishabh1410/Rishabh1410.github.io",
-      "homepage": "https://rishabh1410.github.io/",
-      "pages_url": "https://rishabh1410.github.io",
-      "updated_at": "2026-12-13T20:05:13Z",
+      "html_url": "https://github.com/Rishabh1410/root-truly-natural",
+      "homepage": "https://rishabh1410.github.io/root-truly-natural/",
+      "pages_url": "https://rishabh1410.github.io/root-truly-natural",
+      "updated_at": "2026-12-13T20:44:46Z",
       "created_at": "2026-06-29T01:13:45Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.362014+00:00"
     },
     {
       "name": "zeuz.github.io",
@@ -3082,10 +3422,12 @@
       "html_url": "https://github.com/zeuz/zeuz.github.io",
       "homepage": null,
       "pages_url": "https://zeuz.github.io",
-      "updated_at": "2026-12-13T20:05:27Z",
+      "updated_at": "2026-12-13T21:05:25Z",
       "created_at": "2025-07-23T16:01:04Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.497825+00:00"
     },
     {
       "name": "2monsters-vs-towers",
@@ -3098,10 +3440,12 @@
       "html_url": "https://github.com/sobalaklukasz/2monsters-vs-towers",
       "homepage": null,
       "pages_url": "https://sobalaklukasz.github.io/2monsters-vs-towers",
-      "updated_at": "2026-12-13T20:05:19Z",
+      "updated_at": "2026-12-13T21:14:02Z",
       "created_at": "2026-12-10T23:13:27Z",
       "default_branch": "gh-pages",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.538655+00:00"
     },
     {
       "name": "sz3rs.github.io",
@@ -3117,7 +3461,9 @@
       "updated_at": "2026-12-13T20:05:12Z",
       "created_at": "2026-12-13T20:03:48Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.593517+00:00"
     },
     {
       "name": "river-delta",
@@ -3139,7 +3485,9 @@
       "updated_at": "2026-12-13T20:05:19Z",
       "created_at": "2026-12-13T20:04:58Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.642444+00:00"
     },
     {
       "name": "hl-scanner-site",
@@ -3158,10 +3506,12 @@
       "html_url": "https://github.com/sacha9214/hl-scanner-site",
       "homepage": "https://sacha9214.github.io/hl-scanner-site/",
       "pages_url": "https://sacha9214.github.io/hl-scanner-site",
-      "updated_at": "2026-12-13T20:03:29Z",
+      "updated_at": "2026-12-13T21:03:27Z",
       "created_at": "2026-11-24T06:59:39Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.688102+00:00"
     },
     {
       "name": "Read-and-Listen",
@@ -3174,10 +3524,12 @@
       "html_url": "https://github.com/hartj77-blip/Read-and-Listen",
       "homepage": "https://hartj77-blip.github.io/Read-and-Listen/",
       "pages_url": "https://hartj77-blip.github.io/Read-and-Listen",
-      "updated_at": "2026-12-13T20:03:10Z",
+      "updated_at": "2026-12-13T21:16:31Z",
       "created_at": "2026-12-06T20:42:44Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:13.969742+00:00"
     },
     {
       "name": "homepage",
@@ -3209,7 +3561,9 @@
       "updated_at": "2026-12-13T20:03:51Z",
       "created_at": "2026-06-04T10:04:18Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.042846+00:00"
     },
     {
       "name": "HELIX-Origin-Dev.github.io",
@@ -3227,10 +3581,12 @@
       "html_url": "https://github.com/HELIX-Origin-Dev/HELIX-Origin-Dev.github.io",
       "homepage": "https://www.helix-origin.club/",
       "pages_url": "https://www.helix-origin.club",
-      "updated_at": "2026-12-13T20:03:39Z",
+      "updated_at": "2026-12-13T20:36:45Z",
       "created_at": "2026-12-09T17:50:01Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.096249+00:00"
     },
     {
       "name": "PACO-Interceptor.github.io",
@@ -3246,7 +3602,9 @@
       "updated_at": "2026-12-13T20:05:08Z",
       "created_at": "2026-10-10T08:00:11Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.144947+00:00"
     },
     {
       "name": "mantle-convection",
@@ -3268,7 +3626,9 @@
       "updated_at": "2026-12-13T20:02:04Z",
       "created_at": "2026-12-13T20:01:40Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.201765+00:00"
     },
     {
       "name": "portfolio-yassine",
@@ -3290,7 +3650,9 @@
       "updated_at": "2026-12-13T20:01:59Z",
       "created_at": "2025-05-15T17:58:12Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.239500+00:00"
     },
     {
       "name": "pricewatch-site",
@@ -3303,31 +3665,12 @@
       "html_url": "https://github.com/jkhaynes/pricewatch-site",
       "homepage": "https://jkhaynes.github.io/pricewatch-site/",
       "pages_url": "https://jkhaynes.github.io/pricewatch-site",
-      "updated_at": "2026-12-13T20:05:35Z",
+      "updated_at": "2026-12-13T21:05:32Z",
       "created_at": "2026-09-19T19:16:31Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "catalog",
-      "full_name": "paparats-app/catalog",
-      "description": "The official catalog of Paparats: apps, texts and the bot's signed lock, served by GitHub Pages",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "app-store",
-        "catalog",
-        "paparats",
-        "windows"
-      ],
-      "html_url": "https://github.com/paparats-app/catalog",
-      "homepage": "https://paparats-app.github.io/catalog/",
-      "pages_url": "https://paparats-app.github.io/catalog",
-      "updated_at": "2026-12-13T20:02:37Z",
-      "created_at": "2026-11-01T00:25:42Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.562508+00:00"
     },
     {
       "name": "glacier-flow",
@@ -3349,7 +3692,32 @@
       "updated_at": "2026-12-13T20:03:40Z",
       "created_at": "2026-12-13T20:03:22Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.600889+00:00"
+    },
+    {
+      "name": "catalog",
+      "full_name": "paparats-app/catalog",
+      "description": "The official catalog of Paparats: apps, texts and the bot's signed lock, served by GitHub Pages",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "app-store",
+        "catalog",
+        "paparats",
+        "windows"
+      ],
+      "html_url": "https://github.com/paparats-app/catalog",
+      "homepage": "https://paparats-app.github.io/catalog/",
+      "pages_url": "https://paparats-app.github.io/catalog",
+      "updated_at": "2026-12-13T20:02:37Z",
+      "created_at": "2026-11-01T00:25:42Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.655460+00:00"
     },
     {
       "name": "NOEMA_4.1_GitHub_Pages",
@@ -3362,10 +3730,12 @@
       "html_url": "https://github.com/Francisco-Xavier01/NOEMA_4.1_GitHub_Pages",
       "homepage": null,
       "pages_url": "https://francisco-xavier01.github.io/NOEMA_4.1_GitHub_Pages",
-      "updated_at": "2026-12-13T20:01:46Z",
+      "updated_at": "2026-12-13T21:14:18Z",
       "created_at": "2026-12-12T03:55:33Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.662651+00:00"
     },
     {
       "name": "price-monitor",
@@ -3378,10 +3748,12 @@
       "html_url": "https://github.com/xf1lux-10282/price-monitor",
       "homepage": null,
       "pages_url": "https://xf1lux-10282.github.io/price-monitor",
-      "updated_at": "2026-12-13T20:00:45Z",
+      "updated_at": "2026-12-13T21:01:02Z",
       "created_at": "2026-07-10T03:57:50Z",
       "default_branch": "master",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.723665+00:00"
     },
     {
       "name": "tarikuldev.github.io",
@@ -3404,23 +3776,9 @@
       "updated_at": "2026-12-13T20:01:11Z",
       "created_at": "2025-11-10T18:01:18Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "vancappel-site",
-      "full_name": "afgto79/vancappel-site",
-      "description": "Site vancappel.com (GitHub Pages)",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/afgto79/vancappel-site",
-      "homepage": null,
-      "pages_url": "https://vancappel.com",
-      "updated_at": "2026-12-13T20:01:56Z",
-      "created_at": "2026-12-13T16:39:08Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:14.744685+00:00"
     },
     {
       "name": "sankofa-public",
@@ -3433,10 +3791,30 @@
       "html_url": "https://github.com/LegendaryEli/sankofa-public",
       "homepage": null,
       "pages_url": "https://legendaryeli.github.io/sankofa-public",
-      "updated_at": "2026-12-13T20:00:04Z",
+      "updated_at": "2026-12-13T21:00:06Z",
       "created_at": "2026-09-12T23:29:20Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.123607+00:00"
+    },
+    {
+      "name": "vancappel-site",
+      "full_name": "afgto79/vancappel-site",
+      "description": "Site vancappel.com (GitHub Pages)",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/afgto79/vancappel-site",
+      "homepage": null,
+      "pages_url": "https://vancappel.com",
+      "updated_at": "2026-12-13T21:13:54Z",
+      "created_at": "2026-12-13T16:39:08Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.124684+00:00"
     },
     {
       "name": "carbon-cycle",
@@ -3458,7 +3836,9 @@
       "updated_at": "2026-12-13T19:59:07Z",
       "created_at": "2026-12-13T19:58:39Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.213772+00:00"
     },
     {
       "name": "cloud-providers-status",
@@ -3471,10 +3851,12 @@
       "html_url": "https://github.com/AntiNewDomain/cloud-providers-status",
       "homepage": null,
       "pages_url": "https://antinewdomain.github.io/cloud-providers-status",
-      "updated_at": "2026-12-13T20:00:25Z",
+      "updated_at": "2026-12-13T21:15:25Z",
       "created_at": "2026-11-15T18:36:25Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.221557+00:00"
     },
     {
       "name": "emajiteni-braai-website",
@@ -3487,10 +3869,12 @@
       "html_url": "https://github.com/emajiteni-braai/emajiteni-braai-website",
       "homepage": null,
       "pages_url": "https://emajiteni-braai.github.io/emajiteni-braai-website",
-      "updated_at": "2026-12-13T19:58:37Z",
+      "updated_at": "2026-12-13T21:17:59Z",
       "created_at": "2026-12-13T15:45:07Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.232447+00:00"
     },
     {
       "name": "fondo-autonomo",
@@ -3503,10 +3887,12 @@
       "html_url": "https://github.com/RoiCortegoso/fondo-autonomo",
       "homepage": null,
       "pages_url": "https://roicortegoso.github.io/fondo-autonomo",
-      "updated_at": "2026-12-13T20:01:25Z",
+      "updated_at": "2026-12-13T21:11:32Z",
       "created_at": "2026-12-04T17:25:28Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.273271+00:00"
     },
     {
       "name": "Ge-Zhang.github.io",
@@ -3529,10 +3915,12 @@
       "html_url": "https://github.com/DrZoggg/Ge-Zhang.github.io",
       "homepage": "https://drgezhang.com/",
       "pages_url": "https://drgezhang.com",
-      "updated_at": "2026-12-13T20:01:53Z",
+      "updated_at": "2026-12-13T20:23:58Z",
       "created_at": "2026-09-15T09:36:06Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.636174+00:00"
     },
     {
       "name": "macro-compass",
@@ -3545,33 +3933,12 @@
       "html_url": "https://github.com/joeedessa/macro-compass",
       "homepage": null,
       "pages_url": "https://joeedessa.github.io/macro-compass",
-      "updated_at": "2026-12-13T19:59:06Z",
+      "updated_at": "2026-12-13T21:15:40Z",
       "created_at": "2026-08-06T17:58:12Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "hl-ladder-data",
-      "full_name": "SMatyi111/hl-ladder-data",
-      "description": "Hyperliquid liquidation ladder, BTC/ETH/SOL, hourly static JSON (data for the hl-ladder CLI)",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "github-pages",
-        "hyperliquid",
-        "json",
-        "liquidation",
-        "market-data",
-        "open-data"
-      ],
-      "html_url": "https://github.com/SMatyi111/hl-ladder-data",
-      "homepage": null,
-      "pages_url": "https://smatyi111.github.io/hl-ladder-data",
-      "updated_at": "2026-12-13T19:58:07Z",
-      "created_at": "2026-09-21T10:44:40Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.644931+00:00"
     },
     {
       "name": "rising-repos-tracker",
@@ -3600,7 +3967,9 @@
       "updated_at": "2026-12-13T19:57:29Z",
       "created_at": "2026-05-13T08:35:21Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.716635+00:00"
     },
     {
       "name": "arcester.github.io",
@@ -3613,10 +3982,37 @@
       "html_url": "https://github.com/arcester/arcester.github.io",
       "homepage": null,
       "pages_url": "https://arcester.github.io",
-      "updated_at": "2026-12-13T20:00:05Z",
+      "updated_at": "2026-12-13T20:13:31Z",
       "created_at": "2026-09-30T21:37:42Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.731734+00:00"
+    },
+    {
+      "name": "hl-ladder-data",
+      "full_name": "SMatyi111/hl-ladder-data",
+      "description": "Hyperliquid liquidation ladder, BTC/ETH/SOL, hourly static JSON (data for the hl-ladder CLI)",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "github-pages",
+        "hyperliquid",
+        "json",
+        "liquidation",
+        "market-data",
+        "open-data"
+      ],
+      "html_url": "https://github.com/SMatyi111/hl-ladder-data",
+      "homepage": null,
+      "pages_url": "https://smatyi111.github.io/hl-ladder-data",
+      "updated_at": "2026-12-13T20:58:07Z",
+      "created_at": "2026-09-21T10:44:40Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.732660+00:00"
     },
     {
       "name": "Portfolio-HQ",
@@ -3629,10 +4025,12 @@
       "html_url": "https://github.com/nikhilupadhyay-one-by-one/Portfolio-HQ",
       "homepage": null,
       "pages_url": "https://nikhilupadhyay-one-by-one.github.io/Portfolio-HQ",
-      "updated_at": "2026-12-13T19:57:04Z",
+      "updated_at": "2026-12-13T20:54:32Z",
       "created_at": "2026-06-19T23:30:46Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:15.771382+00:00"
     },
     {
       "name": "integration-probe-website",
@@ -3645,10 +4043,12 @@
       "html_url": "https://github.com/hyperspell/integration-probe-website",
       "homepage": null,
       "pages_url": "https://hyperspell.github.io/integration-probe-website",
-      "updated_at": "2026-12-13T19:56:30Z",
+      "updated_at": "2026-12-13T21:09:30Z",
       "created_at": "2026-12-09T17:49:51Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.222496+00:00"
     },
     {
       "name": "prayer-times-cairo",
@@ -3661,10 +4061,72 @@
       "html_url": "https://github.com/mahmouzidane87/prayer-times-cairo",
       "homepage": null,
       "pages_url": "https://mahmouzidane87.github.io/prayer-times-cairo",
-      "updated_at": "2026-12-13T19:58:19Z",
+      "updated_at": "2026-12-13T20:56:50Z",
       "created_at": "2026-12-13T19:31:07Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.274177+00:00"
+    },
+    {
+      "name": "claude-workspace",
+      "full_name": "junguk2163007-ops/claude-workspace",
+      "description": "Web apps and interactive experiments: Blackout Kingdom web game, Elec-Diag electrical diagnostic PWA, and productivity tools",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "game-dev",
+        "github-pages",
+        "javascript",
+        "pwa",
+        "web-app"
+      ],
+      "html_url": "https://github.com/junguk2163007-ops/claude-workspace",
+      "homepage": "https://junguk2163007-ops.github.io/claude-workspace/",
+      "pages_url": "https://junguk2163007-ops.github.io/claude-workspace",
+      "updated_at": "2026-12-13T19:56:38Z",
+      "created_at": "2026-10-29T15:20:02Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.274981+00:00"
+    },
+    {
+      "name": "SGA-GitHub-Pages-Final",
+      "full_name": "lb19570288-jllg/SGA-GitHub-Pages-Final",
+      "description": "Sistema de Gestión Ambiental · Tecnológico Nacional de México · Instituto Tecnológico de Álvaro Obregón",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/lb19570288-jllg/SGA-GitHub-Pages-Final",
+      "homepage": null,
+      "pages_url": "https://lb19570288-jllg.github.io/SGA-GitHub-Pages-Final",
+      "updated_at": "2026-12-13T19:56:10Z",
+      "created_at": "2026-11-26T05:53:09Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.296124+00:00"
+    },
+    {
+      "name": "portfolios",
+      "full_name": "JeanEudes-dev/portfolios",
+      "description": "My portfolio, in English and French. Next.js, TypeScript and three.js, hosted on Cloudflare.",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/JeanEudes-dev/portfolios",
+      "homepage": "https://eudes.assogba.dev/",
+      "pages_url": "https://jeaneudes-dev.github.io/portfolios",
+      "updated_at": "2026-12-13T20:32:27Z",
+      "created_at": "2024-11-23T13:30:19Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.339920+00:00"
     },
     {
       "name": "StatePort-Site",
@@ -3687,105 +4149,9 @@
       "updated_at": "2026-12-13T19:56:55Z",
       "created_at": "2026-07-21T17:36:13Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "claude-workspace",
-      "full_name": "junguk2163007-ops/claude-workspace",
-      "description": "Web apps and interactive experiments: Blackout Kingdom web game, Elec-Diag electrical diagnostic PWA, and productivity tools",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "game-dev",
-        "github-pages",
-        "javascript",
-        "pwa",
-        "web-app"
-      ],
-      "html_url": "https://github.com/junguk2163007-ops/claude-workspace",
-      "homepage": "https://junguk2163007-ops.github.io/claude-workspace/",
-      "pages_url": "https://junguk2163007-ops.github.io/claude-workspace",
-      "updated_at": "2026-12-13T19:56:38Z",
-      "created_at": "2026-10-29T15:20:02Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "SGA-GitHub-Pages-Final",
-      "full_name": "lb19570288-jllg/SGA-GitHub-Pages-Final",
-      "description": "Sistema de Gestión Ambiental · Tecnológico Nacional de México · Instituto Tecnológico de Álvaro Obregón",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/lb19570288-jllg/SGA-GitHub-Pages-Final",
-      "homepage": null,
-      "pages_url": "https://lb19570288-jllg.github.io/SGA-GitHub-Pages-Final",
-      "updated_at": "2026-12-13T19:56:10Z",
-      "created_at": "2026-11-26T05:53:09Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "portfolios",
-      "full_name": "JeanEudes-dev/portfolios",
-      "description": "This repository contains the source code for my personal portfolio website, built with Next.js, React, Tailwind CSS, and deployed to GitHub Pages.",
-      "language": "TypeScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/JeanEudes-dev/portfolios",
-      "homepage": "https://eudes.assogba.dev/",
-      "pages_url": "https://jeaneudes-dev.github.io/portfolios",
-      "updated_at": "2026-12-13T20:01:01Z",
-      "created_at": "2024-11-23T13:30:19Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "reaction-kinetics",
-      "full_name": "Kavalan-Whisky/reaction-kinetics",
-      "description": "化學反應動力學模擬器：速率定律、積分速率定律、Arrhenius 方程式與催化劑效應",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "arrhenius",
-        "chemistry",
-        "github-pages",
-        "javascript",
-        "reaction-kinetics"
-      ],
-      "html_url": "https://github.com/Kavalan-Whisky/reaction-kinetics",
-      "homepage": "https://kavalan-whisky.github.io/reaction-kinetics/",
-      "pages_url": "https://kavalan-whisky.github.io/reaction-kinetics",
-      "updated_at": "2026-12-13T19:55:16Z",
-      "created_at": "2026-12-13T19:54:49Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "flood-hydrograph",
-      "full_name": "Kavalan-Whisky/flood-hydrograph",
-      "description": "互動式洪水歷線模擬：降雨、SCS-CN 損失、單位歷線與水庫演算。",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "flood",
-        "github-pages",
-        "hydrograph",
-        "hydrology",
-        "javascript"
-      ],
-      "html_url": "https://github.com/Kavalan-Whisky/flood-hydrograph",
-      "homepage": "https://kavalan-whisky.github.io/flood-hydrograph/",
-      "pages_url": "https://kavalan-whisky.github.io/flood-hydrograph",
-      "updated_at": "2026-12-13T19:56:34Z",
-      "created_at": "2026-12-13T19:56:04Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.364082+00:00"
     },
     {
       "name": "schwarzschild-geodesics",
@@ -3807,7 +4173,100 @@
       "updated_at": "2026-12-13T19:56:01Z",
       "created_at": "2026-12-13T19:55:24Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.730015+00:00"
+    },
+    {
+      "name": "reaction-kinetics",
+      "full_name": "Kavalan-Whisky/reaction-kinetics",
+      "description": "化學反應動力學模擬器：速率定律、積分速率定律、Arrhenius 方程式與催化劑效應",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "arrhenius",
+        "chemistry",
+        "github-pages",
+        "javascript",
+        "reaction-kinetics"
+      ],
+      "html_url": "https://github.com/Kavalan-Whisky/reaction-kinetics",
+      "homepage": "https://kavalan-whisky.github.io/reaction-kinetics/",
+      "pages_url": "https://kavalan-whisky.github.io/reaction-kinetics",
+      "updated_at": "2026-12-13T19:55:16Z",
+      "created_at": "2026-12-13T19:54:49Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.782108+00:00"
+    },
+    {
+      "name": "flood-hydrograph",
+      "full_name": "Kavalan-Whisky/flood-hydrograph",
+      "description": "互動式洪水歷線模擬：降雨、SCS-CN 損失、單位歷線與水庫演算。",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "flood",
+        "github-pages",
+        "hydrograph",
+        "hydrology",
+        "javascript"
+      ],
+      "html_url": "https://github.com/Kavalan-Whisky/flood-hydrograph",
+      "homepage": "https://kavalan-whisky.github.io/flood-hydrograph/",
+      "pages_url": "https://kavalan-whisky.github.io/flood-hydrograph",
+      "updated_at": "2026-12-13T19:56:34Z",
+      "created_at": "2026-12-13T19:56:04Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.821211+00:00"
+    },
+    {
+      "name": "my-website",
+      "full_name": "gojiradarpan/my-website",
+      "description": "My personal portfolio website, built while studying Industrial Information Technology at LAB University of Applied Sciences, Finland.",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "css",
+        "github-pages",
+        "html",
+        "javascript",
+        "portfolio",
+        "student-project"
+      ],
+      "html_url": "https://github.com/gojiradarpan/my-website",
+      "homepage": "https://gojiradarpan.github.io/my-website/",
+      "pages_url": "https://gojiradarpan.github.io/my-website",
+      "updated_at": "2026-12-13T20:57:03Z",
+      "created_at": "2026-11-12T13:39:53Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.843792+00:00"
+    },
+    {
+      "name": "forma-gym-pages",
+      "full_name": "ivanovux/forma-gym-pages",
+      "description": "FORMA — готовая веб-сборка для GitHub Pages. Исходный код хранится в закрытом репозитории.",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/ivanovux/forma-gym-pages",
+      "homepage": null,
+      "pages_url": "https://ivanovux.github.io/forma-gym-pages",
+      "updated_at": "2026-12-13T19:55:17Z",
+      "created_at": "2026-11-17T16:13:39Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.872667+00:00"
     },
     {
       "name": "spectroscopy-lab",
@@ -3829,46 +4288,9 @@
       "updated_at": "2026-12-13T19:56:15Z",
       "created_at": "2026-12-13T19:55:47Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "forma-gym-pages",
-      "full_name": "ivanovux/forma-gym-pages",
-      "description": "FORMA — готовая веб-сборка для GitHub Pages. Исходный код хранится в закрытом репозитории.",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/ivanovux/forma-gym-pages",
-      "homepage": null,
-      "pages_url": "https://ivanovux.github.io/forma-gym-pages",
-      "updated_at": "2026-12-13T19:55:17Z",
-      "created_at": "2026-11-17T16:13:39Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "my-website",
-      "full_name": "gojiradarpan/my-website",
-      "description": "My personal portfolio website, built while studying Industrial Information Technology at LAB University of Applied Sciences, Finland.",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "css",
-        "github-pages",
-        "html",
-        "javascript",
-        "portfolio",
-        "student-project"
-      ],
-      "html_url": "https://github.com/gojiradarpan/my-website",
-      "homepage": "https://gojiradarpan.github.io/my-website/",
-      "pages_url": "https://gojiradarpan.github.io/my-website",
-      "updated_at": "2026-12-13T19:55:49Z",
-      "created_at": "2026-11-12T13:39:53Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:16.882654+00:00"
     },
     {
       "name": "newton-fractal",
@@ -3890,7 +4312,9 @@
       "updated_at": "2026-12-13T19:53:00Z",
       "created_at": "2026-12-13T19:45:34Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.178199+00:00"
     },
     {
       "name": "wildfire-spread",
@@ -3912,30 +4336,9 @@
       "updated_at": "2026-12-13T19:53:00Z",
       "created_at": "2026-12-13T19:52:28Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "lennertvhoy.github.io",
-      "full_name": "lennertvhoy/lennertvhoy.github.io",
-      "description": "Practical guides, browser labs, English audio companions, and open-source tools for AI coding workflows, Linux, and IT teaching.",
-      "language": "CSS",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "ai-agents",
-        "github-pages",
-        "linux",
-        "local-first",
-        "portfolio",
-        "static-site"
-      ],
-      "html_url": "https://github.com/lennertvhoy/lennertvhoy.github.io",
-      "homepage": "https://lennertvhoy.github.io/",
-      "pages_url": "https://lennertvhoy.github.io",
-      "updated_at": "2026-12-13T19:54:59Z",
-      "created_at": "2026-12-08T18:12:35Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.287006+00:00"
     },
     {
       "name": "magnetosphere",
@@ -3957,7 +4360,9 @@
       "updated_at": "2026-12-13T19:54:35Z",
       "created_at": "2026-12-13T19:54:01Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.357160+00:00"
     },
     {
       "name": "krahul70248.github.io",
@@ -3976,10 +4381,37 @@
       "html_url": "https://github.com/krahul70248/krahul70248.github.io",
       "homepage": "https://krahul70248.github.io/",
       "pages_url": "https://krahul70248.github.io",
-      "updated_at": "2026-12-13T19:55:03Z",
+      "updated_at": "2026-12-13T21:10:19Z",
       "created_at": "2026-12-11T20:02:44Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.368395+00:00"
+    },
+    {
+      "name": "lennertvhoy.github.io",
+      "full_name": "lennertvhoy/lennertvhoy.github.io",
+      "description": "Practical guides, browser labs, English audio companions, and open-source tools for AI coding workflows, Linux, and IT teaching.",
+      "language": "CSS",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "ai-agents",
+        "github-pages",
+        "linux",
+        "local-first",
+        "portfolio",
+        "static-site"
+      ],
+      "html_url": "https://github.com/lennertvhoy/lennertvhoy.github.io",
+      "homepage": "https://lennertvhoy.github.io/",
+      "pages_url": "https://lennertvhoy.github.io",
+      "updated_at": "2026-12-13T20:19:24Z",
+      "created_at": "2026-12-08T18:12:35Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.369026+00:00"
     },
     {
       "name": "coupled-oscillators",
@@ -4001,7 +4433,9 @@
       "updated_at": "2026-12-13T19:53:05Z",
       "created_at": "2026-12-13T19:52:32Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.403946+00:00"
     },
     {
       "name": "crystal-lattice",
@@ -4023,7 +4457,9 @@
       "updated_at": "2026-12-13T19:52:58Z",
       "created_at": "2026-12-13T19:52:25Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.738287+00:00"
     },
     {
       "name": "corkboard",
@@ -4036,48 +4472,12 @@
       "html_url": "https://github.com/imraffed/corkboard",
       "homepage": null,
       "pages_url": "https://imraffed.github.io/corkboard",
-      "updated_at": "2026-12-13T19:50:58Z",
+      "updated_at": "2026-12-13T21:03:46Z",
       "created_at": "2026-12-09T22:11:54Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "openfront1",
-      "full_name": "david-ds2/openfront1",
-      "description": "Static GitHub Pages frontend for OpenFront, backed by openfrontio-dybb.onrender.com",
-      "language": "JavaScript",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/david-ds2/openfront1",
-      "homepage": null,
-      "pages_url": "https://david-ds2.github.io/openfront1",
-      "updated_at": "2026-12-13T19:50:26Z",
-      "created_at": "2026-12-10T00:56:42Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "thechrisabrahamshow",
-      "full_name": "chrisabraham/thechrisabrahamshow",
-      "description": "Every episode of The Chris Abraham Show, one page each, rebuilt daily from the podcast feed with show notes and transcripts.",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [
-        "github-actions",
-        "github-pages",
-        "podcast",
-        "rss",
-        "static-site"
-      ],
-      "html_url": "https://github.com/chrisabraham/thechrisabrahamshow",
-      "homepage": "https://thechrisabrahamshow.com",
-      "pages_url": "https://thechrisabrahamshow.com",
-      "updated_at": "2026-12-13T19:53:55Z",
-      "created_at": "2026-10-08T17:12:01Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.834363+00:00"
     },
     {
       "name": "zambodotdev.github.io",
@@ -4101,10 +4501,54 @@
       "html_url": "https://github.com/zambodotdev/zambodotdev.github.io",
       "homepage": "https://zambodotdev.github.io",
       "pages_url": "https://zambodotdev.github.io",
-      "updated_at": "2026-12-13T19:51:46Z",
+      "updated_at": "2026-12-13T21:18:16Z",
       "created_at": "2026-10-27T20:33:07Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.861486+00:00"
+    },
+    {
+      "name": "thechrisabrahamshow",
+      "full_name": "chrisabraham/thechrisabrahamshow",
+      "description": "Every episode of The Chris Abraham Show, one page each, rebuilt daily from the podcast feed with show notes and transcripts.",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [
+        "github-actions",
+        "github-pages",
+        "podcast",
+        "rss",
+        "static-site"
+      ],
+      "html_url": "https://github.com/chrisabraham/thechrisabrahamshow",
+      "homepage": "https://thechrisabrahamshow.com",
+      "pages_url": "https://thechrisabrahamshow.com",
+      "updated_at": "2026-12-13T20:53:08Z",
+      "created_at": "2026-10-08T17:12:01Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.917320+00:00"
+    },
+    {
+      "name": "openfront1",
+      "full_name": "david-ds2/openfront1",
+      "description": "Static GitHub Pages frontend for OpenFront, backed by openfrontio-dybb.onrender.com",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/david-ds2/openfront1",
+      "homepage": null,
+      "pages_url": "https://david-ds2.github.io/openfront1",
+      "updated_at": "2026-12-13T19:50:26Z",
+      "created_at": "2026-12-10T00:56:42Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.921395+00:00"
     },
     {
       "name": "quantum-box",
@@ -4126,7 +4570,9 @@
       "updated_at": "2026-12-13T19:52:14Z",
       "created_at": "2026-12-13T19:45:34Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:17.923272+00:00"
     },
     {
       "name": "working-on",
@@ -4139,10 +4585,12 @@
       "html_url": "https://github.com/eldrgeek/working-on",
       "homepage": null,
       "pages_url": "https://eldrgeek.github.io/working-on",
-      "updated_at": "2026-12-13T19:52:38Z",
+      "updated_at": "2026-12-13T20:51:37Z",
       "created_at": "2026-12-04T22:30:10Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.257102+00:00"
     },
     {
       "name": "index-4",
@@ -4158,7 +4606,45 @@
       "updated_at": "2026-12-13T19:49:54Z",
       "created_at": "2026-12-13T19:49:48Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.317050+00:00"
+    },
+    {
+      "name": "halfmoonface77-lab.github.io",
+      "full_name": "halfmoonface77-lab/halfmoonface77-lab.github.io",
+      "description": "Kali Quest apps: privacy policies and app-ads.txt (GitHub Pages)",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/halfmoonface77-lab/halfmoonface77-lab.github.io",
+      "homepage": null,
+      "pages_url": "https://halfmoonface77-lab.github.io",
+      "updated_at": "2026-12-13T19:49:25Z",
+      "created_at": "2026-12-13T19:47:41Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.410411+00:00"
+    },
+    {
+      "name": "studio-lot",
+      "full_name": "eldrgeek/studio-lot",
+      "description": "Published page (GitHub Pages). Generated; do not edit here.",
+      "language": "HTML",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/eldrgeek/studio-lot",
+      "homepage": null,
+      "pages_url": "https://eldrgeek.github.io/studio-lot",
+      "updated_at": "2026-12-13T20:51:41Z",
+      "created_at": "2026-12-04T17:46:55Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.411198+00:00"
     },
     {
       "name": "finlearn-web",
@@ -4174,7 +4660,9 @@
       "updated_at": "2026-12-13T19:48:08Z",
       "created_at": "2026-12-13T18:48:48Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.414097+00:00"
     },
     {
       "name": "frappesetup",
@@ -4194,42 +4682,12 @@
       "html_url": "https://github.com/karacaismail/frappesetup",
       "homepage": "https://karacaismail.github.io/frappesetup/",
       "pages_url": "https://karacaismail.github.io/frappesetup",
-      "updated_at": "2026-12-13T19:49:20Z",
+      "updated_at": "2026-12-13T21:14:53Z",
       "created_at": "2026-10-08T05:29:23Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "studio-lot",
-      "full_name": "eldrgeek/studio-lot",
-      "description": "Published page (GitHub Pages). Generated; do not edit here.",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/eldrgeek/studio-lot",
-      "homepage": null,
-      "pages_url": "https://eldrgeek.github.io/studio-lot",
-      "updated_at": "2026-12-13T19:52:43Z",
-      "created_at": "2026-12-04T17:46:55Z",
-      "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "halfmoonface77-lab.github.io",
-      "full_name": "halfmoonface77-lab/halfmoonface77-lab.github.io",
-      "description": "Kali Quest apps: privacy policies and app-ads.txt (GitHub Pages)",
-      "language": "HTML",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/halfmoonface77-lab/halfmoonface77-lab.github.io",
-      "homepage": null,
-      "pages_url": "https://halfmoonface77-lab.github.io",
-      "updated_at": "2026-12-13T19:49:25Z",
-      "created_at": "2026-12-13T19:47:41Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.432143+00:00"
     },
     {
       "name": "bailiping.github.io",
@@ -4245,7 +4703,9 @@
       "updated_at": "2026-12-13T19:49:00Z",
       "created_at": "2026-06-16T11:53:19Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.772501+00:00"
     },
     {
       "name": "github-pages-demo",
@@ -4261,7 +4721,9 @@
       "updated_at": "2026-12-13T19:49:55Z",
       "created_at": "2026-12-13T19:47:28Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.823372+00:00"
     },
     {
       "name": "flipkin-app-teste",
@@ -4274,26 +4736,12 @@
       "html_url": "https://github.com/rodrigo-fontes/flipkin-app-teste",
       "homepage": null,
       "pages_url": "https://rodrigo-fontes.github.io/flipkin-app-teste",
-      "updated_at": "2026-12-13T19:48:02Z",
+      "updated_at": "2026-12-13T21:10:08Z",
       "created_at": "2026-12-08T13:39:45Z",
       "default_branch": "main",
-      "online": true
-    },
-    {
-      "name": "proxmox-review",
-      "full_name": "Gavin-Grass/proxmox-review",
-      "description": "Static GitHub Pages dashboard for sanitized Proxmox health reports",
-      "language": "CSS",
-      "stars": 0,
-      "forks": 0,
-      "topics": [],
-      "html_url": "https://github.com/Gavin-Grass/proxmox-review",
-      "homepage": "https://gavin-grass.github.io/proxmox-review/",
-      "pages_url": "https://gavin-grass.github.io/proxmox-review",
-      "updated_at": "2026-12-13T19:47:42Z",
-      "created_at": "2026-04-23T04:15:30Z",
-      "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.943740+00:00"
     },
     {
       "name": "yuyan2123.github.io",
@@ -4309,7 +4757,27 @@
       "updated_at": "2026-12-13T19:47:41Z",
       "created_at": "2026-06-16T16:49:15Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:18.961013+00:00"
+    },
+    {
+      "name": "proxmox-review",
+      "full_name": "Gavin-Grass/proxmox-review",
+      "description": "Static GitHub Pages dashboard for sanitized Proxmox health reports",
+      "language": "CSS",
+      "stars": 0,
+      "forks": 0,
+      "topics": [],
+      "html_url": "https://github.com/Gavin-Grass/proxmox-review",
+      "homepage": "https://gavin-grass.github.io/proxmox-review/",
+      "pages_url": "https://gavin-grass.github.io/proxmox-review",
+      "updated_at": "2026-12-13T20:47:43Z",
+      "created_at": "2026-04-23T04:15:30Z",
+      "default_branch": "main",
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:19.000795+00:00"
     },
     {
       "name": "today-hot",
@@ -4327,10 +4795,12 @@
       "html_url": "https://github.com/yztutu/today-hot",
       "homepage": "https://yztutu.github.io/today-hot/",
       "pages_url": "https://yztutu.github.io/today-hot",
-      "updated_at": "2026-12-13T19:47:28Z",
+      "updated_at": "2026-12-13T20:47:28Z",
       "created_at": "2026-11-22T14:15:48Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:19.001744+00:00"
     },
     {
       "name": "hk69c-3d",
@@ -4343,10 +4813,12 @@
       "html_url": "https://github.com/ywdking2/hk69c-3d",
       "homepage": null,
       "pages_url": "https://ywdking2.github.io/hk69c-3d",
-      "updated_at": "2026-12-13T19:47:28Z",
+      "updated_at": "2026-12-13T20:58:34Z",
       "created_at": "2026-08-17T08:43:01Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:19.310579+00:00"
     },
     {
       "name": "three-body-orbits",
@@ -4368,7 +4840,9 @@
       "updated_at": "2026-12-13T19:46:44Z",
       "created_at": "2026-12-13T19:46:01Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:19.316377+00:00"
     },
     {
       "name": "xamify-live",
@@ -4381,10 +4855,12 @@
       "html_url": "https://github.com/xameffects/xamify-live",
       "homepage": null,
       "pages_url": "https://xameffects.github.io/xamify-live",
-      "updated_at": "2026-12-13T19:47:10Z",
+      "updated_at": "2026-12-13T20:14:22Z",
       "created_at": "2026-12-13T19:47:04Z",
       "default_branch": "main",
-      "online": true
+      "online": true,
+      "source": "github_pages_api",
+      "verified_at": "2026-12-13T21:18:19.509989+00:00"
     }
   ]
 }
