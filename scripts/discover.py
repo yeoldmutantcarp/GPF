@@ -155,12 +155,29 @@ def main():
         "github.io in:readme",
     ]
     previous = load_previous_sites()
+    try:
+        old_index = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    except (OSError, ValueError):
+        old_index = {}
+    current_year = datetime.now(timezone.utc).year
+    scan_year = int(old_index.get("next_historical_year", 2008))
+    if scan_year < 2008 or scan_year > current_year:
+        scan_year = 2008
+
     found = {}
     truncated = []
     search_totals = {}
 
     print("Starting broad GitHub Pages discovery.", flush=True)
-    for query in queries:
+    search_plan = list(queries)
+    # Rotate a created-year shard through the full history of GitHub. This
+    # recovers older and less-recent repositories hidden beyond Search API's
+    # 1,000-result ceiling on broad queries.
+    historical_base = queries[(scan_year - 2008) % len(queries)]
+    historical_query = f"{historical_base} created:{scan_year}-01-01..{scan_year}-12-31"
+    search_plan.append(historical_query)
+
+    for query in search_plan:
         repos, total_count = search_repositories(query)
         search_totals[query] = total_count
         if total_count > MAX_SEARCH_PAGES * PER_PAGE:
@@ -214,6 +231,8 @@ def main():
         "freshly_verified_count": len(verified_now),
         "previously_indexed_count": len(previous),
         "search_queries": search_totals,
+        "historical_year_scanned": scan_year,
+        "next_historical_year": 2008 if scan_year >= current_year else scan_year + 1,
         "queries_at_1000_result_limit": truncated,
         "coverage_note": (
             "Broad discovery across five GitHub search queries. GitHub Search "
