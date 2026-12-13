@@ -26,7 +26,7 @@ A static GitHub Pages discovery directory backed by a daily GitHub Actions index
 
 The workflow at `.github/workflows/daily-refresh.yml` runs daily at 03:17 UTC and can also be started manually from **Actions → GPF Daily Directory Refresh → Run workflow**.
 
-The indexer searches GitHub for repositories related to GitHub Pages. It processes up to eight date-bounded search shards per run, with up to 1,000 results per query. New candidates are checked against the Pages API, while existing verified sites are refreshed through a rotating queue. Search, verification and Common Crawl cursors are saved between runs so daily progress can resume.
+The indexer searches GitHub for repositories related to GitHub Pages. It processes up to twelve date-bounded search shards per run, with up to 1,000 results per query. New candidates are checked against the Pages API, while existing verified sites are refreshed through a rotating queue. Search, verification and Common Crawl cursors are saved between runs so daily progress can resume.
 
 The workflow needs repository Actions permissions that allow the workflow to write contents. If commits are blocked, open **Settings → Actions → General → Workflow permissions** and select **Read and write permissions**.
 
