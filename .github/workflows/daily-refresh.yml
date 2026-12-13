@@ -34,18 +34,20 @@ jobs:
       - name: Validate frontend script
         run: node --check assets/app.js
       - name: Discover and verify GitHub Pages
+        id: discover
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/discover.py
-      - name: Commit updated directory
+      - name: Commit saved discovery progress
+        if: always() && steps.discover.outcome != 'skipped'
         run: |
-          if git diff --quiet -- data/sites.json data/commoncrawl-state.json data/search-state.json data/verification-queue.json; then
-            echo "Directory is already up to date."
+          git add data/
+          if git diff --cached --quiet; then
+            echo "No directory changes to save."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/sites.json data/commoncrawl-state.json data/search-state.json data/verification-queue.json
-          git commit -m "chore: refresh verified GitHub Pages directory"
+          git commit -m "chore: save daily GitHub Pages discovery progress"
           git pull --rebase origin main
           git push
