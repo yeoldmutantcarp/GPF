@@ -37,15 +37,15 @@ CC_INDEX_LIST = "https://index.commoncrawl.org/collinfo.json"
 PER_PAGE = 100
 MAX_SEARCH_PAGES = 10
 MAX_SEARCH_RESULTS_PER_QUERY = PER_PAGE * MAX_SEARCH_PAGES
-MAX_SHARDS_PER_RUN = 8
-MAX_VERIFY_PER_RUN = 1800
-MAX_WORKERS = 12
+MAX_SHARDS_PER_RUN = 2
+MAX_VERIFY_PER_RUN = 200
+MAX_WORKERS = 5
 SEARCH_DELAY_SECONDS = 2.1
 MAX_SPLIT_DEPTH = 24
 
 # Common Crawl CDX API pagination. pageSize is measured in compressed index
 # blocks, not individual URLs; keep requests sequential and conservatively paced.
-CC_MAX_PAGES_PER_RUN = 24
+CC_MAX_PAGES_PER_RUN = 4
 CC_PAGE_SIZE = 5
 CC_REQUEST_DELAY = 1.25
 CC_HEADERS = {
@@ -395,6 +395,8 @@ def discover_commoncrawl():
                 }
 
             state["next_page"] = page + 1
+            state["last_scanned_at"] = utc_now().isoformat()
+            write_json(CC_STATE_FILE, state)
             time.sleep(CC_REQUEST_DELAY)
 
         state["completed"] = int(state.get("next_page", 0)) >= total_pages
@@ -429,6 +431,9 @@ def main():
     processed_this_run = 0
     split_this_run = 0
     unresolved_this_run = []
+    completed_before = int(search_state.get("completed_shards", 0))
+    split_before = int(search_state.get("split_shards", 0))
+    unresolved_before = list(search_state.get("unresolved_shards", []))
     search_totals = {}
     found = {}
 
@@ -470,6 +475,15 @@ def main():
         else:
             completed_this_run += 1
 
+        # Persist search progress after every shard. A later verification or
+        # archive failure must never cause completed discovery work to repeat.
+        search_state["pending_shards"] = list(pending)
+        search_state["completed_shards"] = completed_before + completed_this_run
+        search_state["split_shards"] = split_before + split_this_run
+        search_state["unresolved_shards"] = (unresolved_before + unresolved_this_run)[-500:]
+        search_state["last_scanned_at"] = utc_now().isoformat()
+        write_json(SEARCH_STATE_FILE, search_state)
+
     # Preserve candidates discovered by prior runs and add the new results.
     verification_state = read_json(VERIFY_QUEUE_FILE, {"pending": []})
     verification_queue = {}
@@ -483,6 +497,12 @@ def main():
     to_check_names = verification_names[:MAX_VERIFY_PER_RUN]
     deferred_names = verification_names[MAX_VERIFY_PER_RUN:]
     to_check = [verification_queue[name] for name in to_check_names]
+    # Save every unverified candidate before making API calls. If a request is
+    # interrupted, the next daily run can resume instead of losing candidates.
+    write_json(VERIFY_QUEUE_FILE, {
+        "updated_at": utc_now().isoformat(),
+        "pending": list(verification_queue.values()),
+    })
     print(
         "Unique repository candidates:", len(verification_queue),
         "| Pages API checks this run:", len(to_check),
@@ -533,11 +553,9 @@ def main():
     ), reverse=True)
 
     search_state["pending_shards"] = list(pending)
-    search_state["completed_shards"] = int(search_state.get("completed_shards", 0)) + completed_this_run
-    search_state["split_shards"] = int(search_state.get("split_shards", 0)) + split_this_run
-    search_state["unresolved_shards"] = (
-        search_state.get("unresolved_shards", []) + unresolved_this_run
-    )[-500:]
+    search_state["completed_shards"] = completed_before + completed_this_run
+    search_state["split_shards"] = split_before + split_this_run
+    search_state["unresolved_shards"] = (unresolved_before + unresolved_this_run)[-500:]
     search_state["last_scanned_at"] = utc_now().isoformat()
     write_json(SEARCH_STATE_FILE, search_state)
 
