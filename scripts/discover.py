@@ -426,6 +426,7 @@ def main():
     search_state = load_search_state()
     pending = deque(search_state.get("pending_shards", []))
     completed_this_run = 0
+    processed_this_run = 0
     split_this_run = 0
     unresolved_this_run = []
     search_totals = {}
@@ -437,8 +438,9 @@ def main():
         flush=True,
     )
 
-    while pending and completed_this_run < MAX_SHARDS_PER_RUN:
+    while pending and processed_this_run < MAX_SHARDS_PER_RUN:
         shard = pending.popleft()
+        processed_this_run += 1
         query = shard_query(shard)
         repos, total_count, incomplete, pages_read = github_search(query)
         search_totals[query] = {
@@ -552,6 +554,7 @@ def main():
         "pages_api_checked_this_run": len(to_check),
         "pages_api_verified_this_run": len(verified_now),
         "completed_query_shards_total": search_state["completed_shards"],
+        "processed_query_shards_this_run": processed_this_run,
         "pending_query_shards": len(pending),
         "split_query_shards_total": search_state["split_shards"],
         "query_results_per_search_max": MAX_SEARCH_RESULTS_PER_QUERY,
@@ -580,8 +583,9 @@ def main():
     print("Saved catalogue entries:", len(sites), flush=True)
     print("Pages API verified:", api_verified_count, "| Common Crawl sightings:", commoncrawl_count, flush=True)
     print(
-        "Query shards completed this run:", completed_this_run,
-        "| split this run:", split_this_run,
+        "Query shards processed this run:", processed_this_run,
+        "| completed:", completed_this_run,
+        "| split:", split_this_run,
         "| pending:", len(pending),
         flush=True,
     )
