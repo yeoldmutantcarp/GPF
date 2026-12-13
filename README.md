@@ -7,6 +7,7 @@ A static GitHub Pages discovery directory backed by a daily GitHub Actions index
 - Search the indexed directory by project name, description, language and topics.
 - Browse categories, filter by language, sort by stars or recent activity.
 - Run a live GitHub repository search and verify candidates against the GitHub Pages API.
+- Paginated searches across five discovery queries (up to 1,000 results per query).
 - Daily scheduled refresh of the catalogue.
 - Only repositories with a successful GitHub Pages API response enter the verified directory.
 - Static frontend: no paid services, server, database, API key or account required for visitors.
@@ -38,7 +39,7 @@ Then visit `http://localhost:8000`.
 
 ## Important notes
 
-- GitHub repository search is not a complete list of every GitHub Pages website. The index is a discovery catalogue, not a claim of exhaustive coverage.
+- GitHub repository search is not a complete list of every GitHub Pages website. Each search query is capped by GitHub at 1,000 results, so GPF deliberately combines multiple overlapping searches. The resulting catalogue is substantially broader, but cannot be guaranteed to contain every Pages site.
 - A successful Pages API check confirms Pages is configured; the daily indexer does not currently perform a full browser-render test of every site's content.
 - Live search uses GitHub's public API and is subject to its unauthenticated rate limits.
 - This is a static site. No visitor data or search history is sent to a GPF server.
