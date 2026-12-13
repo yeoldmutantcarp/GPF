@@ -15,6 +15,7 @@ import concurrent.futures
 import json
 import os
 import sys
+import threading
 import time
 from collections import deque
 from datetime import datetime, timedelta, timezone
@@ -31,6 +32,7 @@ RECHECK_QUEUE_FILE = ROOT / "data" / "recheck-queue.json"
 CC_STATE_FILE = ROOT / "data" / "commoncrawl-state.json"
 
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
+GITHUB_RATE_LIMITED = threading.Event()
 API = "https://api.github.com"
 CC_INDEX_LIST = "https://index.commoncrawl.org/collinfo.json"
 
@@ -39,9 +41,9 @@ PER_PAGE = 100
 MAX_SEARCH_PAGES = 10
 MAX_SEARCH_RESULTS_PER_QUERY = PER_PAGE * MAX_SEARCH_PAGES
 MAX_SHARDS_PER_RUN = 8
-MAX_VERIFY_PER_RUN = 200
+MAX_VERIFY_PER_RUN = 1500
 MAX_RECHECK_PER_RUN = 250
-MAX_WORKERS = 5
+MAX_WORKERS = 6
 SEARCH_DELAY_SECONDS = 2.1
 MAX_SPLIT_DEPTH = 24
 
@@ -94,34 +96,45 @@ def write_json(path, value):
 
 
 def api_get(url, timeout=30):
-    """GET a GitHub JSON endpoint, retrying explicit rate-limit responses."""
-    for attempt in range(7):
+    """GET GitHub JSON, pausing the whole run after an API rate limit."""
+    if GITHUB_RATE_LIMITED.is_set():
+        raise RuntimeError("GitHub API rate limit reached earlier in this run; request deferred.")
+
+    for attempt in range(4):
         request = Request(url, headers=HEADERS)
         try:
             with urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
-            if exc.code in (403, 429) and attempt < 6:
+            if exc.code in (403, 429):
                 retry_after = exc.headers.get("Retry-After")
-                reset_at = exc.headers.get("X-RateLimit-Reset")
                 remaining = exc.headers.get("X-RateLimit-Remaining")
-                if retry_after:
-                    wait_seconds = max(1, int(retry_after)) + 2
-                elif remaining == "0" and reset_at:
-                    wait_seconds = max(5, int(reset_at) - int(time.time()) + 3)
-                else:
-                    # Secondary and installation rate limits need a full
-                    # cooldown; rapid retries can extend the block.
-                    wait_seconds = 65
-                print("GitHub rate limit; waiting", wait_seconds, "seconds.", flush=True)
-                time.sleep(wait_seconds)
-                continue
+                try:
+                    body = exc.read().decode("utf-8", errors="replace").lower()
+                except Exception:
+                    body = ""
+                rate_limited = (
+                    remaining == "0"
+                    or bool(retry_after)
+                    or "rate limit" in body
+                    or "abuse detection" in body
+                )
+                if rate_limited:
+                    GITHUB_RATE_LIMITED.set()
+                    reset_at = exc.headers.get("X-RateLimit-Reset")
+                    detail = "GitHub rate limit reached"
+                    if retry_after:
+                        detail += "; Retry-After=" + str(retry_after)
+                    elif reset_at:
+                        detail += "; reset=" + str(reset_at)
+                    print(detail + ". Remaining work has been queued.", flush=True)
+                    raise RuntimeError(detail) from exc
             raise
         except (URLError, TimeoutError):
-            if attempt == 6:
+            if attempt == 3:
                 raise
-            time.sleep(min(30, 2 ** attempt))
-    raise RuntimeError("GitHub API request failed after rate-limit retries")
+            time.sleep(min(15, 2 ** attempt))
+    raise RuntimeError("GitHub API request failed after network retries")
 
 
 def github_search(query):
