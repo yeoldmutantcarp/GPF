@@ -42,3 +42,8 @@ Then visit `http://localhost:8000`.
 - A successful Pages API check confirms Pages is configured; the daily indexer does not currently perform a full browser-render test of every site's content.
 - Live search uses GitHub's public API and is subject to its unauthenticated rate limits.
 - This is a static site. No visitor data or search history is sent to a GPF server.
+
+
+## Publishing status
+
+The site is deployed through the GitHub Actions workflow at `.github/workflows/deploy-pages.yml`.
