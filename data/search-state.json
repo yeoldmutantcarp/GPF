@@ -3,12 +3,6 @@
   "pending_shards": [
     {
       "base": "topic:github-pages",
-      "start": "2018-01-01T00:00:00Z",
-      "end": "2018-12-31T23:59:59Z",
-      "depth": 0
-    },
-    {
-      "base": "topic:github-pages",
       "start": "2019-01-01T00:00:00Z",
       "end": "2019-12-31T23:59:59Z",
       "depth": 0
@@ -740,8 +734,8 @@
       "depth": 0
     }
   ],
-  "completed_shards": 10,
+  "completed_shards": 11,
   "split_shards": 0,
   "unresolved_shards": [],
-  "last_scanned_at": "2026-12-13T20:46:04.708358+00:00"
+  "last_scanned_at": "2026-12-13T20:51:22.694090+00:00"
 }
