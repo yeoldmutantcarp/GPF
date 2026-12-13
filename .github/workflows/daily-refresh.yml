@@ -35,7 +35,7 @@ jobs:
         run: python scripts/discover.py
       - name: Commit updated directory
         run: |
-          if git diff --quiet -- data/sites.json; then
+          if git diff --quiet -- data/sites.json data/commoncrawl-state.json; then
             echo "Directory is already up to date."
             exit 0
           fi
