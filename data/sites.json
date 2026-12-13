@@ -1,8 +1,79 @@
 {
-  "updated_at": "2026-12-13T20:10:44.642096+00:00",
-  "source": "GitHub repository search + GitHub Pages API",
+  "updated_at": "2026-12-13T21:06:27.151127+00:00",
+  "source": "Paginated and recursively sharded GitHub repository search + Pages API + Common Crawl",
+  "catalogue_count": 229,
   "verified_count": 229,
-  "candidate_count": 260,
+  "commoncrawl_site_count": 0,
+  "candidate_queue_count": 9514,
+  "candidate_count_this_run": 7965,
+  "pages_api_checked_this_run": 1500,
+  "pages_api_verified_this_run": 0,
+  "existing_sites_rechecked_this_run": 0,
+  "recheck_queue_count": 229,
+  "completed_query_shards_total": 12,
+  "processed_query_shards_this_run": 8,
+  "pending_query_shards": 128,
+  "split_query_shards_total": 7,
+  "query_results_per_search_max": 1000,
+  "query_pages_per_search": 10,
+  "search_page_size": 100,
+  "search_queries_this_run": {
+    "topic:github-pages created:2019-01-01T00:00:00Z..2019-12-31T23:59:59Z": {
+      "reported_matches": 969,
+      "pages_read": 10,
+      "returned": 969,
+      "incomplete": false
+    },
+    "topic:github-pages created:2020-01-01T00:00:00Z..2020-12-31T23:59:59Z": {
+      "reported_matches": 1604,
+      "pages_read": 10,
+      "returned": 1000,
+      "incomplete": false
+    },
+    "topic:github-pages created:2021-01-01T00:00:00Z..2021-12-31T23:59:59Z": {
+      "reported_matches": 1759,
+      "pages_read": 10,
+      "returned": 1000,
+      "incomplete": false
+    },
+    "topic:github-pages created:2022-01-01T00:00:00Z..2022-12-31T23:59:59Z": {
+      "reported_matches": 2202,
+      "pages_read": 10,
+      "returned": 1000,
+      "incomplete": false
+    },
+    "topic:github-pages created:2023-01-01T00:00:00Z..2023-12-31T23:59:59Z": {
+      "reported_matches": 2208,
+      "pages_read": 10,
+      "returned": 1000,
+      "incomplete": false
+    },
+    "topic:github-pages created:2024-01-01T00:00:00Z..2024-12-31T23:59:59Z": {
+      "reported_matches": 2796,
+      "pages_read": 10,
+      "returned": 1000,
+      "incomplete": false
+    },
+    "topic:github-pages created:2025-01-01T00:00:00Z..2025-12-31T23:59:59Z": {
+      "reported_matches": 4281,
+      "pages_read": 10,
+      "returned": 1000,
+      "incomplete": false
+    },
+    "topic:github-pages created:2026-01-01T00:00:00Z..2026-12-31T23:59:59Z": {
+      "reported_matches": 30967,
+      "pages_read": 10,
+      "returned": 996,
+      "incomplete": false
+    }
+  },
+  "unresolved_saturated_queries": [],
+  "commoncrawl_index": "CC-MAIN-2026-47",
+  "commoncrawl_pages_scanned": 0,
+  "commoncrawl_total_pages": 38,
+  "commoncrawl_scan_complete": false,
+  "commoncrawl_last_scanned_at": null,
+  "coverage_note": "GPF processes up to 1,000 GitHub repository results per query using 10 pages of 100, splitting saturated date ranges recursively. Common Crawl contributes historical github.io host sightings. The 1,189,200 BetaScan figure counts technology-detected websites including custom domains; it is not a public GitHub repository list. This catalogue is expanding but is not guaranteed to equal that external estimate or include every currently live GitHub Pages site.",
   "sites": [
     {
       "name": "good-first-issue-autoUpdate",

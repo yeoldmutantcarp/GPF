@@ -1,6 +1,7 @@
 {
-  "crawl_id": null,
+  "crawl_id": "CC-MAIN-2026-47",
   "next_page": 0,
-  "total_pages": null,
-  "completed": false
+  "total_pages": 38,
+  "completed": false,
+  "page_size": 5
 }
