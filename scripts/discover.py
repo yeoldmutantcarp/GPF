@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Build the GPF directory from GitHub's public repository and Pages APIs."""
+"""Discover GitHub Pages repositories broadly and update the GPF directory.
+
+GitHub's repository Search API returns at most 1,000 results per query. GPF
+therefore runs several overlapping searches and paginates every query through
+that limit. Results are deduplicated before checking the GitHub Pages API.
+"""
 import concurrent.futures
 import json
 import os
-import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -16,35 +20,91 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sites.json"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 API = "https://api.github.com"
-HEADERS = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "GPF-Daily-Indexer"}
+MAX_SEARCH_PAGES = 10
+PER_PAGE = 100
+MAX_WORKERS = 18
+SEARCH_DELAY_SECONDS = 2.1
+HEADERS = {
+    "Accept": "application/vnd.github+json",
+    "X-GitHub-Api-Version": "2022-11-28",
+    "User-Agent": "GPF-Daily-Indexer",
+}
 if TOKEN:
     HEADERS["Authorization"] = "Bearer " + TOKEN
 
-def api_get(url, timeout=18):
-    req = Request(url, headers=HEADERS)
-    with urlopen(req, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+
+def api_get(url, timeout=25):
+    """GET JSON from GitHub, respecting secondary and primary rate limits."""
+    for attempt in range(6):
+        request = Request(url, headers=HEADERS)
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as exc:
+            if exc.code in (403, 429):
+                retry_after = exc.headers.get("Retry-After")
+                reset_at = exc.headers.get("X-RateLimit-Reset")
+                if retry_after:
+                    wait_seconds = int(retry_after) + 2
+                elif exc.headers.get("X-RateLimit-Remaining") == "0" and reset_at:
+                    wait_seconds = max(5, int(reset_at) - int(time.time()) + 3)
+                else:
+                    wait_seconds = min(60, 5 * (attempt + 1))
+                print("GitHub rate limit; waiting", wait_seconds, "seconds.", flush=True)
+                time.sleep(wait_seconds)
+                continue
+            raise
+        except (URLError, TimeoutError):
+            if attempt == 5:
+                raise
+            time.sleep(min(20, 2 ** attempt))
+    raise RuntimeError("GitHub API request failed after rate-limit retries")
+
 
 def search_repositories(query):
-    url = API + "/search/repositories?" + urlencode({"q": query, "sort": "updated", "order": "desc", "per_page": 100})
-    try:
-        return api_get(url).get("items", [])
-    except Exception as exc:
-        print("Search failed:", query, exc)
-        return []
+    """Fetch every page GitHub exposes for this search (up to 1,000 results)."""
+    found = {}
+    total_count = 0
+    for page in range(1, MAX_SEARCH_PAGES + 1):
+        params = urlencode({
+            "q": query,
+            "sort": "updated",
+            "order": "desc",
+            "per_page": PER_PAGE,
+            "page": page,
+        })
+        try:
+            result = api_get(API + "/search/repositories?" + params)
+        except Exception as exc:
+            print("Search failed on page", page, "for", repr(query), ":", exc, flush=True)
+            break
+        total_count = result.get("total_count", total_count)
+        items = result.get("items", [])
+        for repo in items:
+            full_name = repo.get("full_name")
+            if full_name:
+                found[full_name.lower()] = repo
+        print("  page", page, "of", min(MAX_SEARCH_PAGES, (total_count + PER_PAGE - 1) // PER_PAGE),
+              "returned", len(items), "repositories for", repr(query), flush=True)
+        if len(items) < PER_PAGE or page * PER_PAGE >= total_count:
+            break
+        # Search API has a separate, comparatively small rate limit.
+        time.sleep(SEARCH_DELAY_SECONDS)
+    return list(found.values()), total_count
 
-def check_pages(repo):
-    full = repo.get("full_name", "")
-    if not full:
+
+def pages_record(repo):
+    full_name = repo.get("full_name", "")
+    if not full_name:
         return None
     try:
-        pages = api_get(API + "/repos/" + full + "/pages")
-        url = pages.get("html_url") or repo.get("homepage")
-        if not url or not url.startswith("https://"):
+        pages = api_get(API + "/repos/" + full_name + "/pages")
+        page_url = pages.get("html_url") or repo.get("homepage")
+        if not page_url or not page_url.startswith("https://"):
             return None
         return {
             "name": repo.get("name"),
-            "full_name": full,
+            "full_name": full_name,
             "description": repo.get("description") or "",
             "language": repo.get("language"),
             "stars": repo.get("stargazers_count", 0),
@@ -52,50 +112,124 @@ def check_pages(repo):
             "topics": repo.get("topics", []),
             "html_url": repo.get("html_url"),
             "homepage": repo.get("homepage"),
-            "pages_url": url.rstrip("/"),
+            "pages_url": page_url.rstrip("/"),
             "updated_at": repo.get("pushed_at") or repo.get("updated_at"),
             "created_at": repo.get("created_at"),
             "default_branch": repo.get("default_branch"),
-            "online": True
+            "online": True,
+            "verified_at": datetime.now(timezone.utc).isoformat(),
         }
-    except (HTTPError, URLError, TimeoutError, ValueError):
+    except HTTPError as exc:
+        # A 404 means Pages is not configured for this candidate. Other HTTP
+        # errors are treated as temporary/unknown and do not erase old entries.
+        if exc.code == 404:
+            return {"_not_pages": True, "full_name": full_name}
+        print("Pages check failed for", full_name, ":", exc, flush=True)
         return None
+    except (URLError, TimeoutError, ValueError) as exc:
+        print("Pages check failed for", full_name, ":", exc, flush=True)
+        return None
+
+
+def load_previous_sites():
+    if not OUT.exists():
+        return {}
+    try:
+        data = json.loads(OUT.read_text(encoding="utf-8"))
+        return {
+            site["full_name"].lower(): site
+            for site in data.get("sites", [])
+            if site.get("full_name") and site.get("pages_url")
+        }
+    except (OSError, ValueError, TypeError) as exc:
+        print("Could not read previous catalogue:", exc, flush=True)
+        return {}
+
 
 def main():
     queries = [
         "topic:github-pages",
         "github-pages in:name",
         "github.io in:name",
-        "github pages in:description"
+        '"github pages" in:description',
+        "github.io in:readme",
     ]
+    previous = load_previous_sites()
     found = {}
+    truncated = []
+    search_totals = {}
+
+    print("Starting broad GitHub Pages discovery.", flush=True)
     for query in queries:
-        for repo in search_repositories(query):
-            found[repo.get("full_name", "")] = repo
-        time.sleep(0.4)
+        repos, total_count = search_repositories(query)
+        search_totals[query] = total_count
+        if total_count > MAX_SEARCH_PAGES * PER_PAGE:
+            truncated.append(query)
+        for repo in repos:
+            found[repo["full_name"].lower()] = repo
+
     candidates = list(found.values())
-    print("Found", len(candidates), "candidate repositories.")
-    # Prioritise projects with more stars and recent activity; cap the daily verification workload.
-    candidates.sort(key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at") or ""), reverse=True)
-    candidates = candidates[:260]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-        verified = [x for x in pool.map(check_pages, candidates) if x]
-    verified.sort(key=lambda x: (x["stars"], x.get("updated_at") or ""), reverse=True)
-    # Keep the index useful and compact. A daily run refreshes metadata and drops repositories
-    # whose Pages API endpoint is no longer available.
+    print("Unique candidates found:", len(candidates), flush=True)
+    print("Previously indexed sites:", len(previous), flush=True)
+
+    # All returned candidates are checked; there is no arbitrary 260/500
+    # repository cutoff. Parallel requests make the expanded scan practical.
+    verified_now = {}
+    removed = set()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {pool.submit(pages_record, repo): repo for repo in candidates}
+        for future in concurrent.futures.as_completed(futures):
+            try:
+                record = future.result()
+            except Exception as exc:
+                repo = futures[future]
+                print("Unexpected check error for", repo.get("full_name"), ":", exc, flush=True)
+                continue
+            if not record:
+                continue
+            key = record["full_name"].lower()
+            if record.get("_not_pages"):
+                removed.add(key)
+            else:
+                verified_now[key] = record
+
+    # Preserve earlier verified entries when a transient API failure or a
+    # search qualifier omission prevents a fresh check in this particular run.
+    combined = dict(previous)
+    for key in removed:
+        combined.pop(key, None)
+    combined.update(verified_now)
+
+    sites = list(combined.values())
+    sites.sort(key=lambda site: (
+        int(site.get("stars") or 0),
+        site.get("updated_at") or ""
+    ), reverse=True)
+
     payload = {
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "GitHub repository search + GitHub Pages API",
-        "verified_count": len(verified),
+        "source": "Paginated GitHub repository search + GitHub Pages API",
+        "verified_count": len(sites),
         "candidate_count": len(candidates),
-        "sites": verified
+        "freshly_verified_count": len(verified_now),
+        "previously_indexed_count": len(previous),
+        "search_queries": search_totals,
+        "queries_at_1000_result_limit": truncated,
+        "coverage_note": (
+            "Broad discovery across five GitHub search queries. GitHub Search "
+            "caps each query at 1,000 results; this catalogue is extensive but "
+            "cannot be guaranteed to contain every GitHub Pages site."
+        ),
+        "sites": sites,
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print("Saved", len(verified), "verified GitHub Pages sites to", OUT)
-    if not verified:
-        print("No verified sites returned; preserving the empty valid index.")
+    print("Saved", len(sites), "verified GitHub Pages sites.", flush=True)
+    print("New/updated checks:", len(verified_now), "| removed no-longer-Pages:", len(removed), flush=True)
+    if truncated:
+        print("Some queries reached GitHub's 1,000-result search limit:", truncated, flush=True)
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main())
