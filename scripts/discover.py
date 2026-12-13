@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "sites.json"
 SEARCH_STATE_FILE = ROOT / "data" / "search-state.json"
 VERIFY_QUEUE_FILE = ROOT / "data" / "verification-queue.json"
+RECHECK_QUEUE_FILE = ROOT / "data" / "recheck-queue.json"
 CC_STATE_FILE = ROOT / "data" / "commoncrawl-state.json"
 
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -37,8 +38,9 @@ CC_INDEX_LIST = "https://index.commoncrawl.org/collinfo.json"
 PER_PAGE = 100
 MAX_SEARCH_PAGES = 10
 MAX_SEARCH_RESULTS_PER_QUERY = PER_PAGE * MAX_SEARCH_PAGES
-MAX_SHARDS_PER_RUN = 2
+MAX_SHARDS_PER_RUN = 8
 MAX_VERIFY_PER_RUN = 200
+MAX_RECHECK_PER_RUN = 250
 MAX_WORKERS = 5
 SEARCH_DELAY_SECONDS = 2.1
 MAX_SPLIT_DEPTH = 24
@@ -261,6 +263,27 @@ def pages_record(repo):
     except (URLError, TimeoutError, ValueError, RuntimeError) as exc:
         print("Pages check failed for", full_name, ":", exc, flush=True)
         return {"_retry": True, "repo": repo}
+
+
+def refresh_existing_record(site):
+    """Refresh repository metadata and re-check the GitHub Pages endpoint."""
+    full_name = site.get("full_name", "")
+    if not full_name:
+        return None
+    try:
+        repo = api_get(API + "/repos/" + full_name)
+        # Preserve topic metadata if the repository response omits it.
+        if not repo.get("topics") and site.get("topics"):
+            repo["topics"] = site["topics"]
+        return pages_record(repo)
+    except HTTPError as exc:
+        if exc.code == 404:
+            return {"_not_pages": True, "full_name": full_name}
+        print("Existing Pages refresh failed for", full_name, ":", exc, flush=True)
+        return {"_retry": True, "repo": site}
+    except (URLError, TimeoutError, ValueError, RuntimeError) as exc:
+        print("Existing Pages refresh failed for", full_name, ":", exc, flush=True)
+        return {"_retry": True, "repo": site}
 
 
 def commoncrawl_fetch(url, timeout=90):
@@ -537,9 +560,66 @@ def main():
     write_json(VERIFY_QUEUE_FILE, {"updated_at": utc_now().isoformat(), "pending": remaining_queue})
 
     combined = dict(previous)
-    for key in removed:
+    for key in removed | recheck_removed:
         combined.pop(key, None)
     combined.update(verified_now)
+    combined.update(refreshed_now)
+
+    # Re-check existing verified Pages sites on a round-robin queue. Small
+    # catalogues are refreshed in one day; larger catalogues rotate fairly.
+    recheck_state = read_json(RECHECK_QUEUE_FILE, {"pending": []})
+    recheck_queue = {}
+    for site in recheck_state.get("pending", []):
+        if site.get("full_name"):
+            recheck_queue[site["full_name"].lower()] = site
+    for site in previous.values():
+        if site.get("source") == "github_pages_api" and site.get("full_name"):
+            recheck_queue.setdefault(site["full_name"].lower(), site)
+
+    recheck_names = list(recheck_queue.keys())
+    recheck_batch_names = recheck_names[:MAX_RECHECK_PER_RUN]
+    deferred_rechecks = recheck_names[MAX_RECHECK_PER_RUN:]
+    write_json(RECHECK_QUEUE_FILE, {
+        "updated_at": utc_now().isoformat(),
+        "pending": list(recheck_queue.values()),
+    })
+
+    refreshed_now = {}
+    recheck_removed = set()
+    recheck_retry = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        futures = {
+            pool.submit(refresh_existing_record, recheck_queue[name]): name
+            for name in recheck_batch_names
+        }
+        for future in concurrent.futures.as_completed(futures):
+            name = futures[future]
+            try:
+                record = future.result()
+            except Exception as exc:
+                print("Unexpected existing Pages refresh error for", name, repr(exc), flush=True)
+                recheck_retry.append(recheck_queue[name])
+                continue
+            if not record:
+                recheck_retry.append(recheck_queue[name])
+            elif record.get("_not_pages"):
+                recheck_removed.add(name)
+            elif record.get("_retry"):
+                recheck_retry.append(record.get("repo") or recheck_queue[name])
+            else:
+                refreshed_now[name] = record
+
+    # Successful entries move to the end, so large catalogues are checked
+    # over multiple runs without repeatedly checking only the first page.
+    next_rechecks = (
+        [recheck_queue[name] for name in deferred_rechecks]
+        + list(refreshed_now.values())
+        + recheck_retry
+    )
+    write_json(RECHECK_QUEUE_FILE, {
+        "updated_at": utc_now().isoformat(),
+        "pending": next_rechecks,
+    })
 
     # Common Crawl records are discovery sightings, not live verification.
     commoncrawl_sites, commoncrawl_state = discover_commoncrawl()
@@ -571,6 +651,8 @@ def main():
         "candidate_count_this_run": len(found),
         "pages_api_checked_this_run": len(to_check),
         "pages_api_verified_this_run": len(verified_now),
+        "existing_sites_rechecked_this_run": len(refreshed_now),
+        "recheck_queue_count": len(next_rechecks),
         "completed_query_shards_total": search_state["completed_shards"],
         "processed_query_shards_this_run": processed_this_run,
         "pending_query_shards": len(pending),
