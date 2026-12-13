@@ -31,6 +31,8 @@ jobs:
           python-version: "3.12"
       - name: Validate discovery script
         run: python -m py_compile scripts/discover.py
+      - name: Validate frontend script
+        run: node --check assets/app.js
       - name: Discover and verify GitHub Pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
