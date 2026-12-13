@@ -101,16 +101,18 @@ def api_get(url, timeout=30):
             with urlopen(request, timeout=timeout) as response:
                 return json.loads(response.read().decode("utf-8"))
         except HTTPError as exc:
-            if exc.code in (403, 429):
+            if exc.code in (403, 429) and attempt < 6:
                 retry_after = exc.headers.get("Retry-After")
                 reset_at = exc.headers.get("X-RateLimit-Reset")
                 remaining = exc.headers.get("X-RateLimit-Remaining")
                 if retry_after:
-                    wait_seconds = int(retry_after) + 2
+                    wait_seconds = max(1, int(retry_after)) + 2
                 elif remaining == "0" and reset_at:
                     wait_seconds = max(5, int(reset_at) - int(time.time()) + 3)
                 else:
-                    wait_seconds = min(90, 8 * (attempt + 1))
+                    # Secondary and installation rate limits need a full
+                    # cooldown; rapid retries can extend the block.
+                    wait_seconds = 65
                 print("GitHub rate limit; waiting", wait_seconds, "seconds.", flush=True)
                 time.sleep(wait_seconds)
                 continue
@@ -137,11 +139,7 @@ def github_search(query):
             "per_page": PER_PAGE,
             "page": page,
         })
-        try:
-            result = api_get(API + "/search/repositories?" + params)
-        except Exception as exc:
-            print("Search request failed:", repr(query), "page", page, repr(exc), flush=True)
-            return list(found.values()), total_count, True, pages_read
+        result = api_get(API + "/search/repositories?" + params)
 
         total_count = result.get("total_count", total_count)
         incomplete = incomplete or bool(result.get("incomplete_results"))
@@ -470,7 +468,27 @@ def main():
         shard = pending.popleft()
         processed_this_run += 1
         query = shard_query(shard)
-        repos, total_count, incomplete, pages_read = github_search(query)
+        try:
+            repos, total_count, incomplete, pages_read = github_search(query)
+        except Exception as exc:
+            # An API failure is not evidence that the search is saturated.
+            # Retain the exact shard and resume it later without splitting.
+            print("Search shard deferred:", repr(query), repr(exc), flush=True)
+            pending.appendleft(shard)
+            search_totals[query] = {
+                "reported_matches": 0,
+                "pages_read": 0,
+                "returned": 0,
+                "incomplete": True,
+                "deferred_error": str(exc)[:500],
+            }
+            search_state["pending_shards"] = list(pending)
+            search_state["completed_shards"] = completed_before + completed_this_run
+            search_state["split_shards"] = split_before + split_this_run
+            search_state["unresolved_shards"] = (unresolved_before + unresolved_this_run)[-500:]
+            search_state["last_scanned_at"] = utc_now().isoformat()
+            write_json(SEARCH_STATE_FILE, search_state)
+            break
         search_totals[query] = {
             "reported_matches": total_count,
             "pages_read": pages_read,
@@ -559,12 +577,6 @@ def main():
     remaining_queue = [verification_queue[name] for name in deferred_names] + retry_repos
     write_json(VERIFY_QUEUE_FILE, {"updated_at": utc_now().isoformat(), "pending": remaining_queue})
 
-    combined = dict(previous)
-    for key in removed | recheck_removed:
-        combined.pop(key, None)
-    combined.update(verified_now)
-    combined.update(refreshed_now)
-
     # Re-check existing verified Pages sites on a round-robin queue. Small
     # catalogues are refreshed in one day; larger catalogues rotate fairly.
     recheck_state = read_json(RECHECK_QUEUE_FILE, {"pending": []})
@@ -573,7 +585,7 @@ def main():
         if site.get("full_name"):
             recheck_queue[site["full_name"].lower()] = site
     for site in previous.values():
-        if site.get("source") == "github_pages_api" and site.get("full_name"):
+        if site.get("source") != "common_crawl" and site.get("online") is True and site.get("full_name"):
             recheck_queue.setdefault(site["full_name"].lower(), site)
 
     recheck_names = list(recheck_queue.keys())
@@ -620,6 +632,13 @@ def main():
         "updated_at": utc_now().isoformat(),
         "pending": next_rechecks,
     })
+
+    # Merge fresh checks only after both verification passes have completed.
+    combined = dict(previous)
+    for key in removed | recheck_removed:
+        combined.pop(key, None)
+    combined.update(verified_now)
+    combined.update(refreshed_now)
 
     # Common Crawl records are discovery sightings, not live verification.
     commoncrawl_sites, commoncrawl_state = discover_commoncrawl()
