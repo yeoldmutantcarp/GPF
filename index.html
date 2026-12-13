@@ -28,7 +28,7 @@
         <div class="search-row"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Try “portfolio”, “game”, “calculator”..." autocomplete="off"><kbd>/</kbd><button id="searchBtn" class="primary-btn">Search <span>→</span></button></div>
         <div class="search-options"><span><b class="pulse"></b> Search the catalogue</span><button id="liveSearchBtn" class="text-btn">Run live GitHub search ↗</button><span class="search-hint">No account needed</span></div>
       </div>
-      <div class="hero-stats"><div><strong id="siteCount">—</strong><span>VERIFIED SITES</span></div><div><strong id="categoryCount">12</strong><span>DISCOVERY TOPICS</span></div><div><strong>24H</strong><span>REFRESH CYCLE</span></div><div class="status"><i></i><span id="statusText">Loading index…</span></div></div>
+      <div class="hero-stats"><div><strong id="siteCount">—</strong><span>INDEXED SITES</span></div><div><strong id="categoryCount">12</strong><span>DISCOVERY TOPICS</span></div><div><strong>24H</strong><span>REFRESH CYCLE</span></div><div class="status"><i></i><span id="statusText">Loading index…</span></div></div>
     </section>
     <section id="categories" class="category-section">
       <div class="section-head"><div><span class="section-kicker">BROWSE BY INTEREST</span><h2>Explore categories</h2></div><button id="clearCategory" class="text-btn">Clear filter ↗</button></div>
@@ -45,7 +45,7 @@
     </section>
     <section id="discover" class="discover-section">
       <div class="section-head results-head"><div><span class="section-kicker">THE DIRECTORY</span><h2 id="resultsTitle">Discover projects</h2><p id="resultsSub">Handy finds from across GitHub Pages.</p></div><div class="controls"><select id="sortSelect" aria-label="Sort results"><option value="stars">Most stars</option><option value="updated">Recently updated</option><option value="name">Name A–Z</option></select><select id="languageSelect" aria-label="Filter by language"><option value="">All languages</option></select></div></div>
-      <div class="filter-row"><div class="filter-tags"><button class="filter-tag selected" data-filter="all">All sites</button><button class="filter-tag" data-filter="popular">Popular</button><button class="filter-tag" data-filter="recent">Recently updated</button><button class="filter-tag" data-filter="verified">Verified online</button></div><span id="resultCount" class="result-count">Loading…</span></div>
+      <div class="filter-row"><div class="filter-tags"><button class="filter-tag selected" data-filter="all">All sites</button><button class="filter-tag" data-filter="popular">Popular</button><button class="filter-tag" data-filter="recent">Recently updated</button><button class="filter-tag" data-filter="verified">Pages API checked</button></div><span id="resultCount" class="result-count">Loading…</span></div>
       <div id="results" class="results-grid"><div class="loading-card"><div class="loader"></div><span>Preparing the directory…</span></div></div>
       <div id="emptyState" class="empty-state" hidden><div>⌕</div><h3>No matching sites</h3><p>Try a different search or clear your filters.</p><button class="primary-btn" id="resetBtn">Reset filters ↗</button></div>
       <div class="load-more-wrap"><button id="loadMore" class="secondary-btn" hidden>Load more projects ↓</button></div>
