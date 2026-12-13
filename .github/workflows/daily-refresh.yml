@@ -1,0 +1,46 @@
+name: GPF Daily Directory Refresh
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/discover.py"
+      - ".github/workflows/daily-refresh.yml"
+
+permissions:
+  contents: write
+  pages: read
+
+concurrency:
+  group: gpf-directory-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out GPF
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Discover and verify GitHub Pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/discover.py
+      - name: Commit updated directory
+        run: |
+          if git diff --quiet -- data/sites.json; then
+            echo "Directory is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/sites.json
+          git commit -m "chore: refresh verified GitHub Pages directory"
+          git push
