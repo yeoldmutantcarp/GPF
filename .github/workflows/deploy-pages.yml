@@ -1,8 +1,15 @@
 name: Deploy GPF to GitHub Pages
 
 on:
-  # Only deploy after a successful daily scan, so indexing and deployment
-  # do not compete for GitHub's installation API quota.
+  # Deploy website source edits promptly. Daily data refreshes are published
+  # by workflow_run below because the Actions bot's data commit does not
+  # trigger a second workflow run.
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "assets/**"
+      - ".github/workflows/deploy-pages.yml"
   workflow_run:
     workflows:
       - "GPF Daily Directory Refresh"
