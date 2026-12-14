@@ -19,7 +19,7 @@ The website and desktop app include the current published snapshot at **data/sit
 
 ### Live GitHub search
 
-Live mode sends the entered search directly to GitHub's public repository Search API. You can restrict results to repositories tagged **topic:github-pages**, or untick that option to broaden the search. Results include a potential Pages URL and a link to the original repository. A live repository search result is a candidate: it does not prove that Pages is enabled, that the site is online, or that the guessed URL is correct.
+Live mode sends the entered search directly to GitHub's public repository Search API. You can restrict results to repositories tagged **topic:github-pages**, or untick that option to broaden the search. Search results are repository candidates, not confirmed websites. GPF no longer guesses a URL from the repository owner and name. Click **Check Pages** on a result to ask GitHub's Pages API for that repository's actual configured `html_url` and deployment status. GPF only shows **Open verified site** when GitHub reports a Pages deployment with status `built`. If GitHub returns HTTP 404, or the deployment is still building or has errored, GPF does not offer the guessed URL as an openable site; the repository link remains available.
 
 GitHub's repository Search API allows at most 100 returned repositories per page and 1,000 results for one query. GPF can retrieve up to 1,000 results by reading the ten API pages. Unauthenticated GitHub search has a low rate limit, so a large search may take a while. A free optional GitHub token can increase the limit; GPF stores it locally only after you choose **Save on this device**.
 
