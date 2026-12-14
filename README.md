@@ -5,11 +5,11 @@ GPF is a searchable directory and live GitHub repository finder for discovering 
 ## Open GPF
 
 - **Website:** https://yeoldmutantcarp.github.io/GPF/
-- **Windows desktop app (direct EXE):** https://github.com/YeOldMutantCarp/GPF/releases/latest/download/GPF-Desktop.exe
+- **Windows Electron EXE (direct download):** https://github.com/YeOldMutantCarp/GPF/releases/latest/download/GPF-Desktop.exe
 - **All desktop releases:** https://github.com/YeOldMutantCarp/GPF/releases
-- **Build status:** https://github.com/YeOldMutantCarp/GPF/actions/workflows/build-desktop.yml
+- **Electron build status:** https://github.com/YeOldMutantCarp/GPF/actions/workflows/build-desktop.yml
 
-The desktop EXE is built by the repository's free Windows GitHub Actions runner. It does not require Node.js or a separate Python installation on the user's PC.
+The Windows download is a single-file, portable **Electron EXE**. It does not require Node.js or Python to be installed on your PC. It uses the GPF logo for the executable icon, window icon, and Windows taskbar/relaunch icon.
 
 ## Search modes
 
@@ -29,22 +29,31 @@ The often-mentioned **1,189,200** figure is an external estimate of technology-d
 
 The live API searches GitHub repositories that match your query; GitHub does not provide a single unrestricted endpoint that returns every currently published Pages website. The local catalogue is therefore a growing discovery index, not a guaranteed complete census of all Pages sites.
 
-## Desktop app
+## Windows Electron app
 
-The desktop version is a native Windows application built with Python's standard Tkinter GUI and packaged as a single-file EXE with PyInstaller. It includes local catalogue search, live GitHub search, up to 1,000 live results per query, optional token support, and buttons to open the candidate website or repository in your browser.
+GPF Desktop is built with Electron and electron-builder as a single-file portable Windows EXE. The current release workflow packages the site UI, the local catalogue, the Electron main/preload processes, and the custom Windows icon into the executable.
 
-To build it yourself, run the workflow manually from **Actions → Build GPF Desktop → Run workflow**, or push a change to **desktop/** or **data/sites.json**. The workflow publishes the EXE as a downloadable release asset.
+The logo is applied in all the Windows places that accept an app icon:
+- Embedded icon for the EXE file shown in File Explorer, Start, and shortcuts.
+- Electron window icon shown on the app window.
+- Windows taskbar identity and relaunch icon through the app's App User Model ID and BrowserWindow taskbar details.
+
+To build it yourself, run **Actions → Build GPF Electron → Run workflow**. The free Windows GitHub Actions runner installs the build dependencies and publishes **GPF-Desktop.exe** as the latest release asset. You do not need Node.js on your own computer.
 
 ## Development
 
-The website is static HTML, CSS, and JavaScript and is hosted using GitHub Pages. No Node.js build step is required.
+The public website is static HTML, CSS, and JavaScript hosted by GitHub Pages. The Electron desktop wrapper uses Node.js only in the build/runtime process.
 
-- **index.html** — website page
+- **index.html** — shared GPF user interface
 - **assets/app.js** — catalogue and live-search behaviour
 - **assets/styles.css** — responsive interface styling
+- **assets/favicon.svg** — GPF vector logo
+- **build/icon.ico** — multi-resolution Windows app and taskbar icon
 - **data/sites.json** — current indexed catalogue snapshot
-- **desktop/gpf_desktop.py** — native Windows desktop app
+- **electron/main.cjs** — Electron window, Windows taskbar identity, and local catalogue IPC
+- **electron/preload.cjs** — secure renderer bridge for loading local catalogue
+- **package.json** — Electron and electron-builder configuration
 - **.github/workflows/deploy-pages.yml** — website deployment
-- **.github/workflows/build-desktop.yml** — Windows EXE build and release
+- **.github/workflows/build-desktop.yml** — Windows Electron EXE build and release
 
 See [LICENSE](LICENSE).

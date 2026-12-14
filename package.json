@@ -1,0 +1,49 @@
+{
+  "name": "gpf-desktop",
+  "version": "2.0.0",
+  "description": "GPF — GitHub Pages Finder",
+  "private": true,
+  "main": "electron/main.cjs",
+  "author": "YeOldMutantCarp",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.yeoldmutantcarp.gpf",
+    "productName": "GPF",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "assets/**/*",
+      "data/sites.json",
+      "electron/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "executableName": "GPF",
+      "artifactName": "GPF-Desktop.exe"
+    },
+    "portable": {
+      "artifactName": "GPF-Desktop.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

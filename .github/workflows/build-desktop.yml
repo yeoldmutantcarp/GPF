@@ -1,11 +1,15 @@
-name: Build GPF Desktop
+name: Build GPF Electron
 
 on:
   push:
     branches: [main]
     paths:
-      - "desktop/**"
+      - "index.html"
+      - "assets/**"
       - "data/sites.json"
+      - "electron/**"
+      - "build/**"
+      - "package.json"
       - ".github/workflows/build-desktop.yml"
   workflow_dispatch:
 
@@ -13,50 +17,59 @@ permissions:
   contents: write
 
 concurrency:
-  group: gpf-desktop-build
+  group: gpf-electron-build
   cancel-in-progress: false
 
 jobs:
   windows-exe:
-    name: Build Windows EXE
+    name: Package Electron EXE for Windows
     runs-on: windows-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - name: Check out GPF
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: "24"
 
-      - name: Validate source and catalogue
+      - name: Validate app and logo
         shell: pwsh
         run: |
-          python -m py_compile desktop/gpf_desktop.py
-          python -c "import json; d=json.load(open('data/sites.json', encoding='utf-8')); print('Catalogue records:', len(d.get('sites', [])))"
+          node --check electron/main.cjs
+          node --check electron/preload.cjs
+          node --check assets/app.js
+          npm --version
+          if (!(Test-Path "build/icon.ico")) { throw "The GPF Windows icon is missing." }
+          if (!(Test-Path "data/sites.json")) { throw "The GPF catalogue is missing." }
 
-      - name: Install PyInstaller
-        run: python -m pip install --upgrade pip pyinstaller
+      - name: Install Electron and electron-builder
+        run: npm install --no-audit --no-fund
 
-      - name: Build the single-file Windows application
+      - name: Build single-file portable Electron EXE
+        run: npm run dist:win
+
+      - name: Verify executable output
         shell: pwsh
         run: |
-          pyinstaller --noconfirm --clean --onefile --windowed --name GPF-Desktop --add-data "data/sites.json;data" desktop/gpf_desktop.py
-          if (!(Test-Path "dist/GPF-Desktop.exe")) { throw "The EXE was not created." }
+          if (!(Test-Path "dist/GPF-Desktop.exe")) { throw "Electron did not create dist/GPF-Desktop.exe." }
+          $file = Get-Item "dist/GPF-Desktop.exe"
+          if ($file.Length -lt 50000000) { Write-Host "Electron portable EXE generated: $($file.Length) bytes" }
+          else { throw "Unexpectedly large executable output." }
 
-      - name: Upload EXE build artifact
+      - name: Upload Electron EXE artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GPF-Desktop-Windows
+          name: GPF-Electron-Windows
           path: dist/GPF-Desktop.exe
           if-no-files-found: error
           retention-days: 90
 
-      - name: Publish the EXE to GitHub Releases
+      - name: Publish Electron EXE to GitHub Releases
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = "desktop-v1.0.${{ github.run_number }}"
-          gh release create $tag "dist/GPF-Desktop.exe" --repo $env:GITHUB_REPOSITORY --title "GPF Desktop $tag" --notes "Windows desktop build of GPF GitHub Pages Finder. Built automatically by GitHub Actions." --latest
+          $tag = "electron-v2.0.${{ github.run_number }}"
+          gh release create $tag "dist/GPF-Desktop.exe" --repo $env:GITHUB_REPOSITORY --title "GPF Electron $tag" --notes "GPF Windows desktop application packaged with Electron. The GPF logo is embedded as the Windows executable icon and used for the window and taskbar icon." --latest
