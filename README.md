@@ -1,6 +1,6 @@
 # GPF — GitHub Pages Finder
 
-GPF is a searchable directory and live GitHub repository finder for discovering websites that may be published with GitHub Pages.
+GPF is a searchable directory for GitHub Pages sites. Live repository searches automatically verify every returned candidate and display only public, built Pages deployments.
 
 ## Open GPF
 
@@ -19,9 +19,11 @@ The website and desktop app include the current published snapshot at **data/sit
 
 ### Live GitHub search
 
-Live mode sends the entered search directly to GitHub's public repository Search API. You can restrict results to repositories tagged **topic:github-pages**, or untick that option to broaden the search. Search results are repository candidates, not confirmed websites. GPF no longer guesses a URL from the repository owner and name. Click **Check Pages** on a result to ask GitHub's Pages API for that repository's actual configured `html_url` and deployment status. GPF only shows **Open verified site** when GitHub reports a publicly accessible Pages deployment with status `built`. If GitHub returns HTTP 404, or the deployment is still building or has errored, GPF does not offer the guessed URL as an openable site; the repository link remains available.
+Live mode searches GitHub's public repository Search API just as before. You can restrict the initial candidate search to repositories tagged **topic:github-pages**, or untick that option to search more broadly. The topic is only a search hint; it is not used as proof that a repository is a Pages site.
 
-GitHub's repository Search API allows at most 100 returned repositories per page and 1,000 results for one query. GPF can retrieve up to 1,000 results by reading the ten API pages. Unauthenticated GitHub search has a low rate limit, so a large search may take a while. A free optional GitHub token can increase the limit; GPF stores it locally only after you choose **Save on this device**.
+After the repository search finishes, GPF automatically checks **every returned repository** with GitHub's Pages API. A result is displayed only when GitHub returns a configured Pages site, a valid `html_url`, a public site, and deployment status `built`. Repositories without Pages (HTTP 404), access-restricted sites, and sites that are not built are excluded. GPF never displays an unchecked repository as a website and never guesses a Pages URL from an owner/repository name. Matching cards retain a link to the source repository alongside the verified Pages link.
+
+GitHub's repository Search API allows at most 100 returned repositories per page and 1,000 results for one query. GPF can retrieve up to 1,000 candidates. Pages verification uses one additional REST API request per candidate: GitHub's unauthenticated REST limit is 60 requests per hour, while authenticated requests generally allow 5,000 per hour. Therefore, checking a large result set may require saving an optional GitHub token before searching. If the API limit is reached, GPF stops checking, keeps showing only Pages sites already verified, and hides all unchecked candidates. The token is stored locally only after you choose **Save on this device**.
 
 ## Important coverage note
 
