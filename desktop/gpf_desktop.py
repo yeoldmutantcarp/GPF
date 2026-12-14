@@ -359,13 +359,12 @@ class GPFDesktop:
 
     def _start_live_search(self):
         raw_query = self.query_var.get().strip()
-        query = raw_query if raw_query else "github-pages"
+        pages_only = self.pages_only_var.get()
+        query = raw_query if raw_query else ("topic:github-pages" if pages_only else "github.io")
         if raw_query:
             query += " in:name,description,readme"
-        if self.pages_only_var.get() and "topic:github-pages" not in query.lower():
-            query += " topic:github-pages"
-        if not raw_query and not self.pages_only_var.get():
-            query = "github.io"
+            if pages_only and "topic:github-pages" not in query.lower():
+                query += " topic:github-pages"
         try:
             limit = int(self.limit_var.get().replace(",", ""))
         except ValueError:
