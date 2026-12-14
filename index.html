@@ -19,20 +19,20 @@
       <section class="hero">
         <div class="eyebrow"><span class="eyebrow-line"></span> THE OPEN WEB, BETTER EXPLORED</div>
         <h1>Find your next<br><span>great website.</span></h1>
-        <p class="hero-copy">Explore known GitHub Pages sites or search GitHub's live public repository index. Search results are real repository records, not made-up demo entries.</p>
+        <p class="hero-copy">Explore verified GitHub Pages sites. Live search checks public repository results automatically and displays only repositories with a public, built Pages site.</p>
         <div class="hero-pills"><span><b>01</b> Search</span><span><b>02</b> Explore</span><span><b>03</b> Open</span></div>
       </section>
       <section class="metrics" aria-label="Catalogue statistics">
         <article class="metric-card metric-main"><div class="metric-icon">⌕</div><div><strong id="catalogueCount">—</strong><span>CATALOGUE RECORDS</span></div></article>
         <article class="metric-card"><div class="metric-icon verified-icon">✓</div><div><strong id="verifiedCount">—</strong><span>PAGES API VERIFIED</span></div></article>
         <article class="metric-card"><div class="metric-icon crawl-icon">◉</div><div><strong id="crawlCount">—</strong><span>HISTORICAL SIGHTINGS</span></div></article>
-        <article class="metric-card"><div class="metric-icon live-icon">↗</div><div><strong id="rateRemaining">—</strong><span>SEARCH API REQUESTS LEFT</span></div></article>
+        <article class="metric-card"><div class="metric-icon live-icon">↗</div><div><strong id="rateRemaining">—</strong><span>GITHUB API REQUESTS LEFT</span></div></article>
       </section>
       <section class="search-panel" aria-label="Search GitHub Pages">
         <div class="panel-heading"><div><div class="section-kicker">DISCOVERY CONSOLE</div><h2>Search the directory</h2></div><span class="panel-shortcut"><kbd>/</kbd> focus search</span></div>
         <div class="mode-tabs" role="tablist" aria-label="Search source">
           <button class="mode-tab active" type="button" data-mode="catalogue" role="tab" aria-selected="true"><span class="tab-icon">▦</span><span>Local catalogue<small>Search the downloaded index</small></span></button>
-          <button class="mode-tab" type="button" data-mode="live" role="tab" aria-selected="false"><span class="tab-icon">⌁</span><span>Live GitHub search<small>Search public repositories now</small></span></button>
+          <button class="mode-tab" type="button" data-mode="live" role="tab" aria-selected="false"><span class="tab-icon">⌁</span><span>Live GitHub search<small>Search repositories, then verify Pages</small></span></button>
         </div>
         <form id="searchForm" class="search-form">
           <label class="sr-only" for="searchInput">Search words, repository names, owners, topics, or descriptions</label>
@@ -46,12 +46,12 @@
           <label class="control-field limit-field" id="limitField"><span>Maximum live results</span><select id="limitSelect"><option value="100">100</option><option value="300">300</option><option value="500">500</option><option value="1000" selected>1,000</option></select></label>
         </div>
         <div class="live-options" id="liveOptions" hidden>
-          <label class="check-option"><input id="pagesOnly" type="checkbox" checked><span>Restrict results to repositories tagged <code>github-pages</code></span></label>
-          <span class="option-note">Turn this off to search more broadly across public repositories. Broad results are not automatically verified as Pages sites.</span>
+          <label class="check-option"><input id="pagesOnly" type="checkbox" checked><span>Narrow the repository search to the <code>github-pages</code> topic</span></label>
+          <span class="option-note">This only narrows the initial repository search. Either way, GPF checks every returned repository and hides anything that is not a public, built GitHub Pages site.</span>
         </div>
         <details class="api-options"><summary>Optional GitHub token <span>·</span> improve your API rate limit</summary>
           <div class="token-controls"><input id="tokenInput" type="password" autocomplete="off" placeholder="Paste a free GitHub token (no scopes required)"><button id="saveToken" type="button" class="secondary-button">Save on this device</button><button id="clearToken" type="button" class="text-button">Clear</button></div>
-          <p>A token is optional. It is stored only in this browser when you press Save and is sent directly to api.github.com for search requests.</p>
+          <p>A token is optional. GitHub allows 60 unauthenticated REST requests per hour and higher limits when signed in. Pages verification uses one request per repository. The token is stored only in this browser when you press Save and is sent directly to api.github.com.</p>
         </details>
         <div class="search-status"><div class="status-left"><span class="status-dot" id="statusDot"></span><span id="statusText" role="status" aria-live="polite">Loading the local catalogue…</span></div><div class="status-right"><span id="progressText"></span><button id="cancelSearch" class="cancel-button" type="button" hidden>Cancel search</button></div></div>
         <div class="progress-track" id="progressTrack" hidden><span id="progressBar"></span></div>
@@ -65,7 +65,7 @@
         <div id="emptyState" class="empty-state" hidden><div class="empty-icon">⌕</div><h3>No matching sites found</h3><p>Try a broader word, clear a filter, or switch to Live GitHub search.</p><button id="clearFilters" type="button" class="secondary-button">Clear filters</button></div>
         <div class="load-row"><button id="loadMore" class="secondary-button" type="button" hidden>Load more results <span>↓</span></button><span id="pageNote" class="page-note"></span></div>
       </section>
-      <section class="coverage-panel"><div class="coverage-symbol">i</div><div><h3>What the 1,189,200 figure means</h3><p>That number is an external estimate of websites detected using GitHub Pages technology; it is <strong>not</strong> a complete downloadable list and does not mean every one of those sites is currently indexed here. The current local catalogue reports its real record counts above. Live search queries GitHub's public repository search API, which limits each query to at most 1,000 returned repositories. Some live results are candidates and are not confirmed as published or online Pages sites.</p></div></section>
+      <section class="coverage-panel"><div class="coverage-symbol">i</div><div><h3>What the 1,189,200 figure means</h3><p>That number is an external estimate of websites detected using GitHub Pages technology; it is <strong>not</strong> a complete downloadable list. Live search can retrieve up to 1,000 public repository candidates for one query. GPF checks each returned repository with GitHub Pages and shows only publicly accessible deployments that GitHub reports as built. Repositories that do not pass that check are hidden.</p></div></section>
     </main>
     <footer class="footer"><span>GPF <b>·</b> GitHub Pages Finder</span><span><a href="https://github.com/YeOldMutantCarp/GPF" target="_blank" rel="noopener">Open source on GitHub ↗</a><b>·</b><a href="https://github.com/YeOldMutantCarp/GPF/releases/latest" target="_blank" rel="noopener">Windows desktop app ↗</a></span></footer>
   </div>
