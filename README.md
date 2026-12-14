@@ -9,7 +9,7 @@ GPF is a searchable directory for GitHub Pages sites. Live repository searches a
 - **Windows desktop releases:** https://github.com/YeOldMutantCarp/GPF/releases
 - **Electron build status:** https://github.com/YeOldMutantCarp/GPF/actions/workflows/build-desktop.yml
 
-The latest release is **GPF Electron v2.0.11**. It contains the single-file portable Windows Electron app `GPF-Desktop.exe`. The GPF logo is embedded in the executable and is also used for the app window and Windows taskbar/relaunch icon. The older `desktop-v1.x` releases are not the Electron build; use the download link above.
+The latest release is **GPF Electron v2.0.15**. It contains the single-file portable Windows Electron app `GPF-Desktop.exe`. The GPF logo is embedded in the executable and is also used for the app window and Windows taskbar/relaunch icon. The older `desktop-v1.x` releases are not the Electron build; use the download link above.
 
 ## Search modes
 
@@ -33,7 +33,7 @@ The live API searches GitHub repositories that match your query; GitHub does not
 
 ## Windows Electron app
 
-GPF Desktop is built with Electron and electron-builder as a single-file portable Windows EXE. The current release workflow packages the site UI, the local catalogue, the Electron main/preload processes, and the custom Windows icon into the executable. The verified latest Electron release is v2.0.11.
+GPF Desktop is built with Electron and electron-builder as a single-file portable Windows EXE. The current release workflow packages the site UI, the local catalogue, the Electron main/preload processes, and the custom Windows icon into the executable. The verified latest Electron release is v2.0.15 (built from commit `a913df54da3d179b005ae13e0c08051ece61e8e1`, which contains the Pages-only Live Search filtering).
 
 The build regenerates a multi-resolution Windows ICO from the original GPF SVG logo. The ICO is copied outside Electron's ASAR archive so Windows can read it as a real file. The logo is applied in all the Windows places that accept an app icon:
 - Embedded icon for the EXE file shown in File Explorer, Start, and shortcuts.
