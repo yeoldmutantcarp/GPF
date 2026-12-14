@@ -31,7 +31,7 @@
     const name=escapeHtml(site.name||site.full_name||"Untitled repository");
     const description=escapeHtml(site.description||"No repository description was provided.");
     const pageStatus=site.pagesCheckStatus||"unverified";
-    const badge=live?(pageStatus==="ready"?"PAGES BUILD READY":pageStatus==="no_pages"?"NO PAGES SITE":pageStatus==="not_ready"?"PAGES NOT READY":pageStatus==="checking"?"CHECKING PAGES":"UNVERIFIED CANDIDATE"):(site.source==="common_crawl"?"CRAWL SIGHTING":site.online?"PAGES VERIFIED":"DIRECTORY");
+    const badge=live?(pageStatus==="ready"?"VERIFIED GITHUB PAGES":pageStatus==="no_pages"?"NO PAGES SITE":pageStatus==="not_ready"?"PAGES NOT READY":pageStatus==="checking"?"CHECKING PAGES":"UNVERIFIED CANDIDATE"):(site.source==="common_crawl"?"CRAWL SIGHTING":site.online?"PAGES VERIFIED":"DIRECTORY");
     const avatar=escapeHtml(String(site.name||"G").slice(0,1).toUpperCase());
     const stars=Number(site.stars||site.stargazers_count||0).toLocaleString();
     const lang=escapeHtml(site.language||"Language unknown");
@@ -39,7 +39,7 @@
     const when=date?new Date(date).toLocaleDateString():"Date unknown";
     const url=safeUrl(live?site.verifiedPagesUrl:(site.pages_url||site.homepage||""));
     const repo=safeUrl(site.html_url);
-    const tag=live?"Live repository":categoryNames[categoryOf(site)];
+    const tag=live?"GitHub Pages":categoryNames[categoryOf(site)];
     let siteAction="";
     if(live){
       if(pageStatus==="ready"&&url){
@@ -111,7 +111,7 @@
     const pagesOnly=$("pagesOnly").checked;
     let query=input?input:(pagesOnly?"topic:github-pages":"github.io");
     if(input)query+=" in:name,description,readme";
-    if(input&&pagesOnly&&!/\\btopic:github-pages\\b/i.test(query))query+=" topic:github-pages";
+    if(input&&pagesOnly&&!/\btopic:github-pages\b/i.test(query))query+=" topic:github-pages";
     const limit=Math.max(100,Math.min(1000,Number($("limitSelect").value)||1000));
     const maxPages=Math.ceil(limit/100);
     const sort=$("sortSelect").value;
@@ -297,65 +297,6 @@
     return stopped;
   }
 
-  function cancelSearch(fullName){
-    const site=state.liveResults.find(item=>item.full_name===fullName);
-    if(!site||site.pagesCheckStatus==="checking")return;
-    const pieces=String(fullName||"").split("/");
-    if(pieces.length!==2){site.pagesCheckStatus="error";site.pagesCheckMessage="Invalid repository name.";renderLive();return}
-    site.pagesCheckStatus="checking";
-    site.pagesCheckMessage="";
-    renderLive();
-    setStatus("Checking GitHub Pages settings for "+fullName+"…","busy");
-    try{
-      const headers={Accept:"application/vnd.github+json"};
-      if(state.token)headers.Authorization="Bearer "+state.token;
-      const response=await fetch("https://api.github.com/repos/"+encodeURIComponent(pieces[0])+"/"+encodeURIComponent(pieces[1])+"/pages",{headers,cache:"no-store"});
-      if(response.status===404){
-        site.pagesCheckStatus="no_pages";
-        site.pagesCheckMessage="GitHub did not return a Pages site for this repository.";
-        renderLive();
-        setStatus(fullName+" has no Pages site reported by GitHub. Open its repository to inspect it.","");
-        return;
-      }
-      if(response.status===403||response.status===429){
-        throw new Error("GitHub API rate limit or access restriction. Try again later, or save an optional GitHub token.");
-      }
-      if(!response.ok)throw new Error("GitHub Pages API returned HTTP "+response.status+".");
-      const data=await response.json();
-      const actualUrl=safeUrl(data.html_url);
-      const deployment=String(data.status||"unknown").toLowerCase();
-      site.pagesDeploymentStatus=deployment;
-      if(!actualUrl){
-        site.pagesCheckStatus="error";
-        site.pagesCheckMessage="GitHub returned Pages settings without a valid site URL.";
-        throw new Error(site.pagesCheckMessage);
-      }
-      if(data.public===false){
-        site.pagesCheckStatus="not_ready";
-        site.pagesCheckMessage="GitHub reports that this Pages site is access-restricted, not public.";
-        renderLive();
-        setStatus(fullName+" has a Pages site, but GitHub does not report it as publicly accessible.","");
-        return;
-      }
-      if(deployment!=="built"){
-        site.pagesCheckStatus="not_ready";
-        site.pagesCheckMessage="GitHub Pages deployment is "+deployment+"; it is not marked as built yet.";
-        renderLive();
-        setStatus(fullName+" has a Pages site, but its deployment is "+deployment+".","busy");
-        return;
-      }
-      site.verifiedPagesUrl=actualUrl;
-      site.pagesCheckStatus="ready";
-      site.pagesCheckMessage="GitHub reports a built Pages deployment. Open the verified URL.";
-      renderLive();
-      setStatus("Verified the GitHub Pages URL for "+fullName+".","ok");
-    }catch(error){
-      site.pagesCheckStatus="error";
-      site.pagesCheckMessage=error.message||"Pages verification failed.";
-      renderLive();
-      setStatus("Could not verify Pages for "+fullName+": "+site.pagesCheckMessage,"error");
-    }
-  }
   function cancelSearch(){if(state.controller)state.controller.abort();state.runId++;state.busy=false;state.controller=null;$("cancelSearch").hidden=true;$("progressTrack").hidden=true;$("progressText").textContent="";setStatus("Search cancelled.","")}
   async function loadCatalogue(){try{let data;if(window.gpfDesktop&&typeof window.gpfDesktop.loadCatalogue==="function"){data=await window.gpfDesktop.loadCatalogue()}else{const response=await fetch("./data/sites.json");if(!response.ok)throw new Error("Could not load data/sites.json (HTTP "+response.status+").");data=await response.json()}state.metadata=data;state.catalogue=Array.isArray(data.sites)?data.sites:[];const langs=Array.from(new Set(state.catalogue.map(s=>s.language).filter(Boolean))).sort();$("languageSelect").innerHTML='<option value="">Any language</option>'+langs.map(l=>'<option value="'+escapeHtml(l)+'">'+escapeHtml(l)+'</option>').join("");updateStats();applyCatalogue();setStatus("Loaded "+state.catalogue.length.toLocaleString()+" catalogue records. Live search is available in the other tab.","ok")}catch(error){state.catalogue=[];updateStats();setStatus("Catalogue could not load: "+error.message+" Use Live GitHub search or reload the page.","error");$("resultsGrid").innerHTML="";$("emptyState").hidden=false}}
   function loadToken(){try{state.token=localStorage.getItem("gpf_github_token")||""}catch(_){state.token=""}$("tokenInput").value=state.token}
