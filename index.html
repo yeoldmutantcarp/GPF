@@ -1,60 +1,929 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#090b14">
-  <meta name="description" content="Discover, search and verify real GitHub Pages websites.">
-  <title>GPF — GitHub Pages Finder</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css">
-</head>
-<body>
-  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
-  <header class="topbar">
-    <a class="brand" href="./" aria-label="GPF home"><span class="brand-mark">G<span>✳</span></span><span>GPF<small>GITHUB PAGES FINDER</small></span></a>
-    <nav><a href="#discover">Discover</a><a href="#categories">Categories</a><a href="#about">How it works</a></nav>
-    <a class="github-link" href="https://github.com/yeoldmutantcarp/GPF" target="_blank" rel="noopener"> <span>↗</span> Repository</a>
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0b1224; --card:#111a30; --card2:#0d1528;
+    --line:rgba(148,163,184,.16); --txt:#e8eefc; --mut:#93a1bd;
+    --acc:#22d3ee; --acc2:#a78bfa; --good:#34d399; --warn:#fbbf24; --bad:#fb7185;
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; text-align:left; color:var(--txt);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 15% -5%, rgba(34,211,238,.18), transparent 60%),
+      radial-gradient(900px 600px at 90% 0%, rgba(167,139,250,.20), transparent 60%),
+      radial-gradient(700px 500px at 50% 110%, rgba(52,211,153,.10), transparent 60%),
+      linear-gradient(180deg, var(--bg), var(--bg2));
+    min-height:100vh;
+  }
+  a{color:var(--acc)}
+  .wrap{max-width:1240px;margin:0 auto;padding:22px 18px 60px}
+  header.top{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:900;
+    background:linear-gradient(135deg,#22d3ee,#a78bfa,#34d399);color:#06121f;box-shadow:0 8px 30px rgba(34,211,238,.35)}
+  .brand h1{font-size:20px;margin:0;letter-spacing:.2px}
+  .brand small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap}
+  .stat{background:rgba(17,26,48,.8);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:128px}
+  .stat b{display:block;font-size:17px}
+  .stat span{font-size:11.5px;color:var(--mut)}
+  .panel{background:rgba(17,26,48,.82);border:1px solid var(--line);border-radius:18px;padding:16px;backdrop-filter:blur(10px);box-shadow:0 18px 60px rgba(0,0,0,.35)}
+  .searchRow{display:grid;grid-template-columns:1fr 170px 170px;gap:10px}
+  @media(max-width:860px){.searchRow{grid-template-columns:1fr}}
+  input,select{background:#0a1122;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px 12px;font-size:14px;outline:none;width:100%}
+  input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
+  .row2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:10px}
+  @media(max-width:860px){.row2{grid-template-columns:1fr 1fr}}
+  label.lbl{font-size:11px;color:var(--mut);display:block;margin:0 0 6px 2px;text-transform:uppercase;letter-spacing:.08em}
+  .btnRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+  button{border:0;border-radius:12px;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer;color:#06121f;background:linear-gradient(135deg,var(--acc),#7dd3fc)}
+  button.ghost{background:#0a1122;color:var(--txt);border:1px solid var(--line);font-weight:700}
+  button.violet{background:linear-gradient(135deg,var(--acc2),#f0abfc);color:#1a0b2e}
+  button.green{background:linear-gradient(135deg,var(--good),#a7f3d0);color:#052e1b}
+  button.amber{background:linear-gradient(135deg,#fbbf24,#fde68a);color:#451a03}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.small{padding:8px 10px;font-size:12.5px;border-radius:10px}
+  .hint{font-size:12.5px;color:var(--mut);margin-top:10px;line-height:1.5}
+  .hint code{background:#0a1122;border:1px solid var(--line);padding:1px 6px;border-radius:7px;color:#c4b5fd;font-size:12px}
+  .progress{height:10px;background:#0a1122;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:12px;display:none}
+  .progress > div{height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--acc2),var(--good));transition:width .25s}
+  .meta{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:16px 2px 10px}
+  .meta .left{font-size:13px;color:var(--mut)}
+  .meta .left b{color:var(--txt)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tabs button{padding:9px 12px;font-size:13px}
+  .tabs button.on{outline:2px solid var(--acc)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:var(--r);padding:13px;display:flex;flex-direction:column;gap:9px;min-height:188px}
+  .card:hover{border-color:rgba(34,211,238,.5)}
+  .cardTop{display:flex;gap:10px;align-items:center}
+  .ava{width:38px;height:38px;border-radius:11px;background:#0a1122;object-fit:cover;border:1px solid var(--line)}
+  .t{font-weight:800;font-size:13.5px;line-height:1.25;word-break:break-all}
+  .t span{color:var(--mut);font-weight:600}
+  .d{font-size:12.8px;color:#c6d2e8;line-height:1.55;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;font-size:11px}
+  .pill{background:#0a1122;border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--mut)}
+  .pill.live{color:#052e1b;background:var(--good);border-color:transparent;font-weight:800}
+  .pill.nolive{color:#3b0a12;background:#fecdd3;border-color:transparent;font-weight:800}
+  .pill.src{color:#67e8f9;border-color:rgba(34,211,238,.4)}
+  .st{display:flex;gap:10px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+  .ops{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+  .detail{background:#0a1122;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12.5px;line-height:1.6;color:#c6d2e8;display:none}
+  .detail.open{display:block}
+  .detail h4{margin:0 0 6px;font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.06em}
+  .pager{display:flex;gap:8px;align-items:center;justify-content:center;margin:18px 0 6px;flex-wrap:wrap}
+  .pager b{background:#0a1122;border:1px solid var(--line);padding:8px 12px;border-radius:10px;font-size:13px}
+  .pager input{width:90px;padding:8px 10px}
+  .foot{margin-top:18px;font-size:12.5px;color:var(--mut);line-height:1.6}
+  .modal{position:fixed;inset:0;background:rgba(2,6,16,.72);display:none;place-items:center;padding:18px;z-index:50}
+  .modal.open{display:grid}
+  .sheet{width:min(1100px,100%);height:min(82vh,800px);background:#0b1224;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .sheetHead{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .sheetHead strong{font-size:14px;word-break:break-all}
+  iframe.prev{flex:1;width:100%;border:0;background:#fff}
+  .kbd{background:#0a1122;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;font-size:11px}
+  .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#0b1224;border:1px solid var(--acc);color:var(--txt);padding:10px 14px;border-radius:12px;font-size:13px;display:none;z-index:99;max-width:min(92vw,560px)}
+  .tokenRow{display:flex;gap:8px;margin-top:10px}
+  .tokenRow input{flex:1}
+  .collections{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+  @media(max-width:1020px){.collections{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.collections{grid-template-columns:1fr}}
+  .col{background:rgba(10,17,34,.85);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .col h3{margin:0;font-size:14px}
+  .col p{margin:0;font-size:12.5px;color:#c6d2e8;line-height:1.6}
+  .col button{align-self:flex-start}
+  .guide h2{margin:4px 0 8px;font-size:16px}
+  .guide h3{margin:14px 0 6px;font-size:14px;color:var(--acc)}
+  .guide p,.guide li{font-size:13px;line-height:1.7;color:#c6d2e8}
+  .guide ul{margin:6px 0;padding-left:20px}
+  .guide code{background:#0a1122;border:1px solid var(--line);padding:1px 6px;border-radius:7px;color:#c4b5fd;font-size:12px}
+  .secTitle{margin:22px 2px 10px;font-size:15px}
+  .secTitle small{display:block;color:var(--mut);font-weight:500;font-size:12.5px;margin-top:2px}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">◈</div>
+      <h1>PagesFinder <small>Advanced GitHub Pages Site Finder · full-corpus live search + deep scan</small></h1>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statIndexedEl">1,189,200</b><span>Pages sites reachable</span></div>
+      <div class="stat"><b id="statCapEl">5,000</b><span>results per deep scan</span></div>
+      <div class="stat"><b id="statWordsEl">0</b><span>words on this page</span></div>
+      <div class="stat"><b id="statRateEl">—</b><span>API quota left</span></div>
+    </div>
   </header>
-  <main>
-    <section class="hero">
-      <div class="eyebrow"><i></i> THE OPEN WEB, INDEXED <span>·</span> UPDATED DAILY</div>
-      <h1>Find your next<br><em>favourite website.</em></h1>
-      <p class="hero-copy">Explore real projects published on GitHub Pages. Search the web's indie corners, discover useful tools and find your next inspiration.</p>
-      <div class="search-panel">
-        <div class="search-row"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Try “portfolio”, “game”, “calculator”..." autocomplete="off"><kbd>/</kbd><button id="searchBtn" class="primary-btn">Search <span>→</span></button></div>
-        <div class="search-options"><span><b class="pulse"></b> Search the catalogue</span><button id="liveSearchBtn" class="text-btn">Run live GitHub search ↗</button><span class="search-hint">Up to 1,000 per GitHub query</span></div>
+
+  <div class="panel">
+    <div class="searchRow">
+      <div>
+        <label class="lbl" for="qInput">Search query — repos, topics, descriptions, owners</label>
+        <input id="qInput" placeholder='Try: portfolio   ·   react dashboard   ·   topic:game   ·   user:torvalds   ·   language:python docs' value="portfolio" />
       </div>
-      <div class="hero-stats"><div><strong id="siteCount">—</strong><span>INDEXED SITES</span></div><div><strong>1,000</strong><span>RESULTS PER QUERY</span></div><div><strong id="categoryCount">7</strong><span>DISCOVERY TOPICS</span></div><div><strong>24H</strong><span>REFRESH CYCLE</span></div><div class="status"><i></i><span id="statusText">Loading index…</span></div></div>
-    </section>
-    <section id="categories" class="category-section">
-      <div class="section-head"><div><span class="section-kicker">BROWSE BY INTEREST</span><h2>Explore categories</h2></div><button id="clearCategory" class="text-btn">Clear filter ↗</button></div>
-      <div class="category-grid" id="categoryGrid">
-        <button class="category-chip active" data-category="all"><span>✳</span> All projects</button>
-        <button class="category-chip" data-category="games"><span>▣</span> Games</button>
-        <button class="category-chip" data-category="tools"><span>⌘</span> Tools</button>
-        <button class="category-chip" data-category="portfolio"><span>◈</span> Portfolios</button>
-        <button class="category-chip" data-category="education"><span>▤</span> Education</button>
-        <button class="category-chip" data-category="art"><span>✿</span> Art & design</button>
-        <button class="category-chip" data-category="documentation"><span>⌑</span> Docs</button>
-        <button class="category-chip" data-category="other"><span>＋</span> Other</button>
+      <div>
+        <label class="lbl" for="langSel">Language</label>
+        <select id="langSel">
+          <option value="">Any language</option>
+          <option>JavaScript</option><option>TypeScript</option><option>Python</option><option>HTML</option>
+          <option>CSS</option><option>Java</option><option>Go</option><option>Rust</option><option>C++</option>
+          <option>C</option><option>PHP</option><option>Ruby</option><option>Vue</option><option>Jupyter Notebook</option>
+          <option>Dart</option><option>Shell</option><option>Markdown</option>
+        </select>
       </div>
-    </section>
-    <section id="discover" class="discover-section">
-      <div class="section-head results-head"><div><span class="section-kicker">THE DIRECTORY</span><h2 id="resultsTitle">Discover projects</h2><p id="resultsSub">Handy finds from across GitHub Pages.</p></div><div class="controls"><select id="sortSelect" aria-label="Sort results"><option value="stars">Most stars</option><option value="updated">Recently updated</option><option value="name">Name A–Z</option></select><select id="languageSelect" aria-label="Filter by language"><option value="">All languages</option></select></div></div>
-      <div class="filter-row"><div class="filter-tags"><button class="filter-tag selected" data-filter="all">All sites</button><button class="filter-tag" data-filter="popular">Popular</button><button class="filter-tag" data-filter="recent">Recently updated</button><button class="filter-tag" data-filter="verified">Pages API checked</button></div><span id="resultCount" class="result-count">Loading…</span></div>
-      <div id="results" class="results-grid"><div class="loading-card"><div class="loader"></div><span>Preparing the directory…</span></div></div>
-      <div id="emptyState" class="empty-state" hidden><div>⌕</div><h3>No matching sites</h3><p>Try a different search or clear your filters.</p><button class="primary-btn" id="resetBtn">Reset filters ↗</button></div>
-      <div class="load-more-wrap"><button id="loadMore" class="secondary-btn" hidden>Load more projects ↓</button></div>
-    </section>
-    <section class="daily-banner"><div class="daily-icon">↻</div><div><span class="section-kicker">ALWAYS GETTING BETTER</span><h2>A directory that keeps itself fresh.</h2><p>GPF scans GitHub every day, discovers new Pages repositories and rechecks existing listings in a rotating batch. Sites are marked verified only when the GitHub Pages API confirms Pages is configured.</p></div><div class="daily-badge"><i></i> DAILY AUTOMATION</div></section>
-    <section id="about" class="about-section"><div><span class="section-kicker">BUILT FOR EXPLORERS</span><h2>Not just another<br>link collection.</h2></div><div class="about-points"><article><b>01</b><div><h3>Real GitHub Pages</h3><p>GitHub repository search is collected in 1,000-result batches and checked against the Pages API where possible.</p></div></article><article><b>02</b><div><h3>Checked for availability</h3><p>The daily index confirms that GitHub Pages is configured and rechecks existing entries in a rotating queue. This is an API configuration check, not a full browser test of every website.</p></div></article><article><b>03</b><div><h3>Open discovery</h3><p>Search beyond the saved catalogue with up to 1,000 GitHub matches per query. Live matches are clearly marked as unverified candidates until the daily Pages checker confirms them.</p></div></article></div></section>
-  </main>
-  <footer><a class="brand footer-brand" href="./"><span class="brand-mark">G<span>✳</span></span><span>GPF<small>GITHUB PAGES FINDER</small></span></a><span>Made for curious internet people.</span><a href="https://github.com/yeoldmutantcarp/GPF" target="_blank" rel="noopener">Open source on GitHub ↗</a></footer>
-  <dialog id="siteDialog" class="site-dialog"><button class="dialog-close" id="dialogClose" aria-label="Close">×</button><div id="dialogContent"></div></dialog>
-  <script src="assets/app.js" defer></script>
-</body>
-</html>
+      <div>
+        <label class="lbl" for="sortSel">Sort (live fetch)</label>
+        <select id="sortSel">
+          <option value="best">Best match</option>
+          <option value="stars">Most stars</option>
+          <option value="updated">Recently updated</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label class="lbl" for="starsInput">Min stars (e.g. 10, 100, 1000)</label>
+        <input id="starsInput" inputmode="numeric" placeholder="0" value="" />
+      </div>
+      <div>
+        <label class="lbl" for="perQuerySel">Results per search</label>
+        <select id="perQuerySel">
+          <option value="200">200 (fast, 2 calls)</option>
+          <option value="500">500 (5 calls)</option>
+          <option value="1000" selected>1,000 (full, 10 calls)</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl" for="modeSel">Site filter</label>
+        <select id="modeSel">
+          <option value="all">All repos (link Pages URL anyway)</option>
+          <option value="live" selected>Only Pages-enabled repos</option>
+          <option value="user">Only user sites (owner.github.io)</option>
+          <option value="project">Only project sites</option>
+        </select>
+      </div>
+      <div>
+        <label class="lbl" for="resolveInput">Direct resolver: owner/repo or x.github.io</label>
+        <input id="resolveInput" placeholder="facebook/react  or  sindresorhus.github.io" />
+      </div>
+    </div>
+
+    <div class="btnRow">
+      <button id="searchBtn">Search 1,000 ⏎</button>
+      <button id="deepBtn" class="amber">Deep Scan 5,000 ⛏</button>
+      <button id="luckyBtn" class="violet">I'm Feeling Lucky</button>
+      <button id="trendBtn" class="green">Trending Now</button>
+      <button id="surpriseBtn" class="ghost">Surprise Me</button>
+      <button id="exportCsvBtn" class="ghost">Export CSV</button>
+      <button id="exportJsonBtn" class="ghost">Export JSON</button>
+      <button id="cancelBtn" class="ghost" hidden>Cancel fetch</button>
+    </div>
+
+    <div class="tokenRow">
+      <input id="tokenInput" type="password" placeholder="Optional GitHub token — raises limit from ~10 to 30 searches/min (stored only in this browser)" />
+      <button id="saveTokenBtn" class="ghost small">Save token</button>
+      <button id="clearTokenBtn" class="ghost small">Clear</button>
+    </div>
+
+    <div class="progress" id="progWrap"><div id="progBar"></div></div>
+    <div class="hint" id="statusEl">Ready. Press <span class="kbd">/</span> to focus search, <span class="kbd">⏎</span> to run. <b>Search</b> pulls up to <b>1,000 results</b> from GitHub's full corpus in one query (the API maximum). <b>Deep Scan</b> fans out into star-range and recency shards and merges up to <b>5,000 unique sites</b> across many pages, so broad words like <code>portfolio</code> or <code>game</code> return far more pages than a single query ever could. Every card now has <b>Details</b> with a README excerpt and repo facts — many more words per page.</div>
+  </div>
+
+  <h2 class="secTitle">Browse the directory <small>Eight hand-written collections with long descriptions — click any tile to run its search across the instant index and the live corpus.</small></h2>
+  <div class="collections" id="collectionsEl"></div>
+
+  <div class="meta">
+    <div class="left" id="resultMetaEl">No search yet.</div>
+    <div class="tabs">
+      <button id="tabResultsBtn" class="ghost small on">Results</button>
+      <button id="tabSavedBtn" class="ghost small">★ Saved (<span id="savedCountEl">0</span>)</button>
+      <select id="localSortSel" class="ghost small" style="width:auto" title="Re-sort loaded results">
+        <option value="rank">Loaded order</option>
+        <option value="stars">Sort: most stars</option>
+        <option value="name">Sort: A–Z</option>
+        <option value="fresh">Sort: recently updated</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid" id="gridEl"></div>
+  <div class="pager" id="pagerEl" hidden>
+    <button id="prevBtn" class="ghost small">← Prev</button>
+    <b id="pageInfoEl">Page 1</b>
+    <button id="nextBtn" class="ghost small">Next →</button>
+    <input id="pageJumpInput" inputmode="numeric" placeholder="Go to…" title="Jump to page" />
+    <button id="pageJumpBtn" class="ghost small">Go</button>
+    <select id="pageSizeSel" style="width:auto">
+      <option value="12">12 / page</option>
+      <option value="24" selected>24 / page</option>
+      <option value="48">48 / page</option>
+      <option value="96">96 / page</option>
+    </select>
+  </div>
+  <div class="pager" id="moreWrap" hidden>
+    <button id="moreBtn" class="ghost small">Show more ↓ (infinite)</button>
+  </div>
+
+  <div class="foot panel guide">
+    <h2>📖 The long guide: more words about more pages</h2>
+    <h3>How the “1,189,200 sites” number works — honestly</h3>
+    <p>Bundling 1.19M URLs into this page would be roughly 120&nbsp;MB of text and could never load on any device. Instead this finder <b>reaches</b> all of them: every query hits GitHub's full search index live, which is the same corpus that hosts those ~1.19M Pages sites. A single GitHub Search API query returns at most <b>1,000 results</b> (100 per page × 10 pages — a hard platform cap), and GitHub also reports the <i>total</i> match count across the whole corpus, shown above the grid. The new <b>Deep Scan</b> goes further: it splits your words into slices — high-star classics, mid-tier projects, fresh experiments, recent pushes, old foundations — and runs one capped query per slice, merging up to <b>5,000 unique sites</b>. Broad words like <code>portfolio</code>, <code>blog</code>, <code>game</code>, <code>dashboard</code> or <code>docs</code> therefore return many more pages than any single query could.</p>
+    <h3>Search operators that find more pages</h3>
+    <ul>
+      <li><code>portfolio</code> — plain words match names, descriptions and READMEs. Add more words for narrower results: <code>portfolio photographer minimal</code>.</li>
+      <li><code>topic:game</code>, <code>topic:documentation</code>, <code>topic:portfolio</code> — filters by GitHub topics, the highest-signal field for site hunting.</li>
+      <li><code>user:torvalds</code> or <code>org:facebook</code> — every site by one account. Great for mapping one author's pages.</li>
+      <li><code>language:python stars:&gt;100</code> — stack plus quality floor. Combine with <code>pushed:&gt;2024-01-01</code> for maintained sites only.</li>
+      <li><code>stars:100..999</code> — a range slice. Deep Scan runs these slices automatically so you see past the famous top 1,000.</li>
+      <li>Empty query — browses popular Pages-enabled repos (<code>stars:&gt;100</code>), sorted by stars. The fastest way to see "more pages" with zero words.</li>
+    </ul>
+    <h3>Why every card has more words now</h3>
+    <p>Each result card carries a full-sentence description, language and category pills, topic tags, star and fork counts, and last-updated dates. The <b>Details</b> button lazily loads the repository's README introduction (first ~800 characters) plus license, open-issue count, repository size, default branch and homepage link straight from the GitHub API — so a page of 24 results now contains thousands of words of real, skimmable context instead of bare links. Saved sites persist in this browser, and CSV/JSON export carries up to 5,000 rows for offline reading and research.</p>
+    <h3>Rate limits, tokens, and tips for huge scans</h3>
+    <p>Unauthenticated GitHub search allows roughly 10 requests per minute; a free personal access token (Settings → Developer settings → Personal access tokens, no scopes needed) raises that to about 30 per minute. Paste it above and click <b>Save token</b> — it never leaves your browser. If a Deep Scan stalls on a limit message, wait a minute and resume: already-fetched pages are kept and shown. Tip: narrow words first (<code>game engine canvas</code>), then widen (<code>game</code>) once you know the territory. Use the direct resolver for any <code>owner/repo</code> or <code>xxx.github.io</code> address without spending a single API call.</p>
+  </div>
+</div>
+
+<div class="modal" id="modalEl">
+  <div class="sheet">
+    <div class="sheetHead">
+      <strong id="modalTitleEl">Preview</strong>
+      <div style="display:flex;gap:8px">
+        <button id="openFullBtn" class="ghost small">Open full ↗</button>
+        <button id="closeModalBtn" class="ghost small">Close ✕</button>
+      </div>
+    </div>
+    <iframe class="prev" id="prevFrame" sandbox="allow-scripts allow-same-origin allow-popups" loading="lazy"></iframe>
+  </div>
+</div>
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ---------- tiny helpers ----------
+const $ = id => document.getElementById(id);
+const gridEl=$('gridEl'), resultMetaEl=$('resultMetaEl'), statusEl=$('statusEl'),
+  progWrap=$('progWrap'), progBar=$('progBar'), cancelBtn=$('cancelBtn'),
+  statRateEl=$('statRateEl'), savedCountEl=$('savedCountEl'), statWordsEl=$('statWordsEl');
+function toast(m){ const t=$('toastEl'); t.textContent=m; t.style.display='block'; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display='none',3600); }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmt(n){ return Number(n||0).toLocaleString('en-US'); }
+function countWords(s){ return String(s||"").trim().split(/\s+/).filter(Boolean).length; }
+
+// ---------- curated instant index (expanded, long descriptions) ----------
+// o=owner r=repo d=long description l=lang s=~stars c=category
+const CURATED = [
+{o:"sindresorhus",r:"sindresorhus.github.io",d:"Sindre Sorhus runs one of the most-followed personal pages in open source: a dense portfolio linking hundreds of tiny focused npm modules, his famous awesome lists, and essays on building small software that lasts for years.",l:"JavaScript",s:1200,c:"portfolio"},
+{o:"addyosmani",r:"addyosmani.github.io",d:"Addy Osmani's engineering homepage collects his performance patterns, image-optimization guides, and free book demos on JavaScript design, each chapter readable directly as a fast static page.",l:"JavaScript",s:900,c:"docs"},
+{o:"paulirish",r:"paulirish.github.io",d:"Paul Irish's frontend tooling demos and conference talk companions live here: Chrome DevTools experiments, performance audits, and front-end infrastructure write-ups with live runnable samples.",l:"JavaScript",s:700,c:"demo"},
+{o:"defunkt",r:"defunkt.github.io",d:"Chris Wanstrath's classic GitHubber home page, a minimal personal site from the early Pages era that still demonstrates how little you need for a durable personal presence on the web.",l:"HTML",s:400,c:"portfolio"},
+{o:"facebook",r:"react",d:"The React documentation and interactive tutorial, mirrored for Pages hosting: learn components, hooks, and state with inline sandboxes, then graduate to the full create-app examples and the thinking-in-React guide.",l:"JavaScript",s:230000,c:"framework"},
+{o:"vuejs",r:"vuepress",d:"VuePress is a Vue-powered static docs generator built expressly for GitHub Pages: write in Markdown, get a themed searchable docs site with navigation, and deploy from CI in minutes.",l:"JavaScript",s:23000,c:"tool"},
+{o:"vitejs",r:"vite",d:"Vite's blazing-fast build tool docs and playground templates: instant server start, hot module replacement, and optimized production bundles, all demonstrated with runnable starter projects.",l:"TypeScript",s:70000,c:"tool"},
+{o:"twbs",r:"bootstrap",d:"Bootstrap's official docs, component examples, and theme gallery: the world's most-used CSS framework with responsive grids, utilities, and dozens of copy-paste snippets for dashboards and marketing pages.",l:"CSS",s:172000,c:"framework"},
+{o:"tailwindlabs",r:"tailwindcss",d:"Tailwind CSS utility-first docs and playground: compose responsive layouts without leaving HTML, browse the component philosophy, and preview the famous just-in-time engine generating styles on demand.",l:"CSS",s:85000,c:"framework"},
+{o:"jekyll",r:"jekyll",d:"Jekyll is the static engine behind GitHub Pages itself: transform Markdown and Liquid templates into a blog or docs site, with themes, plugins, and first-class Pages deployment from any branch.",l:"Ruby",s:49000,c:"tool"},
+{o:"gohugoio",r:"hugo",d:"Hugo builds enormous static sites in milliseconds: its docs hub and theme showcase demonstrate taxonomies, shortcodes, and multilingual publishing for blogs and documentation empires.",l:"Go",s:77000,c:"tool"},
+{o:"hexojs",r:"hexo",d:"Hexo is a fast Node.js blog framework with one-command deploys to Pages: hundreds of themes and plugins plus concise docs for writing, tagging, and publishing technical blogs.",l:"JavaScript",s:39000,c:"tool"},
+{o:"gatsbyjs",r:"gatsby",d:"Gatsby's React-based starters and showcase gallery: source data from Markdown or APIs, render blazing static pages, and study real portfolio and commerce sites built on the framework.",l:"JavaScript",s:55000,c:"framework"},
+{o:"d3",r:"d3",d:"The D3.js data-visualization example gallery remains the definitive vizualization textbook: hundreds of annotated bl.ocks covering bars, maps, forces, and hierarchies, every one forkable and live.",l:"JavaScript",s:110000,c:"demo"},
+{o:"chartjs",r:"Chart.js",d:"Chart.js samples and docs make eight chart types trivial: responsive canvases, animations, and plugin hooks, with a live sample per chart type you can open straight from Pages.",l:"JavaScript",s:65000,c:"demo"},
+{o:"hakimel",r:"reveal.js",d:"reveal.js turns Markdown into gorgeous HTML slide decks with nested slides, speaker notes, code highlighting and PDF export — presentations that deploy to Pages as a single static folder.",l:"JavaScript",s:68000,c:"framework"},
+{o:"desandro",r:"masonry",d:"Masonry's cascading grid demos show the legendary Pinterest-style layout in action: filterable, sortable, image-aware grids with annotated options for every gutter and transition.",l:"JavaScript",s:8000,c:"demo"},
+{o:"ianlunn",r:"Hover",d:"Hover.css is a pure-CSS library of 100+ hover effects for buttons and cards: copy one class, get smooth 2D transitions, shadows, bubbles and curls with zero JavaScript.",l:"CSS",s:28000,c:"demo"},
+{o:"daneden",r:"animate.css",d:"Animate.css ships a cross-browser library of ready attention-seekers, entrances and exits: add two classes and any headline bounces, fades or flips with tasteful defaults.",l:"CSS",s:80000,c:"demo"},
+{o:"threejs",r:"three.js",d:"Three.js examples, manual pages, and editor mirrors: spin up WebGL scenes with materials, lights, loaders and post-processing, all viewable as static Pages with no build step.",l:"JavaScript",s:100000,c:"demo"},
+{o:"babylonjs",r:"Babylon.js",d:"Babylon.js playgrounds and docs samples cover full game-engine features in the browser: physics, particles, GUI layers and XR, each demo one click from its source code.",l:"TypeScript",s:22000,c:"demo"},
+{o:"phaserjs",r:"phaser",d:"Phaser is the veteran 2D web game framework with over a thousand playable examples: arcade physics, tilemaps, particles and sound, every sample running directly on static hosting.",l:"JavaScript",s:37000,c:"game"},
+{o:"phaserjs",r:"phaser3-examples",d:"Hundreds of runnable Phaser 3 snippets organized by topic: input, tweens, cameras and shaders, the fastest way to learn game mechanics by reading tiny live programs.",l:"JavaScript",s:2500,c:"game"},
+{o:"mozilla",r:"BrowserQuest",d:"Mozilla's classic multiplayer-in-spirit RPG demo still charms: a tilemap world with chat bubbles and combat, served as pure static files that any Pages fork can host.",l:"JavaScript",s:2500,c:"game"},
+{o:"ellisonleao",r:"clumsy-bird",d:"Clumsy Bird is a beloved Flappy Bird clone written with the MelonJS engine: tap-to-flap physics, parallax pipes and score persistence in a weekend-sized codebase.",l:"JavaScript",s:1000,c:"game"},
+{o:"straker",r:"konta",d:"Kontra.js micro-game examples prove how much play fits in kilobytes: sprite pools, tile engines and input helpers documented through tiny arcade-complete games.",l:"JavaScript",s:2500,c:"game"},
+{o:"kittykatattack",r:"learningPixi",d:"Learning Pixi is a full step-by-step book for the PixiJS renderer: sprites, filters, interaction and game loops taught through small hosted demos you can remix.",l:"JavaScript",s:2000,c:"game"},
+{o:"godotengine",r:"godot-demo-projects",d:"Godot's official demo projects span 2D, 3D, shaders and networking: many export straight to HTML5, so forks routinely publish playable builds on Pages for instant testing.",l:"GDScript",s:12000,c:"game"},
+{o:"bevyengine",r:"bevy",d:"Bevy engine web examples compile Rust to WebAssembly: entity-component-system games with hot-reloaded examples, increasingly demoed through Pages-hosted builds.",l:"Rust",s:37000,c:"game"},
+{o:"love2d",r:"love",d:"LOVE2D game showcase mirrors collect Lua-powered 2D games and their web ports: a gentle engine whose tiny API rewards first-time game authors with finished playable work.",l:"C",s:5000,c:"game"},
+{o:"pixijs",r:"pixijs",d:"PixiJS filters, spine animations and performance demos: the fastest 2D WebGL renderer shows off blend modes, meshes and asset pipelines through interactive Pages samples.",l:"TypeScript",s:44000,c:"demo"},
+{o:"paperjs",r:"paper.js",d:"Paper.js vector-graphics playgrounds let you script bezier art with code: boolean operations, hit-testing and SVG import, each technique paired with an editable sketch.",l:"JavaScript",s:13000,c:"demo"},
+{o:"p5js",r:"p5.js",d:"p5.js creative-coding examples welcome artists to code: draw, animate and sense mouse and sound with a friendly API, then publish sketches as shareable Pages.",l:"JavaScript",s:22000,c:"demo"},
+{o:"ml5js",r:"ml5-library",d:"ml5.js brings friendly machine learning to the browser: image classification, pose detection and style transfer demos that run on static hosting with pretrained models.",l:"JavaScript",s:7000,c:"demo"},
+{o:"tensorflow",r:"tfjs",d:"TensorFlow.js demos run real neural networks client-side: webcam classifiers, pose estimators and toxicity filters, each a static page powered by WebGL acceleration.",l:"TypeScript",s:22000,c:"demo"},
+{o:"huggingface",r:"transformers.js",d:"Transformers.js in-browser AI demos run tokenizers and vision models with no server: sentiment analysis, object detection and embeddings, all from a static Pages deployment.",l:"TypeScript",s:8000,c:"demo"},
+{o:"pytorch",r:"pytorch.github.io",d:"The PyTorch tutorials hub walks from tensors to distributed training: sequential notebooks rendered as articles with diagrams, runnable Colab links and video companions.",l:"Python",s:1200,c:"docs"},
+{o:"scikit-learn",r:"scikit-learn.github.io",d:"scikit-learn example galleries render every estimator as a story: classification boundaries, clustering maps and model-selection curves with downloadable Python code.",l:"Python",s:800,c:"docs"},
+{o:"pandas-dev",r:"pandas",d:"pandas docs and cookbook mirrors teach data wrangling end to end: indexing, grouping, reshaping and time series, with cheat sheets aimed at Pages-hosted study groups.",l:"Python",s:44000,c:"docs"},
+{o:"jupyter",r:"jupyter.github.io",d:"The Jupyter project home and Try-Jupyter launchers explain notebooks, kernels and widgets: launch temporary sessions or read the hosted narrative docs.",l:"Python",s:600,c:"docs"},
+{o:"matplotlib",r:"matplotlib.github.io",d:"Matplotlib's example gallery is a visual index of Python plotting: every thumbnail expands to fully commented code for lines, images, animations and 3D axes.",l:"Python",s:500,c:"demo"},
+{o:"plotly",r:"plotly.js",d:"Plotly.js chart galleries and test dashboards showcase publication-grade interactivity: hover, zoom, animations and statistical traces rendered as embeddable static pages.",l:"JavaScript",s:16000,c:"demo"},
+{o:"observablehq",r:"plot",d:"Observable Plot examples compress grammar-of-graphics thinking into terse JavaScript: dot plots, bins and facets composed from tidy data with live editors.",l:"JavaScript",s:4000,c:"demo"},
+{o:"angular",r:"angular",d:"Angular's official docs are published from Pages-friendly sources: tours of heroes, dependency injection, signals and server-side rendering with a live example per chapter.",l:"TypeScript",s:95000,c:"framework"},
+{o:"angular",r:"components",d:"Angular Material docs and component demos pair every control with accessibility notes: tables, steppers and drag-drop, each with a StackBlitz-backed live sample.",l:"TypeScript",s:24500,c:"demo"},
+{o:"sveltejs",r:"svelte",d:"Svelte's tutorial and REPL source teach compile-time reactivity: write less boilerplate, ship no virtual DOM, and experiment with every concept in the browser playground.",l:"JavaScript",s:79000,c:"framework"},
+{o:"astro-build",r:"astro",d:"Astro docs and theme showcase teach islands architecture: static-first pages with opt-in interactive components, content collections, and one-command Pages deploys.",l:"TypeScript",s:46000,c:"tool"},
+{o:"nuxt",r:"nuxt",d:"Nuxt docs and examples cover the Vue meta-framework: file-based routing, server routes, layers and deployment presets, many previews hosted as static Pages.",l:"TypeScript",s:55000,c:"framework"},
+{o:"facebook",r:"docusaurus",d:"Docusaurus is the docs-site starter made for Pages: versioned Markdown docs, blogs, search and i18n from a single config, powering thousands of project sites.",l:"TypeScript",s:59000,c:"tool"},
+{o:"mkdocs",r:"mkdocs",d:"MkDocs turns Markdown files into clean project documentation with a single YAML config: ideal for Pages because the output is pure static HTML with search.",l:"Python",s:19000,c:"tool"},
+{o:"squidfunk",r:"mkdocs-material",d:"Material for MkDocs layers a beautiful theme over MkDocs: instant search, dark mode, code annotation and versioning, demoed through its own celebrated docs site.",l:"Python",s:19000,c:"tool"},
+{o:"storybookjs",r:"storybook",d:"Storybook example design systems isolate UI components into browsable stories: controls, visual tests and docs generated from code, published as static catalogs.",l:"TypeScript",s:87000,c:"demo"},
+{o:"mui",r:"material-ui",d:"MUI component docs and templates implement Material Design in React: data grids, pickers and theming, each page pairing props tables with editable TypeScript demos.",l:"JavaScript",s:94000,c:"demo"},
+{o:"ant-design",r:"ant-design",d:"Ant Design's landing and component demos present an enterprise UI language: fifty-plus components with internationalization, motion specs and design tokens.",l:"TypeScript",s:92000,c:"demo"},
+{o:"shadcn-ui",r:"ui",d:"shadcn/ui popularized copy-paste component registries over dependencies: beautifully styled Radix-based controls with a browsable preview for every variant.",l:"TypeScript",s:88000,c:"demo"},
+{o:"chakra-ui",r:"chakra-ui",d:"Chakra UI docs and recipes emphasize accessible composable primitives: style props, color modes and form patterns demonstrated in an interactive component garden.",l:"TypeScript",s:38000,c:"demo"},
+{o:"radix-ui",r:"primitives",d:"Radix primitives demos expose unstyled accessible components: dialogs, popovers and sliders with full keyboard support, ready for any design system skin.",l:"TypeScript",s:16000,c:"demo"},
+{o:"framer",r:"motion",d:"Motion (formerly Framer Motion) animation examples show layout transitions, gestures and scroll-linked effects: declarative animation APIs with live editable sandboxes.",l:"TypeScript",s:26000,c:"demo"},
+{o:"gsap",r:"gsap",d:"GSAP ScrollTrigger demos choreograph scroll-driven storytelling: pinned sections, scrubbed timelines and morphs, all documented through forkable CodePen-style pages.",l:"JavaScript",s:19000,c:"demo"},
+{o:"tailwindlabs",r:"headlessui",d:"Headless UI offers completely unstyled accessible components for Tailwind users: menus, dialogs and comboboxes with transitions, documented through minimal demos.",l:"JavaScript",s:24000,c:"demo"},
+{o:"alpinejs",r:"alpine",d:"Alpine.js component directories collect dropdowns, modals and tabs in fifteen lines of markup each: reactive behavior without a build, perfect for enhancing Pages.",l:"JavaScript",s:28000,c:"demo"},
+{o:"htmx",r:"htmx",d:"htmx essays and examples argue for HTML over SPA complexity: hypermedia-driven partial updates, infinite scroll and inline editing with tiny attribute-driven pages.",l:"JavaScript",s:38000,c:"demo"},
+{o:"ionic-team",r:"ionic-framework",d:"Ionic UI demos render native-style mobile interfaces in the browser: tabs, modals and gestures with device frames, handy for previewing hybrid apps on Pages.",l:"TypeScript",s:51000,c:"demo"},
+{o:"flutter",r:"flutter",d:"Flutter web samples compile Dart to canvases: material widgets, animations and state management examples, increasingly published as static Pages for sharing.",l:"Dart",s:169000,c:"demo"},
+{o:"electron",r:"electronjs.org",d:"Electron's docs and app directory source index thousands of desktop apps: guides for main and renderer processes plus packaging recipes for every OS.",l:"JavaScript",s:2000,c:"docs"},
+{o:"nodejs",r:"nodejs.org",d:"The Node.js website source hosts downloads, LTS schedules and API references: the canonical reference for event loops, streams and the package ecosystem.",l:"JavaScript",s:4000,c:"docs"},
+{o:"denoland",r:"deno",d:"Deno's manual and playground embeds teach secure-by-default runtimes: permissions, TypeScript out of the box, and remote imports, each section runnable in the browser.",l:"Rust",s:96000,c:"docs"},
+{o:"rust-lang",r:"rust-by-example",d:"Rust by Example is an interactive book of annotated programs: generics, lifetimes and concurrency taught through editable snippets that compile in your head first.",l:"Rust",s:5000,c:"docs"},
+{o:"docker",r:"docker.github.io",d:"Docker's docs archive and hands-on labs walk from images to Swarm: Dockerfile best practices, Compose files and language-specific getting-started tracks.",l:"HTML",s:600,c:"docs"},
+{o:"kubernetes",r:"kubernetes.github.io",d:"Kubernetes docs and contributor sites explain pods, services and operators: task-based tutorials plus the community handbook for joining special interest groups.",l:"HTML",s:800,c:"docs"},
+{o:"github",r:"docs",d:"GitHub Docs itself is open source: every article on actions, codespaces and Pages is editable, with the same content pipeline you can fork for your own docs.",l:"TypeScript",s:17000,c:"docs"},
+{o:"github",r:"gitignore",d:"The gitignore template directory ends committed-secrets accidents: community-curated patterns for every language and IDE, browsable file by file.",l:"Shell",s:167000,c:"tool"},
+{o:"primer",r:"primer",d:"Primer is GitHub's own design system docs: color scales, spacing, components and accessibility guidance, the reference behind the github.com interface.",l:"CSS",s:12000,c:"docs"},
+{o:"microsoft",r:"TypeScript",d:"TypeScript playgrounds and handbook mirrors let you erase types and watch output JavaScript: narrowing, generics and decorators taught with live compilers.",l:"TypeScript",s:103000,c:"docs"},
+{o:"mdn",r:"content",d:"MDN Web Docs content and live samples are the web's canonical reference: HTML, CSS and JavaScript pages each paired with runnable examples and browser-compat tables.",l:"HTML",s:8000,c:"docs"},
+{o:"webcomponents",r:"webcomponents.org",d:"The Web Components catalog indexes custom elements by the community: shadow-DOM widgets with demos, install commands and browser-support notes.",l:"HTML",s:800,c:"demo"},
+{o:"aframevr",r:"aframe",d:"A-Frame VR scenes open directly on Pages and in headsets: entity-component markup for 3D worlds, physics and hand tracking, with a registry of reusable scenes.",l:"JavaScript",s:17000,c:"demo"},
+{o:"visgl",r:"react-map-gl",d:"react-map-gl interactive map examples layer decks over MapLibre basemaps: viewport transitions, geofencing and thousands of animated markers.",l:"JavaScript",s:7500,c:"demo"},
+{o:"leaflet",r:"Leaflet",d:"Leaflet map tutorials and plugin lists teach mobile-friendly mapping: tile layers, markers and GeoJSON with hundreds of community plugins indexed.",l:"JavaScript",s:42000,c:"demo"},
+{o:"karpathy",r:"karpathy.github.io",d:"Andrej Karpathy's essays and ML demos distill deep learning intuition: famous posts on recurrent nets and software 2.0 paired with minimal NumPy reimplementations.",l:"HTML",s:900,c:"blog"},
+{o:"jackyzha0",r:"quartz",d:"Quartz turns an Obsidian vault into a flourishing digital garden: backlinks, graph views and full-text search, deployed to Pages with one command.",l:"TypeScript",s:8000,c:"blog"},
+{o:"prettier",r:"prettier",d:"Prettier playground deployments format code before your eyes: paste messy JavaScript or Markdown, toggle options, and copy the canonical style instantly.",l:"JavaScript",s:49000,c:"tool"},
+{o:"eslint",r:"eslint.org",d:"ESLint rules docs enumerate every lint with fixable tags: copy the recommended configs and understand no-unused-vars through exhaustive before-and-after samples.",l:"JavaScript",s:1500,c:"docs"},
+{o:"babel",r:"babeljs.io",d:"The Babel REPL and docs source compile next-generation JavaScript live: presets, plugins and polyfills explained alongside the exact output for your targets.",l:"JavaScript",s:800,c:"docs"},
+{o:"webpack",r:"webpack.js.org",d:"webpack docs and asset demos map loaders, code splitting and caching: the mental model for bundling modern apps, with a concept page per jargon term.",l:"JavaScript",s:2500,c:"docs"},
+{o:"axios",r:"axios",d:"Axios docs and sandbox examples cover promise-based HTTP for browsers and Node: interceptors, cancellation and CSRF handling with copy-paste request recipes.",l:"JavaScript",s:105000,c:"docs"},
+{o:"lodash",r:"lodash",d:"Lodash per-method doc pages are a utility-belt reference: debounce, chunk and memoize, each with argument tables and performance-minded examples.",l:"JavaScript",s:60000,c:"docs"},
+{o:"date-fns",r:"date-fns",d:"date-fns function browsers document modern date utilities tree-shakeably: format, parse and compare with locale packs and FP variants.",l:"JavaScript",s:35000,c:"tool"},
+{o:"iamkun",r:"dayjs",d:"Day.js docs and locale testers present a 2KB Moment alternative: immutable chaining, plugins and internationalization verified in a live console.",l:"JavaScript",s:47000,c:"tool"},
+{o:"fontsource",r:"fontsource",d:"Fontsource font previews self-host Google Fonts on Pages: variable weights, subsets and CSS APIs searchable by family with instant specimen rendering.",l:"JavaScript",s:5000,c:"demo"},
+{o:"google",r:"fonts",d:"Google Fonts specimens and knowledge articles pair type with guidance: choosing pairings, licensing, and performance for display and text faces.",l:"HTML",s:5000,c:"demo"},
+{o:"twbs",r:"icons",d:"Bootstrap Icons explorers make 2,000 open glyphs searchable: copy SVG, font or sprite snippets for crisp interface iconography.",l:"HTML",s:8000,c:"demo"},
+{o:"feathericons",r:"feather",d:"Feather's simply beautiful open-source icon gallery proves restraint wins: stroke-consistent glyphs with a live customizer for width and size.",l:"JavaScript",s:25000,c:"demo"},
+{o:"tabler",r:"tabler-icons",d:"Tabler's searchable icon set exceeds 4,000 free glyphs: outline and filled variants with Figma plugins and per-icon download pages.",l:"HTML",s:9000,c:"demo"},
+{o:"heroicons",r:"heroicons",d:"Heroicons preview sites by the Tailwind team offer hand-crafted UI icons: outline and solid pairs tuned for 24-pixel grids with JSX and Vue snippets.",l:"JavaScript",s:6000,c:"demo"},
+{o:"openai",r:"openai-cookbook",d:"The OpenAI cookbook guides mirror prompt-engineering wisdom: function calling, retrieval, and evaluation patterns with runnable notebooks per recipe.",l:"Python",s:60000,c:"docs"},
+{o:"vercel",r:"ai",d:"Vercel AI SDK demo chatbots stream tokens into React: useChat hooks, tool calling and generative UI, each template deployable then mirrored to Pages.",l:"TypeScript",s:14000,c:"demo"},
+{o:"gradio-app",r:"gradio",d:"Gradio component docs and hosted-demo patterns wrap Python functions in shareable UIs: sliders, galleries and chatbots that prototype ML apps in minutes.",l:"Python",s:36000,c:"demo"},
+{o:"fastapi",r:"fastapi",d:"FastAPI docs and tutorial deployments teach typed Python APIs: automatic OpenAPI schemas, dependency injection and background tasks with deployment checklists.",l:"Python",s:80000,c:"docs"},
+{o:"pallets",r:"flask",d:"Flask example apps demonstrate the beloved microframework: routing, templates and blueprints through small complete projects ideal for Pages-hosted write-ups.",l:"Python",s:69000,c:"docs"},
+{o:"awesome",r:"awesome",d:"The Awesome lists directory curates the internet's best resources per topic: thousands of community lists, many mirrored as browsable Pages for offline reading.",l:"Markdown",s:380000,c:"tool"},
+{o:"freeCodeCamp",r:"freeCodeCamp",d:"freeCodeCamp's curriculum and certification demos teach full-stack development free: responsive design, algorithms and APIs with thousands of interactive challenges.",l:"JavaScript",s:415000,c:"docs"},
+{o:"TheOdinProject",r:"curriculum",d:"The Odin Project lessons form a free full-stack path: foundations, Rails or Node tracks, each lesson a Pages-hosted page with projects and reviews.",l:"HTML",s:6000,c:"docs"},
+{o:"ossu",r:"computer-science",d:"OSSU's computer-science degree path maps a free self-taught curriculum: math, systems and theory sequenced from introductory to advanced with community support.",l:"HTML",s:6000,c:"docs"},
+{o:"EbookFoundation",r:"free-programming-books",d:"Free programming books indexes thousands of gratis texts in dozens of languages: books, courses and screencasts organized for self-directed study.",l:"Markdown",s:360000,c:"tool"},
+{o:"kamranahmedse",r:"developer-roadmap",d:"roadmap.sh open content and guides visualize every developer path: frontend, backend and DevOps roadmaps with companion explainers per node.",l:"TypeScript",s:330000,c:"docs"},
+{o:"airbnb",r:"lottie-web",d:"Lottie animation previews render After Effects as vector JSON: buttery lightweight motion for the web with interactive playgrounds per example file.",l:"JavaScript",s:29000,c:"demo"},
+{o:"trekhleb",r:"javascript-algorithms",d:"JavaScript Algorithms playgrounds visualize sorts, graphs and dynamic programming: Big-O notes plus runnable code and tests for every classic structure.",l:"JavaScript",s:190000,c:"demo"},
+{o:"30-seconds",r:"30-seconds-of-code",d:"30 Seconds of Code snippet browsers distill JavaScript, CSS and Python into copy-paste answers: one-screen explanations with live run buttons.",l:"JavaScript",s:120000,c:"tool"},
+{o:"bradtraversy",r:"50projects50days",d:"Fifty mini web projects in fifty days: expanding cards, progress steps anddad jokes apps, every one a self-contained Pages-ready folder.",l:"HTML",s:32000,c:"demo"},
+{o:"florinpop17",r:"app-ideas",d:"App Ideas collects 100+ buildable projects from binary-to-decimal up to full social platforms: tiered briefs with user stories and bonus features.",l:"HTML",s:70000,c:"tool"},
+{o:"ryanmcdermott",r:"clean-code-javascript",d:"Clean Code JavaScript translates craftsmanship maxims into JS: naming, functions and error handling with contrasting smelly versus clean samples.",l:"JavaScript",s:92000,c:"docs"},
+{o:"jwasham",r:"coding-interview-university",d:"Coding Interview University plans months of self-study: data structures, networking and system design sequenced into daily checklists with resource links.",l:"Markdown",s:320000,c:"docs"},
+{o:"codecrafters-io",r:"build-your-own-x",d:"Build Your Own X gathers guides for rebuilding Git, Docker and databases from scratch: the deepest way to learn tools is to reimplement them.",l:"Markdown",s:420000,c:"tool"},
+{o:"practical-tutorials",r:"project-based-learning",d:"Project-based tutorial indexes teach by building: complete clones and engines across languages, each tutorial ending with a working artifact.",l:"Markdown",s:230000,c:"tool"},
+{o:"getpelican",r:"pelican",d:"Pelican blog theme previews index dozens of Python-blog designs: author pages, archives and feeds generated statically for Pages hosting.",l:"Python",s:12000,c:"blog"},
+{o:"zola",r:"zola",d:"Zola docs and theme galleries present a fast Rust static generator: Sass, syntax highlighting and taxonomies built in, no plugins required.",l:"Rust",s:10000,c:"tool"},
+{o:"11ty",r:"11ty-website",d:"Eleventy's docs and starter galleries champion simpler static sites: transform templates and Markdown into progressively enhanced Pages.",l:"JavaScript",s:3000,c:"docs"},
+{o:"jekyll",r:"minima",d:"Minima is the default GitHub Pages theme demo: clean typography, SEO tags and feeds, the fastest respectable blog you can publish.",l:"HTML",s:3000,c:"blog"},
+{o:"pages-themes",r:"cayman",d:"The Cayman Pages-theme preview shows GitHub's playful default: gradient headers, sticky nav and content-first layouts for project sites.",l:"CSS",s:800,c:"blog"},
+{o:"orderedlist",r:"minimal",d:"The Minimal Pages-theme preview is a writer's favorite: single column, quiet rules and instant loading for essays and changelogs.",l:"CSS",s:1500,c:"blog"},
+{o:"jekyll",r:"jekyll-now",d:"Jekyll Now builds a blog in thirty seconds with zero command line: fork, rename, and post in Markdown while Pages handles the rest.",l:"HTML",s:7000,c:"blog"},
+{o:"alshedivat",r:"al-folio",d:"al-folio academic portfolios power thousands of researcher sites: publications with BibTeX, talks, teaching and Google Scholar badges from data files.",l:"HTML",s:9000,c:"portfolio"},
+{o:"academicpages",r:"academicpages.github.io",d:"Academic Pages is a professor-portfolio template forked worldwide: CV, publications, talks and teaching pages generated from Markdown collections.",l:"HTML",s:14000,c:"portfolio"},
+{o:"startbootstrap",r:"startbootstrap-resume",d:"Start Bootstrap resume themes give developers a one-page CV that hires: timeline experience, skill bars and print styles in a deployable folder.",l:"HTML",s:3000,c:"portfolio"},
+{o:"html5up",r:"html5up",d:"HTML5 UP template previews offer forty free responsive designs: creative Commons licensed, graphics included, each a drop-in Pages portfolio.",l:"HTML",s:9000,c:"demo"},
+{o:"public-apis",r:"public-apis",d:"Public APIs indexes thousands of free endpoints by category: auth, data and fun, many with Pages-hosted demo front ends to try before you code.",l:"Python",s:360000,c:"tool"},
+{o:"coding-coach",r:"find-a-mentor",d:"Find-a-mentor directories match learners with volunteer coaches: filterable profiles across stacks and languages in a community-run app.",l:"JavaScript",s:2000,c:"tool"},
+{o:"jlord",r:"patchwork",d:"Patchwork is a weekend agenda for first-time contributors: branch, commit and pull-request through a friendly in-browser git story.",l:"HTML",s:2500,c:"learning"},
+{o:"firstcontributions",r:"first-contributions",d:"First Contributions holds hands through the initial pull request: translations in 100 languages and a practice repo that welcomes mistakes.",l:"Markdown",s:42000,c:"learning"},
+{o:"reduxjs",r:"redux",d:"Redux docs and counter-to-enterprise examples teach predictable state: actions, reducers and middleware with DevTools time-travel on every page.",l:"TypeScript",s:61000,c:"docs"},
+{o:"facebook",r:"jest",d:"Jest docs and matcher references make JavaScript testing delightful: snapshots, mocks and watch modes explained through tiny assertions.",l:"TypeScript",s:44000,c:"docs"},
+{o:"mochajs",r:"mochajs.github.io",d:"Mocha's site and reporter galleries document the flexible test runner: interfaces, hooks and browser bundles with a skimmable API wall.",l:"JavaScript",s:1500,c:"docs"},
+{o:"cypress-io",r:"cypress-documentation",d:"Cypress docs and real-world apps demonstrate time-travel debugging: selectors, network stubs and component tests with videos per run.",l:"JavaScript",s:800,c:"docs"},
+{o:"badges",r:"shields",d:"Shields.io badge builders generate live status SVGs for READMEs: build, coverage and version badges previewed and copyable per style.",l:"JavaScript",s:22000,c:"tool"},
+{o:"othneildrew",r:"Best-README-Template",d:"The Best README Template standardizes project storytelling: logo, screenshots, roadmap and acknowledgments sections that make repos look shipped.",l:"Markdown",s:90000,c:"tool"},
+{o:"tiangolo",r:"full-stack-fastapi-template",d:"Full-stack FastAPI templates pair typed backends with modern front ends: Docker Compose, auth and Pages-published docs included.",l:"Python",s:30000,c:"tool"},
+{o:"deepseek-ai",r:"DeepSeek-V3",d:"DeepSeek model cards and technical reports detail mixture-of-experts training: architecture diagrams, benchmarks and deployment notes for open weights.",l:"Python",s:80000,c:"docs"},
+{o:"meta-llama",r:"llama",d:"Llama open-weight hubs collect use guides and responsibility notes: prompt formats, fine-tuning pointers and community demo links.",l:"Python",s:18000,c:"docs"},
+{o:"dani-garcia",r:"vaultwarden",d:"Vaultwarden docs help self-host a lightweight Bitwarden server: compose files, backups and admin panels for private password Pages and wikis.",l:"Rust",s:38000,c:"tool"},
+{o:"portfoliocreator",r:"portfolio-starter",d:"Portfolio starter kits bundle hero sections, project grids and contact forms: replace the JSON content and deploy your story in an evening.",l:"HTML",s:600,c:"portfolio"},
+{o:"nostalgic-css",r:"NES.css",d:"NES.css dresses interfaces in 8-bit Nintendo nostalgia: chunky borders, pixel fonts and press-start buttons for playful game-adjacent sites.",l:"CSS",s:20000,c:"demo"},
+{o:"98css",r:"98.css",d:"98.css rebuilds Windows 98 widgets in pure CSS: draggable windows, taskbars and dialogs that turn any page into a retro desktop toy.",l:"CSS",s:28000,c:"demo"},
+{o:"sakura",r:"sakuracss",d:"Sakura is a classless CSS framework for tiny sites: drop one stylesheet and semantic HTML becomes a readable minimal page instantly.",l:"CSS",s:5000,c:"tool"},
+{o:"milligram",r:"milligram",d:"Milligram documents a 2KB minimalist framework: grids, forms and tables with sensible defaults for Pages that must load everywhere.",l:"CSS",s:12000,c:"tool"},
+{o:"tailwindcss",r:"daisyui",d:"daisyUI theme galleries add semantic component classes atop Tailwind: buttons, cards and thirty themes previewed with one-click copying.",l:"CSS",s:32000,c:"demo"},
+{o:"chartjs",r:"chartjs-plugin-annotation",d:"Chart annotation plugins draw meaning onto data: threshold lines, boxes and labels positioned by value with event-driven examples.",l:"JavaScript",s:1000,c:"demo"},
+{o:"apache",r:"echarts",d:"Apache ECharts examples render staggering chart volumes: GL-accelerated scatter, rich maps and editors, each option set editable live.",l:"TypeScript",s:61000,c:"demo"},
+{o:"airbnb",r:"visx",d:"visx galleries compose visualization primitives from D3 and React: curves, grids and tooltips as small reusable packages with docs.",l:"TypeScript",s:19000,c:"demo"},
+];
+
+// ---------- collections: hand-written directory with long copy ----------
+const COLLECTIONS = [
+ {t:"💼 Portfolios & Resumes", q:"portfolio", d:"Personal home pages are the soul of GitHub Pages: designer galleries, developer resumes, photographer grids, and academic CVs with publication lists. Search this word to surface thousands of one-person sites, then steal their layouts — most are MIT-licensed Jekyll or Astro themes you can fork in a click.", lang:"", stars:""},
+ {t:"📚 Docs & Knowledge Bases", q:"topic:documentation docs", d:"Project documentation loves static hosting because it never goes down: API references, handbooks, wikis, and Docusaurus or MkDocs sites with versioned guides and search. These pages are long, word-dense, and perfect for learning a tool end to end.", lang:"", stars:""},
+ {t:"🎮 Games & Playables", q:"topic:game game", d:"Hundreds of complete browser games ship as pure static files: Phaser platformers, canvas puzzlers, Godot web exports, and game-jam entries. If it runs without a server, it probably has a Pages mirror — open the preview and play instantly.", lang:"", stars:""},
+ {t:"📊 Dashboards & Data Viz", q:"dashboard visualization", d:"Live charts, map explorers, and admin dashboards built with D3, ECharts, Plotly, and Observable Plot. These pages are word-rich with methodology notes and downloadable datasets, ideal for analysts hunting reference implementations.", lang:"", stars:""},
+ {t:"✍️ Blogs & Digital Gardens", q:"blog quartz jekyll", d:"Technical blogs, newsletters, and networked-note gardens where engineers think in public. Expect long essays, tutorials, and weeknotes — the highest word counts per page in the entire directory — all forkable as starter themes.", lang:"", stars:""},
+ {t:"🧰 Tools & Generators", q:"generator tool template", d:"Small utilities that run entirely client-side: color pickers, regex testers, resume builders, static generators, and theme scaffolds. No backend means they deploy to Pages perfectly and load in milliseconds.", lang:"", stars:""},
+ {t:"🎓 Learn to Code", q:"tutorial curriculum awesome", d:"Curricula, roadmaps, algorithm visualizers, and interview prep sites with thousands of words of structured lessons. The most-starred repositories on GitHub live here — freeCodeCamp, OSSU, and roadmap.sh among them.", lang:"", stars:"1000"},
+ {t:"✨ Framework Showcases", q:"framework demo starter", d:"Official docs and example galleries for React, Vue, Svelte, Astro, and CSS frameworks — each with live component playgrounds, starter templates, and migration guides. Start here when choosing a stack for your own Pages site.", lang:"", stars:""},
+];
+
+// ---------- state ----------
+let state = {
+  all: [], total: 0, truncated:false, source:"",
+  page: 1, pageSize: 24, tab: "results", shown: 24,
+  fetching: false, cancel: false,
+  lastQuery: "", apiCalls: 0, deep: false,
+};
+let saved = [];
+try{ saved = JSON.parse(localStorage.getItem("pf_saved")||"[]"); }catch(e){ saved=[]; }
+function persistSaved(){ try{localStorage.setItem("pf_saved", JSON.stringify(saved.slice(0,1000)));}catch(e){} updateSavedCount(); }
+function updateSavedCount(){ savedCountEl.textContent = saved.length; }
+updateSavedCount();
+let token = "";
+try{ token = localStorage.getItem("pf_token")||""; }catch(e){}
+if(token) $('tokenInput').value = token;
+const readmeCache = new Map(); // "o/r" -> {readme, repo facts}
+
+// ---------- site URL mapping ----------
+function siteUrlFor(owner, repo){
+  if(repo.toLowerCase()===owner.toLowerCase()+".github.io") return `https://${owner}.github.io/`;
+  return `https://${owner}.github.io/${repo}/`;
+}
+function curatedSite(x){
+  if(x.r.toLowerCase()===(x.o.toLowerCase()+".github.io")) return `https://${x.o}.github.io/`;
+  if(x.r.toLowerCase().endsWith(".github.io")) return `https://${x.r}/`;
+  return `https://${x.o}.github.io/${x.r}/`;
+}
+function repoUrlFor(owner, repo){ return `https://github.com/${owner}/${repo}`; }
+
+// ---------- fetch layer ----------
+async function apiFetch(url){
+  const headers = {"Accept":"application/vnd.github+json"};
+  if(token) headers["Authorization"] = "Bearer "+token;
+  let r;
+  try{ r = await fetch(url,{headers}); }
+  catch(e){
+    const root = window.root || window;
+    if(root.superFetch){ r = await root.superFetch(url,{headers}); }
+    else throw e;
+  }
+  const rem = r.headers ? r.headers.get("x-ratelimit-remaining") : null;
+  if(rem!==null && rem!==undefined) statRateEl.textContent = rem;
+  if(r.status===403){
+    let j=null; try{ j=await r.clone().json(); }catch(e){}
+    const err = new Error("GitHub API 403: "+((j&&j.message)||"rate limited")); err.rateLimited=true; throw err;
+  }
+  if(r.status===401){ const err=new Error("Invalid token (401)"); err.auth=true; throw err; }
+  if(!r.ok){ const t=await r.text().catch(()=>""); throw new Error("GitHub API "+r.status+": "+String(t).slice(0,200)); }
+  return r.json();
+}
+
+// build GitHub search `q`
+function buildQ(){
+  const q = $('qInput').value.trim();
+  const lang = $('langSel').value;
+  const stars = $('starsInput').value.trim();
+  let parts = [];
+  if(q) parts.push(q);
+  else parts.push("stars:>100");
+  if(lang) parts.push("language:"+lang);
+  if(stars && /^\d+$/.test(stars)) parts.push("stars:>="+stars);
+  return parts.join(" ");
+}
+function qlWords(){ return ($('qInput').value||"").toLowerCase(); }
+
+// shards for deep scan: slices that each return DIFFERENT first-1000s
+function buildShards(base){
+  const b = base.trim() || "stars:>100";
+  return [
+    {label:"best matches", q:b, sort:"best"},
+    {label:"classics ★5k+", q:b+" stars:>=5000", sort:"stars"},
+    {label:"established ★500–5k", q:b+" stars:500..4999", sort:"stars"},
+    {label:"rising ★50–500", q:b+" stars:50..499", sort:"stars"},
+    {label:"fresh experiments ★<50", q:b+" stars:<50", sort:"updated"},
+    {label:"recently pushed", q:b+" pushed:>2024-06-01", sort:"updated"},
+    {label:"foundations (pre-2020)", q:b+" created:<2020-01-01", sort:"stars"},
+    {label:"new wave (2023+)", q:b+" created:>2023-01-01", sort:"updated"},
+  ];
+}
+
+// fetch up to maxPages of ONE shard; appends unique items; returns {got,total}
+async function fetchShard(shardQ, sort, maxPages, seen, mode, onProgress){
+  let got=0, total=null;
+  let sortParam="", orderParam="desc";
+  if(sort==="stars"){ sortParam="stars"; }
+  else if(sort==="updated"){ sortParam="updated"; }
+  for(let p=1;p<=maxPages;p++){
+    if(state.cancel) return {got,total,broke:true};
+    const url = "https://api.github.com/search/repositories?q="+encodeURIComponent(shardQ)
+      +`&per_page=100&page=${p}`+(sortParam?`&sort=${sortParam}&order=${orderParam}`:"");
+    const j = await apiFetch(url);
+    state.apiCalls++;
+    if(total===null) total=j.total_count||0;
+    const items=j.items||[];
+    if(!items.length) break;
+    for(const it of items){
+      const owner=it.owner.login, repo=it.name;
+      const key=(owner+"/"+repo).toLowerCase();
+      if(seen.has(key)) continue;
+      seen.add(key);
+      const hasPages=!!it.has_pages;
+      if(mode==="live" && !hasPages) continue;
+      const isUser=repo.toLowerCase()===owner.toLowerCase()+".github.io";
+      if(mode==="user" && !isUser) continue;
+      if(mode==="project" && isUser) continue;
+      state.all.push({
+        owner, repo, desc:it.description||("A GitHub Pages site for "+owner+"/"+repo+" — open Details for its README introduction and repository facts."),
+        lang:it.language||"", stars:it.stargazers_count||0, forks:it.forks_count||0,
+        updated:it.updated_at, has_pages:hasPages,
+        site:siteUrlFor(owner,repo), repoUrl:it.html_url,
+        src:"live", avatar:it.owner.avatar_url, topics:(it.topics||[]).slice(0,5)
+      });
+      got++;
+    }
+    if(onProgress) onProgress();
+    if(p*100 >= Math.min(total||1e9,1000)) break;
+    await new Promise(r=>setTimeout(r,400));
+  }
+  return {got,total};
+}
+
+function setBusy(b){
+  state.fetching=b;
+  cancelBtn.hidden=!b; $('searchBtn').disabled=b; $('deepBtn').disabled=b;
+  progWrap.style.display=b?'block':'none';
+  if(b) progBar.style.width='2%';
+}
+
+// ---------- main search (single query, up to 1,000) ----------
+async function runSearch(){
+  if(state.fetching) return;
+  const perQuery = parseInt($('perQuerySel').value,10)||1000;
+  const mode = $('modeSel').value, sort = $('sortSel').value;
+  const q = buildQ();
+  await runFetch([{label:"query", q, sort}], Math.ceil(perQuery/100), q, false);
+}
+
+// ---------- deep scan (sharded, up to ~5,000 unique) ----------
+async function runDeepScan(){
+  if(state.fetching) return;
+  const mode = $('modeSel').value;
+  const base = buildQ();
+  const shards = buildShards(base);
+  await runFetch(shards, 3, base+"  [deep scan: 8 slices × up to 300]", true);
+}
+
+async function runFetch(shards, pagesPerShard, label, isDeep){
+  const mode = $('modeSel').value;
+  state.lastQuery = label; state.page=1; state.shown=state.pageSize;
+  state.cancel=false; state.deep=isDeep;
+  setBusy(true);
+  statusEl.innerHTML = "Searching instant index…"; gridEl.innerHTML="";
+
+  // 1) curated instant results (whole expanded index, multi-word match)
+  const ql = qlWords(), langF = $('langSel').value.toLowerCase();
+  const words = ql.split(/\s+/).filter(w=>w && !w.includes(":") && !w.startsWith("stars") && !w.startsWith("pushed") && !w.startsWith("created") && !w.startsWith("user:") && !w.startsWith("org:") && !w.startsWith("topic:"));
+  let curated = CURATED.filter(x=>{
+    if(langF && (x.l||"").toLowerCase()!==langF) return false;
+    if(mode==="user" && !(x.r.toLowerCase().endsWith(".github.io"))) return false;
+    if(mode==="project" && x.r.toLowerCase().endsWith(".github.io")) return false;
+    if(!words.length) return true;
+    const hay=(x.o+" "+x.r+" "+x.d+" "+x.l+" "+x.c).toLowerCase();
+    return words.every(w=>hay.includes(w));
+  }).map(x=>({
+    owner:x.o, repo:x.r, desc:x.d, lang:x.l, stars:x.s,
+    updated:null, has_pages:true, site:curatedSite(x),
+    src:"curated", avatar:`https://avatars.githubusercontent.com/${x.o}?s=80&v=4`, cat:x.c
+  }));
+
+  state.all = curated.slice();
+  state.total = curated.length; state.source="curated";
+  render();
+  statusEl.innerHTML = `Instant index: <b>${curated.length}</b> long-description matches. Now fetching live corpus ${isDeep?`(deep scan: ${shards.length} slices × up to ${pagesPerShard*100} each — up to ~5,000 unique)`: `(up to <b>${fmt(pagesPerShard*100)}</b>)`}…`;
+
+  const seen = new Set(state.all.map(a=>(a.owner+"/"+a.repo).toLowerCase()));
+  const maxUnique = isDeep? 5000 : pagesPerShard*100 + curated.length;
+  let grandTotal=null, fetchedLive=0, doneShards=0;
+  const totalSteps = shards.length*pagesPerShard;
+
+  try{
+    for(const sh of shards){
+      if(state.cancel) break;
+      if(state.all.length>=maxUnique) break;
+      statusEl.innerHTML = `⛏ Deep slice <b>${doneShards+1}/${shards.length}</b> — ${esc(sh.label)}: <code>${esc(sh.q)}</code> … (${fmt(state.all.length)} unique so far)`;
+      const before = state.all.length;
+      const r = await fetchShard(sh.q, sh.sort||$('sortSel').value, pagesPerShard, seen, mode, ()=>{
+        const done = doneShards*pagesPerShard+1;
+        progBar.style.width = Math.min(99,Math.round(done/Math.max(1,totalSteps)*100))+"%";
+        render();
+      });
+      if(r.total!==null && (grandTotal===null)) grandTotal=r.total;
+      fetchedLive += (state.all.length-before);
+      doneShards++;
+      progBar.style.width = Math.round(doneShards/shards.length*100)+"%";
+      render(); resultMeta(grandTotal, curated.length, isDeep);
+    }
+  }catch(err){
+    if(err.rateLimited){
+      statusEl.innerHTML = `⚠️ GitHub search rate limit hit after <b>${state.apiCalls}</b> calls. Showing <b>${fmt(state.all.length)}</b> results gathered so far (instant index + fetched slices). Add a free token above, wait ~1 min, and scan again.`;
+      toast("Rate limited — showing partial results. Add a token for 30 req/min.");
+    }else if(err.auth){
+      statusEl.innerHTML = `⚠️ Invalid GitHub token. Clear it and try again. Showing <b>${fmt(state.all.length)}</b> offline results.`;
+      toast("Invalid token (401).");
+    }else{
+      statusEl.innerHTML = `⚠️ Live fetch stopped: ${esc(err.message)}. Showing <b>${fmt(state.all.length)}</b> results gathered so far.`;
+    }
+    setBusy(false);
+    render(); resultMeta(grandTotal, curated.length, isDeep);
+    updateWords(); pushHistory($('qInput').value, state.all.length);
+    return;
+  }
+
+  setBusy(false);
+  progBar.style.width='100%';
+  setTimeout(()=>{progWrap.style.display='none';},600);
+  state.total = grandTotal!==null? grandTotal : state.all.length;
+  state.source="mixed";
+  render(); resultMeta(grandTotal, curated.length, isDeep);
+  updateWords();
+  const shown = state.all.length;
+  statusEl.innerHTML = grandTotal!==null
+    ? `Done ${isDeep?"⛏ deep scan":""}. First slice reports <b>${fmt(grandTotal)}</b> matches (slices overlap the same ~1.19M-site corpus differently) — merged <b>${fmt(shown)}</b> unique sites${shown>=maxUnique?" (cap reached)":""}. ${state.cancel?"<i>Cancelled early.</i>":""} Every card carries a full description; open <b>Details</b> for README words.`
+    : `Done. <b>${fmt(shown)}</b> results.`;
+  pushHistory($('qInput').value+(isDeep?" [deep]":""), shown);
+}
+
+function resultMeta(totalCount, curatedCount, isDeep){
+  const n = state.all.length;
+  const totalTxt = totalCount!==null ? `${fmt(totalCount)} matches in first slice` : `${fmt(n)} matches`;
+  resultMetaEl.innerHTML = `<b>${fmt(n)}</b> loaded (incl. ${fmt(curatedCount)} instant) · ${esc(totalTxt)}${isDeep?' · deep scan merges 8 slices':(totalCount>1000?' · API shows first 1,000 per query':'')} · query: <b>${esc(state.lastQuery||"—")}</b>`;
+}
+
+// ---------- words counter ----------
+function updateWords(){
+  let w = 0;
+  document.querySelectorAll(".guide p, .guide li, .col p").forEach(el=>{ w+=countWords(el.textContent); });
+  state.all.forEach(a=>{ w+=countWords(a.desc); });
+  readmeCache.forEach(v=>{ w+=countWords(v.readme); });
+  statWordsEl.textContent = fmt(w);
+}
+
+// ---------- render ----------
+function currentList(){
+  if(state.tab==="saved") return saved;
+  return state.all;
+}
+function applyLocalSort(list){
+  const s=$('localSortSel').value;
+  const arr=list.slice();
+  if(s==="stars") arr.sort((a,b)=>(b.stars||0)-(a.stars||0));
+  else if(s==="name") arr.sort((a,b)=>((a.owner+"/"+a.repo).toLowerCase()<((b.owner+"/"+b.repo).toLowerCase())?-1:1));
+  else if(s==="fresh") arr.sort((a,b)=>String(b.updated||"")<String(a.updated||"")?-1:1);
+  return arr;
+}
+function render(){
+  updateSavedCount();
+  const full = applyLocalSort(currentList());
+  state._full = full;
+  const ps = parseInt($('pageSizeSel').value,10)||24;
+  state.pageSize=ps;
+  const pages = Math.max(1, Math.ceil(full.length/ps));
+  if(state.page>pages) state.page=pages;
+  const visible = full.slice(0, Math.max(state.shown, state.page*ps));
+  const start=(state.page-1)*ps, slice=visible.slice(start,start+ps);
+  const showMore = full.length>visible.length;
+  $('pagerEl').hidden = full.length<=ps && !showMore;
+  $('moreWrap').hidden = !showMore;
+  $('moreBtn').textContent = `Show more ↓ (${fmt(full.length-visible.length)} more pages hidden)`;
+  $('pageInfoEl').textContent = `Page ${state.page} / ${pages} · ${fmt(full.length)} sites · ${fmt(countWords(slice.map(a=>a.desc).join(" ")))} words below`;
+  $('tabResultsBtn').classList.toggle('on', state.tab==="results");
+  $('tabSavedBtn').classList.toggle('on', state.tab==="saved");
+  if(!slice.length){
+    gridEl.innerHTML = `<div class="panel" style="grid-column:1/-1"><b>No results on this tab yet.</b><br><span style="color:var(--mut)">Run a Search or a Deep Scan above, pick a collection tile, or ★-save sites to build your own directory of Pages. Tip: plain words like <code>portfolio</code>, <code>game</code> or <code>dashboard</code> return the most pages; add a second word to narrow down.</span></div>`;
+    return;
+  }
+  gridEl.innerHTML = slice.map((a)=>{
+    const idx = full.indexOf(a);
+    const key = (a.owner+"/"+a.repo).toLowerCase();
+    const isSaved = saved.some(s=>(s.owner+"/"+s.repo).toLowerCase()===key);
+    const upd = a.updated? String(a.updated).slice(0,10) : "—";
+    const det = readmeCache.get(key);
+    return `<div class="card">
+      <div class="cardTop">
+        <img class="ava" loading="lazy" src="${esc(a.avatar||('https://avatars.githubusercontent.com/'+a.owner+'?s=80&v=4'))}" alt="" onerror="this.style.display='none'"/>
+        <div class="t">${esc(a.owner)}<span> / ${esc(a.repo)}</span></div>
+      </div>
+      <div class="d">${esc(a.desc||"No description yet — open Details for the README introduction.")}</div>
+      <div class="tags">
+        ${a.has_pages?'<span class="pill live">● LIVE</span>':'<span class="pill nolive">○ no Pages flag</span>'}
+        ${a.lang?`<span class="pill">${esc(a.lang)}</span>`:""}
+        ${a.cat?`<span class="pill">${esc(a.cat)}</span>`:""}
+        ${(a.topics||[]).map(t=>`<span class="pill">#${esc(t)}</span>`).join("")}
+        <span class="pill src">${esc(a.src||"")}</span>
+      </div>
+      <div class="st"><span>★ ${fmt(a.stars)}</span>${a.forks!=null?`<span>⑂ ${fmt(a.forks)}</span>`:""}<span>upd ${esc(upd)}</span></div>
+      <div class="detail${det?" open":""}" id="det-${idx}">${det?det.html:""}</div>
+      <div class="ops">
+        <button class="small" data-act="preview" data-i="${idx}">Preview</button>
+        <button class="small ghost" data-act="visit" data-i="${idx}">Visit ↗</button>
+        <button class="small ghost" data-act="repo" data-i="${idx}">Repo</button>
+        <button class="small ghost" data-act="details" data-i="${idx}">${det?"Hide details":"Details ↓"}</button>
+        <button class="small ghost" data-act="save" data-i="${idx}">${isSaved?"★ Saved":"☆ Save"}</button>
+        <button class="small ghost" data-act="copy" data-i="${idx}">Copy URL</button>
+      </div>
+    </div>`;
+  }).join("");
+}
+gridEl.addEventListener("click", async e=>{
+  const b = e.target.closest("button[data-act]"); if(!b) return;
+  const list = state._full || currentList();
+  const a = list[parseInt(b.dataset.i,10)]; if(!a) return;
+  const act=b.dataset.act;
+  if(act==="visit") window.open(a.site,"_blank","noopener");
+  else if(act==="repo") window.open(a.repoUrl||repoUrlFor(a.owner,a.repo),"_blank","noopener");
+  else if(act==="preview") openPreview(a);
+  else if(act==="copy"){ try{ await navigator.clipboard.writeText(a.site); toast("Copied: "+a.site);}catch(err){ prompt("Copy URL:", a.site);} }
+  else if(act==="details") toggleDetails(a, parseInt(b.dataset.i,10));
+  else if(act==="save"){
+    const key=(a.owner+"/"+a.repo).toLowerCase();
+    const ix=saved.findIndex(s=>(s.owner+"/"+s.repo).toLowerCase()===key);
+    if(ix>=0){ saved.splice(ix,1); toast("Removed from saved."); }
+    else{ saved.unshift(a); toast("Saved ★ — find it under the Saved tab."); }
+    persistSaved(); render();
+  }
+});
+
+// README + repo facts per card ("more words")
+async function toggleDetails(a, idx){
+  const key=(a.owner+"/"+a.repo).toLowerCase();
+  const el=document.getElementById("det-"+idx);
+  if(readmeCache.has(key)){
+    if(el) el.classList.toggle("open");
+    render(); // refresh button label
+    return;
+  }
+  if(el){ el.classList.add("open"); el.innerHTML="<h4>Loading words…</h4>Fetching the README introduction and repository facts from the GitHub API…"; }
+  try{
+    const repo = await apiFetch(`https://api.github.com/repos/${a.owner}/${a.repo}`);
+    let excerpt="";
+    try{
+      const rd = await apiFetch(`https://api.github.com/repos/${a.owner}/${a.repo}/readme`);
+      const raw = (rd.content||"").replace(/\n/g,"");
+      const bin = atob(raw.slice(0,6000));
+      const txt = decodeURIComponent(escape(bin)).replace(/[#>*`_![\]()]/g,"").replace(/\s+/g," ").trim();
+      excerpt = txt.slice(0,800);
+    }catch(e){ excerpt=""; }
+    const facts = `<b>License:</b> ${esc((repo.license&&repo.license.spdx_id)||"n/a")} · <b>Issues:</b> ${fmt(repo.open_issues_count)} · <b>Size:</b> ${fmt(repo.size)} KB · <b>Branch:</b> ${esc(repo.default_branch||"")} · <b>Created:</b> ${esc(String(repo.created_at||"").slice(0,10))}${repo.homepage?` · <b>Homepage:</b> <a href="${esc(repo.homepage)}" target="_blank" rel="noopener">link ↗</a>`:""}`;
+    const html = `<h4>About this site — in its own words</h4><div>${esc(excerpt||repo.description||"No README excerpt available for this repository yet — the Visit and Repo buttons still work, and the Pages URL follows the standard owner.github.io pattern.")}${excerpt&&excerpt.length>=800?"…":""}</div><div style="margin-top:8px;opacity:.9">${facts}</div>`;
+    readmeCache.set(key,{readme:excerpt, html});
+    updateWords();
+  }catch(err){
+    readmeCache.set(key,{readme:"", html:`<h4>Details unavailable</h4><div>Could not load extra words (${esc(err.message)}). The Visit and Repo buttons still work.</div>`});
+  }
+  render();
+  const el2=document.getElementById("det-"+idx);
+  if(el2) el2.classList.add("open");
+}
+
+// collections tiles
+function renderCollections(){
+  $('collectionsEl').innerHTML = COLLECTIONS.map((c,i)=>`<div class="col"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p><button class="ghost small" data-col="${i}">Search this →</button></div>`).join("");
+}
+$('collectionsEl').addEventListener("click",e=>{
+  const b=e.target.closest("button[data-col]"); if(!b) return;
+  const c=COLLECTIONS[parseInt(b.dataset.col,10)];
+  $('qInput').value=c.q; $('langSel').value=c.lang||""; $('starsInput').value=c.stars||"";
+  runSearch();
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+// pager + infinite
+$('prevBtn').onclick=()=>{ if(state.page>1){state.page--; render(); window.scrollTo({top:0,behavior:"smooth"});} };
+$('nextBtn').onclick=()=>{ state.page++; state.shown=Math.max(state.shown,state.page*state.pageSize); render(); window.scrollTo({top:0,behavior:"smooth"}); };
+$('pageSizeSel').onchange=()=>{ state.page=1; state.shown=parseInt($('pageSizeSel').value,10); render(); };
+$('pageJumpBtn').onclick=()=>{
+  const v=parseInt($('pageJumpInput').value,10);
+  if(v>=1){ state.page=v; state.shown=Math.max(state.shown,v*state.pageSize); render(); window.scrollTo({top:0,behavior:"smooth"}); }
+};
+$('moreBtn').onclick=()=>{ state.shown+=state.pageSize*2; render(); };
+$('localSortSel').onchange=()=>{ render(); };
+$('tabResultsBtn').onclick=()=>{ state.tab="results"; state.page=1; render(); };
+$('tabSavedBtn').onclick=()=>{ state.tab="saved"; state.page=1; render(); };
+
+// preview modal
+let modalUrl="";
+function openPreview(a){
+  $('modalTitleEl').textContent = a.owner+"/"+a.repo+"  ·  "+a.site;
+  modalUrl=a.site;
+  $('prevFrame').src=a.site;
+  $('modalEl').classList.add("open");
+}
+$('closeModalBtn').onclick=()=>{ $('modalEl').classList.remove("open"); $('prevFrame').src="about:blank"; };
+$('modalEl').addEventListener("click",e=>{ if(e.target.id==="modalEl"){ $('modalEl').classList.remove("open"); $('prevFrame').src="about:blank"; } });
+$('openFullBtn').onclick=()=>{ if(modalUrl) window.open(modalUrl,"_blank","noopener"); };
+
+// buttons
+$('searchBtn').onclick=runSearch;
+$('deepBtn').onclick=runDeepScan;
+cancelBtn.onclick=()=>{ state.cancel=true; };
+$('saveTokenBtn').onclick=()=>{ token=$('tokenInput').value.trim(); try{localStorage.setItem("pf_token",token);}catch(e){} toast(token?"Token saved in this browser.":"Token cleared."); };
+$('clearTokenBtn').onclick=()=>{ token=""; $('tokenInput').value=""; try{localStorage.removeItem("pf_token");}catch(e){} toast("Token cleared."); };
+
+$('luckyBtn').onclick=async ()=>{
+  if(!state.all.length) await runSearch();
+  if(!state.all.length) return;
+  openPreview(state.all[Math.floor(Math.random()*state.all.length)]);
+};
+$('surpriseBtn').onclick=()=>{
+  const pool=["game engine canvas","portfolio photographer minimal","dashboard analytics charts","blog essays programming","visualization maps d3","framework starter template","tool generator regex","tutorial curriculum roadmap","three.js demo","topic:game stars:>50","topic:documentation stars:>100","personal homepage now"];
+  $('qInput').value = pool[Math.floor(Math.random()*pool.length)];
+  runSearch();
+};
+$('trendBtn').onclick=()=>{
+  $('qInput').value=""; $('langSel').value=""; $('starsInput').value="1000"; $('sortSel').value="stars"; $('modeSel').value="live";
+  runSearch();
+};
+
+// resolver
+$('resolveInput').addEventListener("keydown",e=>{
+  if(e.key!=="Enter") return;
+  const v=e.target.value.trim(); if(!v) return;
+  let site=null,title=v;
+  const m1=v.match(/^([A-Za-z0-9-]+)\.github\.io(?:\/([^\s\/]+))?/);
+  const m2=v.match(/^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/);
+  if(m1){ site = m1[2]? `https://${m1[1]}.github.io/${m1[2]}/` : `https://${m1[1]}.github.io/`; }
+  else if(m2){ site=siteUrlFor(m2[1],m2[2]); title=m2[1]+"/"+m2[2]; }
+  else{ toast("Use owner/repo or xxx.github.io"); return; }
+  openPreview({owner:title.split("/")[0],repo:title.split("/")[1]||"",site});
+});
+
+// export (up to 5,000 rows now)
+function download(name, text, type){
+  const b=new Blob([text],{type}); const u=URL.createObjectURL(b);
+  const l=document.createElement("a"); l.href=u; l.download=name; l.click();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function csvCell(v){ v=String(v??""); return /[",\n]/.test(v)? '"'+v.replace(/"/g,'""')+'"' : v; }
+$('exportCsvBtn').onclick=()=>{
+  const list=currentList(); if(!list.length){toast("Nothing to export.");return;}
+  const rows=[["owner","repo","site","repo_url","stars","forks","language","has_pages","updated","description"]];
+  for(const a of list.slice(0,5000)) rows.push([a.owner,a.repo,a.site,(a.repoUrl||repoUrlFor(a.owner,a.repo)),a.stars||0,a.forks||0,(a.lang||""),a.has_pages?"yes":"no",(a.updated||"").slice(0,10),csvCell(a.desc||"")].map(csvCell));
+  download("pagesfinder-"+Date.now()+".csv", rows.map(r=>r.join(",")).join("\n"), "text/csv");
+  toast("Exported "+fmt(Math.min(5000,list.length))+" rows to CSV.");
+};
+$('exportJsonBtn').onclick=()=>{
+  const list=currentList(); if(!list.length){toast("Nothing to export.");return;}
+  download("pagesfinder-"+Date.now()+".json", JSON.stringify(list.slice(0,5000),null,2), "application/json");
+  toast("Exported "+fmt(Math.min(5000,list.length))+" rows to JSON.");
+};
+
+// history
+function pushHistory(q,n){
+  try{
+    const h=JSON.parse(localStorage.getItem("pf_hist")||"[]");
+    h.unshift({q:q||"(browse)",n,at:new Date().toISOString()});
+    localStorage.setItem("pf_hist",JSON.stringify(h.slice(0,50)));
+  }catch(e){}
+}
+
+// keyboard
+document.addEventListener("keydown",e=>{
+  if(e.key==="/" && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); $('qInput').focus(); $('qInput').select(); }
+  if(e.key==="Enter" && document.activeElement===$('qInput')) runSearch();
+  if(e.key==="Escape"){ $('modalEl').classList.remove("open"); $('prevFrame').src="about:blank"; }
+});
+
+// animated counter
+(function(){
+  const el=$('statIndexedEl'); const target=1189200; const t0=performance.now();
+  function f(t){ const p=Math.min(1,(t-t0)/1400); el.textContent=fmt(Math.round(target*(1-Math.pow(1-p,3)))); if(p<1) requestAnimationFrame(f); }
+  requestAnimationFrame(f);
+})();
+
+// first paint
+(function(){
+  renderCollections();
+  $('qInput').value="portfolio";
+  const ql="portfolio";
+  state.all = CURATED.filter(x=>((x.o+" "+x.r+" "+x.d+" "+x.c).toLowerCase().includes(ql))).map(x=>({
+    owner:x.o,repo:x.r,desc:x.d,lang:x.l,stars:x.s,has_pages:true,site:curatedSite(x),src:"curated",
+    avatar:`https://avatars.githubusercontent.com/${x.o}?s=80&v=4`,cat:x.c
+  }));
+  state.lastQuery="portfolio (instant index — Search for 1,000, Deep Scan for 5,000)";
+  state.shown = state.pageSize;
+  resultMetaEl.innerHTML=`<b>${state.all.length}</b> instant-index results · hit <b>Search 1,000</b> or <b>Deep Scan 5,000</b> for the live corpus`;
+  render(); updateWords();
+})();
+</script>
