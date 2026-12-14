@@ -5,11 +5,11 @@ GPF is a searchable directory and live GitHub repository finder for discovering 
 ## Open GPF
 
 - **Website:** https://yeoldmutantcarp.github.io/GPF/
-- **Windows Electron EXE (direct download):** https://github.com/YeOldMutantCarp/GPF/releases/latest/download/GPF-Desktop.exe
+- **Windows desktop releases:** https://github.com/YeOldMutantCarp/GPF/releases
 - **All desktop releases:** https://github.com/YeOldMutantCarp/GPF/releases
 - **Electron build status:** https://github.com/YeOldMutantCarp/GPF/actions/workflows/build-desktop.yml
 
-The Windows download is a single-file, portable **Electron EXE**. It does not require Node.js or Python to be installed on your PC. It uses the GPF logo for the executable icon, window icon, and Windows taskbar/relaunch icon.
+The Electron desktop build is being packaged by GitHub Actions. The previous latest release is not the Electron version, so do not use it as the Electron download. The completed Electron release will be published on the Releases page above. The app is configured as a single-file, portable Electron EXE with the GPF logo embedded for the executable, window, and Windows taskbar/relaunch icon.
 
 ## Search modes
 
