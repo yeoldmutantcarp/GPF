@@ -30,8 +30,6 @@
   function card(site,live){
     const name=escapeHtml(site.name||site.full_name||"Untitled repository");
     const description=escapeHtml(site.description||"No repository description was provided.");
-    const pageStatus=site.pagesCheckStatus||"unverified";
-    const badge=live?(pageStatus==="ready"?"VERIFIED GITHUB PAGES":pageStatus==="no_pages"?"NO PAGES SITE":pageStatus==="not_ready"?"PAGES NOT READY":pageStatus==="checking"?"CHECKING PAGES":"UNVERIFIED CANDIDATE"):(site.source==="common_crawl"?"CRAWL SIGHTING":site.online?"PAGES VERIFIED":"DIRECTORY");
     const avatar=escapeHtml(String(site.name||"G").slice(0,1).toUpperCase());
     const stars=Number(site.stars||site.stargazers_count||0).toLocaleString();
     const lang=escapeHtml(site.language||"Language unknown");
@@ -39,27 +37,13 @@
     const when=date?new Date(date).toLocaleDateString():"Date unknown";
     const url=safeUrl(live?site.verifiedPagesUrl:(site.pages_url||site.homepage||""));
     const repo=safeUrl(site.html_url);
+    const badge=live?"VERIFIED GITHUB PAGES":(site.source==="common_crawl"?"CRAWL SIGHTING":site.online?"PAGES VERIFIED":"DIRECTORY");
     const tag=live?"GitHub Pages":categoryNames[categoryOf(site)];
     let siteAction="";
-    if(live){
-      if(pageStatus==="ready"&&url){
-        siteAction='<a class="primary-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">Open verified site ↗</a>';
-      }else if(pageStatus==="no_pages"){
-        siteAction='<span class="page-link-unavailable">No Pages site reported</span>';
-      }else if(pageStatus==="checking"){
-        siteAction='<button class="check-pages-action" type="button" disabled>Checking Pages…</button>';
-      }else if(pageStatus==="not_ready"){
-        siteAction='<span class="page-link-unavailable">Deployment: '+escapeHtml(site.pagesDeploymentStatus||"not built")+'</span><button class="check-pages-action" type="button" data-check-pages="'+escapeHtml(site.full_name)+'">Check again</button>';
-      }else if(pageStatus==="error"){
-        siteAction='<button class="check-pages-action" type="button" data-check-pages="'+escapeHtml(site.full_name)+'">Retry Pages check</button>';
-      }else{
-        siteAction='<button class="check-pages-action" type="button" data-check-pages="'+escapeHtml(site.full_name)+'">Check Pages ↗</button>';
-      }
-    }else if(url){
-      siteAction='<a class="primary-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">Open site ↗</a>';
+    if(url){
+      siteAction='<a class="primary-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener">'+(live?"Open verified Pages site ↗":"Open site ↗")+'</a>';
     }
-    const detail=live&&site.pagesCheckMessage?'<span class="pages-check-note">'+escapeHtml(site.pagesCheckMessage)+'</span>':"";
-    return '<article class="site-card"><div class="card-top"><div class="card-avatar">'+avatar+'</div><span class="card-kind">'+badge+'</span></div><h3>'+name+'</h3><p>'+description+'</p><div class="card-meta"><span>★ '+stars+'</span><span>'+lang+'</span><span>Updated '+escapeHtml(when)+'</span>'+detail+'</div><div class="card-bottom"><span class="card-tag">'+escapeHtml(tag)+'</span><div class="card-actions">'+(repo?'<a href="'+escapeHtml(repo)+'" target="_blank" rel="noopener">Repository ↗</a>':"")+siteAction+'</div></div></article>';
+    return '<article class="site-card"><div class="card-top"><div class="card-avatar">'+avatar+'</div><span class="card-kind">'+badge+'</span></div><h3>'+name+'</h3><p>'+description+'</p><div class="card-meta"><span>★ '+stars+'</span><span>'+lang+'</span><span>Updated '+escapeHtml(when)+'</span></div><div class="card-bottom"><span class="card-tag">'+escapeHtml(tag)+'</span><div class="card-actions">'+(repo?'<a href="'+escapeHtml(repo)+'" target="_blank" rel="noopener">Repository ↗</a>':"")+siteAction+'</div></div></article>';
   }
   function renderCatalogue(){const end=Math.min(state.page*state.pageSize,state.filtered.length),visible=state.filtered.slice(0,end);$("resultsGrid").innerHTML=visible.map(s=>card(s,false)).join("");$("emptyState").hidden=state.filtered.length!==0;$("loadMore").hidden=end>=state.filtered.length;$("loadMore").textContent="Load more results ↓";$("resultCount").textContent=state.filtered.length.toLocaleString()+" MATCHES";$("pageNote").textContent="Showing "+end.toLocaleString()+" of "+state.filtered.length.toLocaleString()+" catalogue records";setStatus("Local search is ready. No API calls are needed for catalogue searches.","ok")}
   function renderLive(){
