@@ -8,11 +8,14 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "dist:win": "electron-builder --win portable --x64 --publish never"
+    "dist:win": "electron-builder --win portable --x64 --publish never",
+    "build:icon": "node scripts/generate-icon.cjs"
   },
   "devDependencies": {
     "electron": "45.7.0",
-    "electron-builder": "26.18.0"
+    "electron-builder": "26.18.0",
+    "png-to-ico": "3.0.2",
+    "sharp": "0.35.6"
   },
   "build": {
     "appId": "com.yeoldmutantcarp.gpf",
@@ -27,7 +30,6 @@
       "assets/**/*",
       "data/sites.json",
       "electron/**/*",
-      "build/icon.ico",
       "package.json"
     ],
     "win": {
@@ -35,7 +37,9 @@
       "target": [
         {
           "target": "portable",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "executableName": "GPF",
@@ -44,6 +48,12 @@
     "portable": {
       "artifactName": "GPF-Desktop.exe",
       "requestExecutionLevel": "user"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "build/icon.ico"
+      }
+    ]
   }
 }

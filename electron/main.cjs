@@ -12,7 +12,9 @@ if (process.platform === "win32") {
 }
 app.setName("GPF");
 
-const iconPath = () => path.join(app.getAppPath(), "build", "icon.ico");
+const iconPath = () => app.isPackaged
+  ? path.join(process.resourcesPath, "build", "icon.ico")
+  : path.join(__dirname, "..", "build", "icon.ico");
 
 ipcMain.handle("gpf:load-catalogue", async () => {
   const cataloguePath = path.join(app.getAppPath(), "data", "sites.json");

@@ -33,7 +33,7 @@ The live API searches GitHub repositories that match your query; GitHub does not
 
 GPF Desktop is built with Electron and electron-builder as a single-file portable Windows EXE. The current release workflow packages the site UI, the local catalogue, the Electron main/preload processes, and the custom Windows icon into the executable.
 
-The logo is applied in all the Windows places that accept an app icon:
+The build regenerates a multi-resolution Windows ICO from the original GPF SVG logo. The ICO is copied outside Electron's ASAR archive so Windows can read it as a real file. The logo is applied in all the Windows places that accept an app icon:
 - Embedded icon for the EXE file shown in File Explorer, Start, and shortcuts.
 - Electron window icon shown on the app window.
 - Windows taskbar identity and relaunch icon through the app's App User Model ID and BrowserWindow taskbar details.
@@ -48,7 +48,9 @@ The public website is static HTML, CSS, and JavaScript hosted by GitHub Pages. T
 - **assets/app.js** — catalogue and live-search behaviour
 - **assets/styles.css** — responsive interface styling
 - **assets/favicon.svg** — GPF vector logo
-- **build/icon.ico** — multi-resolution Windows app and taskbar icon
+- **assets/favicon.svg** — original GPF vector logo used to generate the Windows icon
+- **scripts/generate-icon.cjs** — creates and validates the multi-resolution Windows ICO during the build
+- **build/icon.ico** — generated Windows app icon, also copied to the unpacked resources folder for Windows taskbar access
 - **data/sites.json** — current indexed catalogue snapshot
 - **electron/main.cjs** — Electron window, Windows taskbar identity, and local catalogue IPC
 - **electron/preload.cjs** — secure renderer bridge for loading local catalogue

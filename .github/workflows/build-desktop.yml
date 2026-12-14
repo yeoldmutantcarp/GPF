@@ -47,6 +47,9 @@ jobs:
       - name: Install Electron and electron-builder
         run: npm install --no-audit --no-fund
 
+      - name: Generate and validate the Windows GPF logo icon
+        run: npm run build:icon
+
       - name: Build single-file portable Electron EXE
         run: npm run dist:win
 
