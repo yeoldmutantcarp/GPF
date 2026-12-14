@@ -1,14 +1,12 @@
 name: Deploy GPF to GitHub Pages
 
 on:
-  # Deploy website source edits promptly. Daily data refreshes are published
-  # by workflow_run below because the Actions bot's data commit does not
-  # trigger a second workflow run.
   push:
     branches: [main]
     paths:
       - "index.html"
       - "assets/**"
+      - "data/sites.json"
       - ".github/workflows/deploy-pages.yml"
   workflow_run:
     workflows:
@@ -32,34 +30,28 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 30
     steps:
-      - name: Wait for GitHub API rate-limit reset if needed
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          rate_info="$(gh api rate_limit --jq '[.resources.core.remaining, .resources.core.reset] | @tsv')"
-          read -r remaining reset <<< "$rate_info"
-          now="$(date +%s)"
-          echo "GitHub core API requests remaining: $remaining"
-          if [[ "$remaining" -lt 25 && "$reset" -gt "$now" ]]; then
-            wait_seconds="$((reset - now + 5))"
-            echo "Waiting for the published GitHub API reset time ($wait_seconds seconds)."
-            sleep "$wait_seconds"
-          fi
       - name: Check out repository
         uses: actions/checkout@v4
-
-      # Pages has already been enabled for this repository and configured
-      # to use GitHub Actions. Skip the extra configuration API request.
+      - name: Validate website files
+        run: |
+          python -m json.tool data/sites.json > /dev/null
+          node --check assets/app.js
+          test -s index.html
+          test -s assets/styles.css
+      - name: Prepare the Pages-only website folder
+        run: |
+          mkdir -p _site/assets _site/data
+          cp index.html _site/index.html
+          cp assets/app.js assets/styles.css assets/favicon.svg _site/assets/
+          cp data/sites.json _site/data/sites.json
+          touch _site/.nojekyll
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
