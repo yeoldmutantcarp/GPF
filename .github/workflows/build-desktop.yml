@@ -41,7 +41,7 @@ jobs:
           node --check electron/preload.cjs
           node --check assets/app.js
           npm --version
-          if (!(Test-Path "build/icon.ico")) { throw "The GPF Windows icon is missing." }
+          if (!(Test-Path "assets/favicon.svg")) { throw "The original GPF logo SVG is missing." }
           if (!(Test-Path "data/sites.json")) { throw "The GPF catalogue is missing." }
 
       - name: Install Electron and electron-builder
@@ -58,8 +58,10 @@ jobs:
         run: |
           if (!(Test-Path "dist/GPF-Desktop.exe")) { throw "Electron did not create dist/GPF-Desktop.exe." }
           $file = Get-Item "dist/GPF-Desktop.exe"
-          if ($file.Length -lt 50000000) { Write-Host "Electron portable EXE generated: $($file.Length) bytes" }
-          else { throw "Unexpectedly large executable output." }
+          $sizeMB = [math]::Round($file.Length / 1MB, 2)
+          if ($file.Length -lt 50000000) { throw "The EXE is only $sizeMB MB; the portable Electron bundle appears incomplete." }
+          if ($file.Length -gt 500000000) { throw "The EXE is $sizeMB MB, larger than the safe 500 MB build limit." }
+          Write-Host "Verified Electron portable EXE: $sizeMB MB ($($file.Length) bytes)"
 
       - name: Upload Electron EXE artifact
         uses: actions/upload-artifact@v4
