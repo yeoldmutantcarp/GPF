@@ -1,14 +1,30 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const state = {mode:"catalogue",catalogue:[],metadata:{},filtered:[],liveResults:[],page:1,pageSize:24,liveTotal:0,controller:null,runId:0,busy:false,token:"",rateRemaining:null};
+  const state = {mode:"catalogue",catalogue:[],metadata:{},filtered:[],liveCandidates:[],liveResults:[],page:1,pageSize:24,liveTotal:0,pagesTotal:0,pagesChecked:0,pagesErrors:0,controller:null,runId:0,busy:false,token:"",rateRemaining:null};
   const categoryNames={games:"Games",tools:"Tools & apps",portfolio:"Portfolios",education:"Education",art:"Art & design",documentation:"Documentation",other:"Other"};
   const escapeHtml=value=>String(value==null?"":value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl=value=>{try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"?u.href:""}catch(_){return""}};
   const categoryOf=site=>{const words=[site.name,site.full_name,site.description,site.language].concat(site.topics||[]).join(" ").toLowerCase();if(/game|gaming|minecraft|playable|arcade/.test(words))return"games";if(/portfolio|personal website|developer profile|resume|cv /.test(words))return"portfolio";if(/education|course|learn|tutorial|school|study/.test(words))return"education";if(/art|design|drawing|illustration|creative|font|theme/.test(words))return"art";if(/docs|documentation|wiki|guide|reference/.test(words))return"documentation";if(/tool|generator|converter|calculator|editor|utility|app/.test(words))return"tools";return"other"};
   function setStatus(message,kind){$("statusText").textContent=message;$("statusDot").className="status-dot"+(kind?" "+kind:"")}
   function updateStats(){const m=state.metadata||{};$("catalogueCount").textContent=Number(m.catalogue_count||state.catalogue.length).toLocaleString();$("verifiedCount").textContent=Number(m.verified_count||0).toLocaleString();$("crawlCount").textContent=Number(m.commoncrawl_site_count||0).toLocaleString();$("rateRemaining").textContent=state.rateRemaining==null?"—":String(state.rateRemaining)}
-  function switchMode(mode){state.mode=mode;document.querySelectorAll(".mode-tab").forEach(b=>{const active=b.dataset.mode===mode;b.classList.toggle("active",active);b.setAttribute("aria-selected",active?"true":"false")});$("searchButton").innerHTML=mode==="live"?"Search GitHub <span>→</span>":"Search catalogue <span>→</span>";$("liveOptions").hidden=mode!=="live";$("limitField").hidden=mode!=="live";$("resultsTitle").textContent=mode==="live"?"Live GitHub results":"Explore the catalogue";$("resultsSubtitle").textContent=mode==="live"?"Matches come from GitHub's public repository search. Pages status may still need verification.":"Search the local index instantly, including Pages-verified entries and historical crawl sightings.";$("quickFilters").hidden=mode==="live";$("categorySelect").disabled=mode==="live";$("languageSelect").disabled=mode==="live";if(mode==="catalogue")applyCatalogue();else renderLive()}
+  function switchMode(mode){
+    state.mode=mode;
+    document.querySelectorAll(".mode-tab").forEach(b=>{
+      const active=b.dataset.mode===mode;
+      b.classList.toggle("active",active);
+      b.setAttribute("aria-selected",active?"true":"false");
+    });
+    $("searchButton").innerHTML=mode==="live"?"Search public repositories <span>→</span>":"Search catalogue <span>→</span>";
+    $("liveOptions").hidden=mode!=="live";
+    $("limitField").hidden=mode!=="live";
+    $("resultsTitle").textContent=mode==="live"?"Verified GitHub Pages sites":"Explore the catalogue";
+    $("resultsSubtitle").textContent=mode==="live"?"Public repositories are checked automatically. Only public, built GitHub Pages sites appear here.":"Search the local index instantly, including Pages-verified entries and historical crawl sightings.";
+    $("quickFilters").hidden=mode==="live";
+    $("categorySelect").disabled=mode==="live";
+    $("languageSelect").disabled=mode==="live";
+    if(mode==="catalogue")applyCatalogue();else renderLive();
+  }
   function sortSites(items){const sort=$("sortSelect").value;const copy=items.slice();if(sort==="stars")copy.sort((a,b)=>Number(b.stars||b.stargazers_count||0)-Number(a.stars||a.stargazers_count||0));if(sort==="updated")copy.sort((a,b)=>new Date(b.updated_at||b.pushed_at||0)-new Date(a.updated_at||a.pushed_at||0));if(sort==="name")copy.sort((a,b)=>String(a.name||a.full_name||"").localeCompare(String(b.name||b.full_name||"")));return copy}
   function applyCatalogue(){if(state.mode!=="catalogue")return;const q=$("searchInput").value.trim().toLowerCase(),category=$("categorySelect").value,language=$("languageSelect").value;const items=state.catalogue.filter(site=>{const hay=[site.name,site.full_name,site.description,site.language,site.pages_url,site.homepage].concat(site.topics||[]).join(" ").toLowerCase();return(!q||hay.includes(q))&&(category==="all"||categoryOf(site)===category)&&(!language||site.language===language)});state.filtered=sortSites(items);state.page=1;renderCatalogue()}
   function card(site,live){
@@ -46,11 +62,242 @@
     return '<article class="site-card"><div class="card-top"><div class="card-avatar">'+avatar+'</div><span class="card-kind">'+badge+'</span></div><h3>'+name+'</h3><p>'+description+'</p><div class="card-meta"><span>★ '+stars+'</span><span>'+lang+'</span><span>Updated '+escapeHtml(when)+'</span>'+detail+'</div><div class="card-bottom"><span class="card-tag">'+escapeHtml(tag)+'</span><div class="card-actions">'+(repo?'<a href="'+escapeHtml(repo)+'" target="_blank" rel="noopener">Repository ↗</a>':"")+siteAction+'</div></div></article>';
   }
   function renderCatalogue(){const end=Math.min(state.page*state.pageSize,state.filtered.length),visible=state.filtered.slice(0,end);$("resultsGrid").innerHTML=visible.map(s=>card(s,false)).join("");$("emptyState").hidden=state.filtered.length!==0;$("loadMore").hidden=end>=state.filtered.length;$("loadMore").textContent="Load more results ↓";$("resultCount").textContent=state.filtered.length.toLocaleString()+" MATCHES";$("pageNote").textContent="Showing "+end.toLocaleString()+" of "+state.filtered.length.toLocaleString()+" catalogue records";setStatus("Local search is ready. No API calls are needed for catalogue searches.","ok")}
-  function renderLive(){if(state.mode!=="live")return;const end=Math.min(state.page*state.pageSize,state.liveResults.length);$("resultsGrid").innerHTML=state.liveResults.slice(0,end).map(s=>card(s,true)).join("");$("emptyState").hidden=state.liveResults.length!==0||state.busy;$("loadMore").hidden=end>=state.liveResults.length;$("loadMore").textContent="Show more results ↓";$("resultCount").textContent=state.liveResults.length.toLocaleString()+" LOADED";$("pageNote").textContent=state.liveTotal?"GitHub reports "+state.liveTotal.toLocaleString()+" matches; this query can return at most 1,000.":"Live results are not a complete index of all Pages websites."}
+  function renderLive(){
+    if(state.mode!=="live")return;
+    const results=sortSites(state.liveResults);
+    const end=Math.min(state.page*state.pageSize,results.length);
+    $("resultsGrid").innerHTML=results.slice(0,end).map(s=>card(s,true)).join("");
+    $("loadMore").hidden=end>=results.length;
+    $("loadMore").textContent="Show more verified Pages ↓";
+    $("resultCount").textContent=results.length.toLocaleString()+" VERIFIED PAGES";
+    if(state.busy){
+      $("emptyState").hidden=true;
+      if(!results.length){
+        $("resultsGrid").innerHTML='<div class="loading-card">'+(state.pagesTotal?"Checking repositories for public GitHub Pages sites…":"Searching public repositories…")+'</div>';
+      }
+      if(state.pagesTotal){
+        $("pageNote").textContent="Checked "+state.pagesChecked.toLocaleString()+" of "+state.pagesTotal.toLocaleString()+" repositories · "+results.length.toLocaleString()+" Pages sites found so far.";
+      }else{
+        $("pageNote").textContent="Searching GitHub public repositories. Results will be filtered to verified Pages sites.";
+      }
+    }else if(!results.length){
+      $("emptyState").hidden=false;
+      const title=$("emptyState").querySelector("h3");
+      const description=$("emptyState").querySelector("p");
+      if(state.pagesTotal){
+        if(state.pagesChecked<state.pagesTotal){
+          title.textContent="Pages verification could not finish";
+          description.textContent="GitHub stopped verification before every repository was checked. No unverified repositories are displayed. Add a GitHub token or try again after the API limit resets.";
+        }else{
+          title.textContent="No GitHub Pages sites found";
+          description.textContent="GPF checked "+state.pagesChecked.toLocaleString()+" public repositories and did not find a public, built Pages deployment among them.";
+        }
+      }else{
+        title.textContent="No matching repositories found";
+        description.textContent="Try a broader search or clear the topic filter.";
+      }
+      $("pageNote").textContent=state.pagesTotal?"Checked "+state.pagesChecked.toLocaleString()+" of "+state.pagesTotal.toLocaleString()+" repositories.": "No repositories were returned for this search.";
+    }else{
+      $("emptyState").hidden=true;
+      $("pageNote").textContent="Showing "+end.toLocaleString()+" of "+results.length.toLocaleString()+" verified Pages sites · checked "+state.pagesChecked.toLocaleString()+" of "+state.pagesTotal.toLocaleString()+" public repositories.";
+    }
+  }
   function mapRepo(repo){return{name:repo.name,full_name:repo.full_name,description:repo.description||"",language:repo.language,stars:repo.stargazers_count||0,forks:repo.forks_count||0,updated_at:repo.pushed_at||repo.updated_at,topics:repo.topics||[],html_url:repo.html_url,pages_url:"",verifiedPagesUrl:"",pagesCheckStatus:"unverified",pagesCheckMessage:"",online:false,source:"live_search_candidate"}}
   function delay(ms,signal){return new Promise((resolve,reject)=>{const id=setTimeout(resolve,ms);signal.addEventListener("abort",()=>{clearTimeout(id);reject(new DOMException("Aborted","AbortError"))},{once:true})})}
-  async function liveSearch(){if(state.busy)return;const runId=++state.runId,input=$("searchInput").value.trim(),pagesOnly=$("pagesOnly").checked;let query=input?input:(pagesOnly?"topic:github-pages":"github.io");if(input)query+=" in:name,description,readme";if(input&&pagesOnly&&!/\btopic:github-pages\b/i.test(query))query+=" topic:github-pages";const limit=Math.max(100,Math.min(1000,Number($("limitSelect").value)||1000)),maxPages=Math.ceil(limit/100),sort=$("sortSelect").value,controller=new AbortController();state.controller=controller;state.busy=true;state.liveResults=[];state.liveTotal=0;state.page=1;$("cancelSearch").hidden=false;$("progressTrack").hidden=false;$("progressBar").style.width="0%";$("progressText").textContent="0 / "+maxPages+" pages";$("emptyState").hidden=true;$("resultsGrid").innerHTML='<div class="loading-card">Connecting to GitHub search…</div>';setStatus("Searching GitHub for: "+query,"busy");const unique=new Map();try{for(let page=1;page<=maxPages;page++){if(runId!==state.runId)break;if(page>1)await delay(state.token?2200:6200,controller.signal);const params=new URLSearchParams({q:query,per_page:"100",page:String(page)});if(sort==="stars"||sort==="updated"){params.set("sort",sort);params.set("order","desc")}const headers={Accept:"application/vnd.github+json"};if(state.token)headers.Authorization="Bearer "+state.token;const response=await fetch("https://api.github.com/search/repositories?"+params.toString(),{headers:headers,signal:controller.signal});const remaining=response.headers.get("X-RateLimit-Remaining");if(remaining!==null){state.rateRemaining=Number(remaining);updateStats()}if(!response.ok){let message="GitHub Search API returned HTTP "+response.status+".";if(response.status===403||response.status===429)message="GitHub search rate limit reached. Wait for the limit to reset or add an optional token above.";else if(response.status===422)message="GitHub did not accept that search. Try fewer words or remove special characters.";throw new Error(message)}const data=await response.json();state.liveTotal=Number(data.total_count||0);(data.items||[]).forEach(repo=>{if(repo.full_name)unique.set(repo.full_name.toLowerCase(),mapRepo(repo))});state.liveResults=Array.from(unique.values());state.page=Math.max(1,Math.ceil(state.liveResults.length/state.pageSize));renderLive();$("progressBar").style.width=Math.round(page/maxPages*100)+"%";$("progressText").textContent=page+" / "+maxPages+" pages";setStatus("Loaded "+state.liveResults.length.toLocaleString()+" real GitHub repository matches. Continuing up to "+limit.toLocaleString()+" results…","busy");if(!(data.items||[]).length||state.liveResults.length>=limit||page*100>=Math.min(state.liveTotal,1000))break}if(runId===state.runId)setStatus("Live search finished. "+state.liveResults.length.toLocaleString()+" candidates loaded; Pages status is not automatically verified.","ok")}catch(error){if(error&&error.name==="AbortError")setStatus("Search cancelled. Results already loaded have been kept.","");else setStatus(error.message||"Live search failed. Please try again.","error");if(!state.liveResults.length){$("resultsGrid").innerHTML="";$("emptyState").hidden=false}}finally{if(runId===state.runId){state.busy=false;state.controller=null;$("cancelSearch").hidden=true;$("progressTrack").hidden=true;$("progressText").textContent="";renderLive()}}}
-  async function verifyPages(fullName){
+  async function liveSearch(){
+    if(state.busy)return;
+    const runId=++state.runId;
+    const input=$("searchInput").value.trim();
+    const pagesOnly=$("pagesOnly").checked;
+    let query=input?input:(pagesOnly?"topic:github-pages":"github.io");
+    if(input)query+=" in:name,description,readme";
+    if(input&&pagesOnly&&!/\\btopic:github-pages\\b/i.test(query))query+=" topic:github-pages";
+    const limit=Math.max(100,Math.min(1000,Number($("limitSelect").value)||1000));
+    const maxPages=Math.ceil(limit/100);
+    const sort=$("sortSelect").value;
+    const controller=new AbortController();
+    state.controller=controller;
+    state.busy=true;
+    state.liveCandidates=[];
+    state.liveResults=[];
+    state.liveTotal=0;
+    state.pagesTotal=0;
+    state.pagesChecked=0;
+    state.pagesErrors=0;
+    state.page=1;
+    $("cancelSearch").hidden=false;
+    $("progressTrack").hidden=false;
+    $("progressBar").style.width="0%";
+    $("progressText").textContent="Searching repositories…";
+    $("emptyState").hidden=true;
+    $("resultsGrid").innerHTML='<div class="loading-card">Connecting to GitHub public repository search…</div>';
+    $("resultCount").textContent="0 VERIFIED PAGES";
+    $("pageNote").textContent="Public repositories are candidates only. GPF will check every returned repository for Pages.";
+    setStatus("Searching GitHub public repositories: "+query,"busy");
+    const unique=new Map();
+    try{
+      for(let page=1;page<=maxPages;page++){
+        if(runId!==state.runId)break;
+        if(page>1)await delay(state.token?2200:6200,controller.signal);
+        const params=new URLSearchParams({q:query,per_page:"100",page:String(page)});
+        if(sort==="stars"||sort==="updated"){
+          params.set("sort",sort);
+          params.set("order","desc");
+        }
+        const headers={Accept:"application/vnd.github+json"};
+        if(state.token)headers.Authorization="Bearer "+state.token;
+        const response=await fetch("https://api.github.com/search/repositories?"+params.toString(),{headers,signal:controller.signal});
+        const remaining=response.headers.get("X-RateLimit-Remaining");
+        if(remaining!==null){
+          state.rateRemaining=Number(remaining);
+          updateStats();
+        }
+        if(!response.ok){
+          let message="GitHub Search API returned HTTP "+response.status+".";
+          if(response.status===403||response.status===429)message="GitHub search rate limit reached. Wait for the limit to reset or add an optional GitHub token.";
+          else if(response.status===422)message="GitHub did not accept that search. Try fewer words or remove special characters.";
+          throw new Error(message);
+        }
+        const data=await response.json();
+        state.liveTotal=Number(data.total_count||0);
+        (data.items||[]).forEach(repo=>{
+          if(repo.full_name&&!unique.has(repo.full_name.toLowerCase())){
+            unique.set(repo.full_name.toLowerCase(),mapRepo(repo));
+          }
+        });
+        state.liveCandidates=Array.from(unique.values());
+        $("progressBar").style.width=Math.round(page/maxPages*40)+"%";
+        $("progressText").textContent="Repository search "+page+" / "+maxPages;
+        $("pageNote").textContent="Found "+state.liveCandidates.length.toLocaleString()+" public repository candidates. Pages verification starts when repository search finishes.";
+        setStatus("Found "+state.liveCandidates.length.toLocaleString()+" public repositories so far…","busy");
+        if(!(data.items||[]).length||unique.size>=limit||page*100>=Math.min(state.liveTotal,1000))break;
+      }
+      if(runId!==state.runId)return;
+      const candidates=Array.from(unique.values()).slice(0,limit);
+      state.liveCandidates=candidates;
+      state.pagesTotal=candidates.length;
+      if(!candidates.length){
+        setStatus("GitHub returned no public repositories matching this search.","ok");
+        return;
+      }
+      $("progressBar").style.width="40%";
+      $("progressText").textContent="Checking Pages 0 / "+candidates.length;
+      setStatus("Repository search finished. Checking each of the "+candidates.length.toLocaleString()+" repositories for GitHub Pages…","busy");
+      const stopped=await verifyAllPages(candidates,runId,controller.signal);
+      if(stopped&&stopped.name==="AbortError")throw stopped;
+      if(runId!==state.runId)return;
+      if(stopped&&stopped.rateLimited){
+        const reset=stopped.resetAt?new Date(stopped.resetAt*1000).toLocaleTimeString():"later";
+        setStatus("GitHub limited Pages verification after "+state.pagesChecked.toLocaleString()+" checks. Only "+state.liveResults.length.toLocaleString()+" confirmed Pages sites are shown. Try again after "+reset+" or save a GitHub token to check more repositories.","error");
+      }else if(stopped&&stopped.invalidToken){
+        setStatus("GitHub rejected the saved token. Clear it or replace it, then search again. Only verified Pages sites are shown.","error");
+      }else if(state.pagesErrors){
+        setStatus("Finished checking "+state.pagesChecked.toLocaleString()+" repositories. Found "+state.liveResults.length.toLocaleString()+" public, built Pages sites; "+state.pagesErrors.toLocaleString()+" checks failed and were excluded.","");
+      }else{
+        setStatus("Finished. Checked all "+state.pagesChecked.toLocaleString()+" repositories and found "+state.liveResults.length.toLocaleString()+" public, built GitHub Pages sites.","ok");
+      }
+      $("progressBar").style.width=stopped?"": "100%";
+      $("progressText").textContent=state.pagesChecked+" / "+state.pagesTotal+" checked";
+      renderLive();
+    }catch(error){
+      if(error&&error.name==="AbortError"){
+        setStatus("Search cancelled. Only Pages sites verified so far are displayed.","");
+      }else{
+        setStatus(error.message||"Live search failed. Please try again.","error");
+      }
+      if(!state.liveResults.length&&state.pagesTotal===0){
+        $("resultsGrid").innerHTML="";
+      }
+    }finally{
+      if(runId===state.runId){
+        state.busy=false;
+        state.controller=null;
+        $("cancelSearch").hidden=true;
+        $("progressTrack").hidden=true;
+        $("progressText").textContent="";
+        renderLive();
+      }
+    }
+  }
+
+  async function checkRepositoryPages(site,signal){
+    const pieces=String(site.full_name||"").split("/");
+    if(pieces.length!==2)return false;
+    const headers={Accept:"application/vnd.github+json"};
+    if(state.token)headers.Authorization="Bearer "+state.token;
+    const response=await fetch("https://api.github.com/repos/"+encodeURIComponent(pieces[0])+"/"+encodeURIComponent(pieces[1])+"/pages",{
+      headers,
+      signal,
+      cache:"no-store"
+    });
+    const remaining=response.headers.get("X-RateLimit-Remaining");
+    if(remaining!==null){
+      state.rateRemaining=Number(remaining);
+      updateStats();
+    }
+    if(response.status===404)return false;
+    if(response.status===403||response.status===429){
+      const error=new Error("GitHub REST API rate limit reached or Pages access was restricted.");
+      error.rateLimited=true;
+      error.resetAt=Number(response.headers.get("X-RateLimit-Reset")||0)||null;
+      throw error;
+    }
+    if(response.status===401){
+      const error=new Error("The saved GitHub token was rejected.");
+      error.invalidToken=true;
+      throw error;
+    }
+    if(!response.ok)return {error:true};
+    const data=await response.json();
+    const actualUrl=safeUrl(data.html_url);
+    const deployment=String(data.status||"unknown").toLowerCase();
+    if(data.public===false||deployment!=="built"||!actualUrl)return false;
+    site.verifiedPagesUrl=actualUrl;
+    site.pages_url=actualUrl;
+    site.pagesDeploymentStatus=deployment;
+    site.pagesCheckStatus="ready";
+    site.source="verified_github_pages";
+    site.online=true;
+    return true;
+  }
+
+  async function verifyAllPages(candidates,runId,signal){
+    let cursor=0;
+    let stopped=null;
+    const worker=async()=>{
+      while(!stopped&&cursor<candidates.length&&runId===state.runId){
+        const site=candidates[cursor++];
+        try{
+          const verified=await checkRepositoryPages(site,signal);
+          if(runId!==state.runId)return;
+          state.pagesChecked++;
+          if(verified===true)state.liveResults.push(site);
+          else if(verified&&verified.error)state.pagesErrors++;
+        }catch(error){
+          if(error&&error.name==="AbortError"){
+            stopped=error;
+            return;
+          }
+          if(error&&(error.rateLimited||error.invalidToken)){
+            stopped=error;
+            return;
+          }
+          state.pagesChecked++;
+          state.pagesErrors++;
+        }
+        renderLive();
+        const pct=state.pagesTotal?40+Math.round(state.pagesChecked/state.pagesTotal*60):100;
+        $("progressBar").style.width=pct+"%";
+        $("progressText").textContent="Checking Pages "+state.pagesChecked+" / "+state.pagesTotal;
+        setStatus("Checking Pages: "+state.pagesChecked.toLocaleString()+" / "+state.pagesTotal.toLocaleString()+" repositories · "+state.liveResults.length.toLocaleString()+" Pages sites found…","busy");
+      }
+    };
+    await Promise.all(Array.from({length:Math.min(4,candidates.length)},()=>worker()));
+    if(stopped&&stopped.name==="AbortError")throw stopped;
+    return stopped;
+  }
+
+  function cancelSearch(fullName){
     const site=state.liveResults.find(item=>item.full_name===fullName);
     if(!site||site.pagesCheckStatus==="checking")return;
     const pieces=String(fullName||"").split("/");
@@ -113,7 +360,7 @@
   async function loadCatalogue(){try{let data;if(window.gpfDesktop&&typeof window.gpfDesktop.loadCatalogue==="function"){data=await window.gpfDesktop.loadCatalogue()}else{const response=await fetch("./data/sites.json");if(!response.ok)throw new Error("Could not load data/sites.json (HTTP "+response.status+").");data=await response.json()}state.metadata=data;state.catalogue=Array.isArray(data.sites)?data.sites:[];const langs=Array.from(new Set(state.catalogue.map(s=>s.language).filter(Boolean))).sort();$("languageSelect").innerHTML='<option value="">Any language</option>'+langs.map(l=>'<option value="'+escapeHtml(l)+'">'+escapeHtml(l)+'</option>').join("");updateStats();applyCatalogue();setStatus("Loaded "+state.catalogue.length.toLocaleString()+" catalogue records. Live search is available in the other tab.","ok")}catch(error){state.catalogue=[];updateStats();setStatus("Catalogue could not load: "+error.message+" Use Live GitHub search or reload the page.","error");$("resultsGrid").innerHTML="";$("emptyState").hidden=false}}
   function loadToken(){try{state.token=localStorage.getItem("gpf_github_token")||""}catch(_){state.token=""}$("tokenInput").value=state.token}
   function saveToken(){state.token=$("tokenInput").value.trim();try{if(state.token)localStorage.setItem("gpf_github_token",state.token);else localStorage.removeItem("gpf_github_token")}catch(_){setStatus("Browser storage is disabled. The token remains active only until this page closes.","")}setStatus(state.token?"Token saved in this browser only.":"No token saved. Public API limits apply.","ok")}
-  $("resultsGrid").addEventListener("click",event=>{const button=event.target.closest("[data-check-pages]");if(button){event.preventDefault();verifyPages(button.dataset.checkPages)}});
+  
   $("searchForm").addEventListener("submit",event=>{event.preventDefault();if(state.mode==="live")liveSearch();else applyCatalogue()});
   document.querySelectorAll(".mode-tab").forEach(button=>button.addEventListener("click",()=>switchMode(button.dataset.mode)));
   $("categorySelect").addEventListener("change",applyCatalogue);$("languageSelect").addEventListener("change",applyCatalogue);
