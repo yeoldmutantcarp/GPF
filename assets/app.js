@@ -83,6 +83,13 @@
         site.pagesCheckMessage="GitHub returned Pages settings without a valid site URL.";
         throw new Error(site.pagesCheckMessage);
       }
+      if(data.public===false){
+        site.pagesCheckStatus="not_ready";
+        site.pagesCheckMessage="GitHub reports that this Pages site is access-restricted, not public.";
+        renderLive();
+        setStatus(fullName+" has a Pages site, but GitHub does not report it as publicly accessible.","");
+        return;
+      }
       if(deployment!=="built"){
         site.pagesCheckStatus="not_ready";
         site.pagesCheckMessage="GitHub Pages deployment is "+deployment+"; it is not marked as built yet.";
